@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>EverInvites — Digital Invitations for India's Celebrations</title>
+  <meta name="description" content="EverInvites designs and personalises digital invitations for India's celebrations — weddings, birthdays, festivals and every occasion. Choose a template, share your details, and we do the rest.">
+  <meta name="theme-color" content="#FDFBF5">
+
+  <!-- ====================================================================
+       SOCIAL SHARING (Open Graph)
+       These control what appears when someone pastes a link to this site
+       into WhatsApp, Instagram, Facebook or LinkedIn.
+       TODO: replace the two URLs below once the site has a real domain and
+       a 1200x630 preview image sitting in assets/.
+       ==================================================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EverInvites — Digital Invitations for India's Celebrations">
+  <meta property="og:description" content="Choose a template, share your details, and we personalise your invitation for you. Weddings, birthdays, festivals and every occasion.">
+  <meta property="og:url" content="https://everinvites.com/">
+  <meta property="og:image" content="https://everinvites.com/assets/og-image.jpg">
+
+  <!-- ====================================================================
+       FAVICON
+       Both sizes were generated from assets/favicon/ — the large source
+       image, cropped to the mark and scaled down. If you ever change the
+       logo, regenerate both rather than pointing these at a big image:
+       a browser told to shrink a 1254px picture into a 32px tab icon
+       makes a poor job of it.
+       ==================================================================== -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+
+  <!-- ====================================================================
+       FONTS — three families, only the weights actually used.
+       Playfair Display 600/700, Inter 400/500/600, Montserrat 500.
+       ==================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500&family=Playfair+Display:wght@600;700&display=swap">
+
+  <!-- ====================================================================
+       STYLES — always linked in this numeric order.
+       01 tokens must come first: every other file reads its values.
+       ==================================================================== -->
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-reset.css">
+  <link rel="stylesheet" href="css/03-layout.css">
+  <link rel="stylesheet" href="css/04-nav.css">
+  <link rel="stylesheet" href="css/05-hero.css">
+  <link rel="stylesheet" href="css/06-buttons.css">
+  <link rel="stylesheet" href="css/07-marquee.css">
+  <link rel="stylesheet" href="css/08-templates.css">
+  <link rel="stylesheet" href="css/09-process.css">
+  <link rel="stylesheet" href="css/10-features.css">
+  <link rel="stylesheet" href="css/11-faq.css">
+  <link rel="stylesheet" href="css/12-footer.css">
+  <link rel="stylesheet" href="css/99-responsive.css">
+
+  <!-- Tells the CSS that JavaScript is available. Runs here rather than in a
+       separate file so there is no flicker before the page paints. -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       NAVBAR
+       Thin, glassy and see-through at the top of the page. Once the hero has
+       scrolled past, the three inline links step aside and only the logo and
+       the menu button remain.
+       ====================================================================== -->
+  <header class="nav load-item" style="--load-step: 0">
+    <div class="nav__inner container">
+
+      <!-- Logo + wordmark: one single link back to the top -->
+      <a class="nav__brand" href="#top">
+
+        <!--
+          TEMPORARY LOGO PLACEHOLDER
+          ==========================
+          This is a hand-drawn folded-ribbon "E" in the brand orange, here so
+          the layout is complete while the real artwork is missing.
+
+          TO SWAP IN THE REAL LOGO:
+          1. Save your files as
+                assets/logo/everinvites-mark.png    (the ribbon mark alone)
+                assets/logo/everinvites-lockup.png  (mark + "Ever Invites")
+             Transparent background PNG. Export the mark at 84px tall (that is
+             3x the 28px it displays at, so it stays sharp on retina screens),
+             and the lockup at about 900px wide for later use.
+          2. Delete the whole <svg> block below and paste this in its place:
+
+                <img class="nav__mark" src="assets/logo/everinvites-mark.png" alt="" width="28" height="28">
+
+             The alt is deliberately empty because the words "Ever Invites"
+             sit right next to it and a screen reader would otherwise say the
+             name twice. If you ever use the mark on its own with no text
+             beside it, set alt="EverInvites" instead.
+        -->
+        <svg class="nav__mark" viewBox="0 0 26 28" aria-hidden="true" focusable="false" data-logo>
+          <defs>
+            <linearGradient id="brand-mark-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop class="brand-grad-start" offset="0%"></stop>
+              <stop class="brand-grad-mid" offset="55%"></stop>
+              <stop class="brand-grad-end" offset="100%"></stop>
+            </linearGradient>
+          </defs>
+          <path fill="url(#brand-mark-gradient)" d="M1 3.5H6V24.5H1ZM6 3.5H25L20.5 9H6ZM6 11.75H20L15.5 17.25H6ZM6 19H25L20.5 24.5H6Z"></path>
+        </svg>
+
+        <span class="nav__wordmark" data-brand-name>Ever Invites</span>
+      </a>
+
+      <div class="nav__right">
+        <!-- The three inline links are built from js/data/site-config.js -->
+        <nav class="nav__links" aria-label="Primary" data-top-nav></nav>
+
+        <button class="hamburger" type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="site-menu">
+          <span class="hamburger__box">
+            <span class="hamburger__bar"></span>
+            <span class="hamburger__bar"></span>
+            <span class="hamburger__bar"></span>
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       SLIDE-IN MENU
+       A side panel on desktop, a full screen on phones. Its links and social
+       icons are all built from js/data/site-config.js.
+       ====================================================================== -->
+  <div class="menu" id="site-menu" aria-hidden="true">
+    <div class="menu__backdrop"></div>
+
+    <div class="menu__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+
+      <div class="menu__head">
+        <button class="menu__close" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="menu__nav" aria-label="Menu" data-menu-nav></nav>
+
+      <div class="menu__foot">
+        <hr class="menu__rule">
+        <div class="menu__social" data-social></div>
+        <p class="menu__tagline" data-tagline>Invite · Impress · Inspire</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <main id="top">
+
+    <!-- ====================================================================
+         HERO
+         The wording here is a fallback so the page still reads correctly if
+         JavaScript is switched off. The live copy comes from
+         js/data/site-config.js — edit it THERE, not here.
+         ==================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__inner container">
+
+        <!-- 1. Eyebrow -->
+        <p class="eyebrow load-item" style="--load-step: 1">
+          <span class="eyebrow__text" data-hero-eyebrow>Invite · Impress · Inspire</span>
+        </p>
+
+        <!-- 2. Wordmark — the page's single h1, and the one big motion moment.
+             The wrapper holds the amber glow behind the letters. -->
+        <div class="hero__wordmark-wrap load-item" style="--load-step: 2">
+          <h1 class="hero__wordmark" data-hero-heading>Ever Invites</h1>
+        </div>
+
+        <!-- 3. Description -->
+        <p class="hero__lead load-item" style="--load-step: 3" data-hero-description>EverInvites brings India's celebrations online — weddings, birthdays, festivals, and every occasion, all beautifully designed and deeply personal. Choose a template that speaks to you, share your details, and we take it from there — no editing, no guesswork, no stress. We personalise it ourselves and deliver it ready to share. Because we believe the best invitations don't just tell people where to be; they make them want to be there.</p>
+
+        <!-- 4. Call to action -->
+        <div class="hero__cta-wrap load-item" style="--load-step: 4">
+          <a class="btn btn--primary" href="#templates" data-cta>
+            <span data-cta-label>Choose template</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 12h15M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 5. Scroll cue — decoration only -->
+        <div class="hero__cue load-item" style="--load-step: 5" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Invisible 1px marker. When this passes behind the navbar, the bar
+           switches to its scrolled state. See js/nav.js. -->
+      <div class="hero__sentinel" data-nav-sentinel aria-hidden="true"></div>
+    </section>
+
+
+    <!-- REMOVABLE: delete this entire section to remove the coming-soon ticker -->
+    <!-- ====================================================================
+         COMING SOON
+         A quiet strip listing the occasions we are still working on. It has
+         no connection to anything else on the page — deleting this whole
+         <section> removes it cleanly and breaks nothing.
+         The wording comes from the `comingSoon` list in site-config.js.
+         ==================================================================== -->
+    <section id="coming-soon" class="coming-soon">
+
+      <div class="container">
+        <p class="eyebrow eyebrow--section" data-reveal>
+          <span class="eyebrow__text" data-coming-soon-label>We're working on</span>
+        </p>
+      </div>
+
+      <div class="marquee">
+        <div class="marquee__track" data-marquee-track></div>
+      </div>
+
+    </section>
+
+
+    <!-- ====================================================================
+         TEMPLATES
+         Where the hero button and the menu's "Templates" link both land.
+         The cards are built by js/templates.js from the `templates` list in
+         site-config.js — add an entry there and a card appears here.
+         ==================================================================== -->
+    <section id="templates" class="section">
+      <div class="container">
+
+        <p class="eyebrow eyebrow--section" data-reveal>
+          <span class="eyebrow__text" data-templates-eyebrow>Available now</span>
+        </p>
+
+        <h2 class="templates__heading" data-reveal data-reveal-delay="80" data-templates-heading>Choose your template</h2>
+
+        <div class="templates__list" data-templates></div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         SECTIONS STILL TO COME
+         These are empty on purpose. They exist only so the menu links have
+         something to scroll to. Each one will be filled in later, and none
+         of the work above will need changing when they are.
+         ==================================================================== -->
+
+    <!-- ====================================================================
+         HOW IT WORKS
+         Where the menu's "Process" link lands. The three steps are built by
+         js/process.js from the `process` settings in site-config.js — the
+         numbers 1, 2, 3 come from the order of that list, never from here.
+         ==================================================================== -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="process__inner">
+
+          <p class="eyebrow eyebrow--section" data-reveal>
+            <span class="eyebrow__text" data-process-eyebrow>Simple Process</span>
+          </p>
+
+          <h2 class="process__heading" data-reveal>
+            <span class="process__heading-inner" data-process-heading>How It Works</span>
+          </h2>
+
+          <p class="process__lead" data-reveal data-reveal-delay="120" data-process-lead>From template to sharable invitation in 3 easy steps</p>
+
+          <div class="process__steps-wrap">
+            <!-- The connecting line. Its exact top and height are measured by
+                 js/process.js so it runs from the middle of the first circle
+                 to the middle of the last, however many steps there are. -->
+            <div class="process__rail" aria-hidden="true">
+              <span class="process__rail-track"></span>
+              <span class="process__rail-fill"></span>
+            </div>
+
+            <ol class="process__steps" data-process-steps></ol>
+          </div>
+
+          <div class="process__cta" data-reveal>
+            <a class="btn btn--primary" href="#templates" data-process-cta>
+              <span data-process-cta-label>Choose template</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4 12h15M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WHY EVERINVITES
+         Where the menu's "Features" link lands. The seven cards are built by
+         js/features.js from the `features` list in site-config.js, and each
+         one's picture comes from js/icons.js.
+         ==================================================================== -->
+    <section id="features" class="section features">
+      <div class="container">
+
+        <p class="eyebrow eyebrow--section" data-reveal>
+          <span class="eyebrow__text" data-features-eyebrow>Why EverInvites</span>
+        </p>
+
+        <h2 class="features__heading" data-reveal>
+          <span class="features__heading-inner" data-features-heading>Built for Every Celebration</span>
+        </h2>
+
+        <p class="features__lead" data-reveal data-reveal-delay="120" data-features-lead>Everything you need, nothing you have to figure out</p>
+
+        <div class="features__grid" data-features-grid></div>
+
+        <div class="features__cta" data-reveal>
+          <a class="btn btn--primary" href="#templates" data-features-cta>
+            <span data-features-cta-label>Choose template</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 12h15M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FREQUENTLY ASKED QUESTIONS
+         Where the menu's "FAQ" link lands. Every row is built by js/faq.js
+         from the `faq.items` list in site-config.js — which also produces
+         the invisible summary that lets Google show these questions in
+         search results.
+         ==================================================================== -->
+    <section id="faq" class="section faq">
+      <div class="container">
+        <div class="faq__inner">
+
+          <p class="eyebrow eyebrow--section" data-reveal>
+            <span class="eyebrow__text" data-faq-eyebrow>Common Questions</span>
+          </p>
+
+          <h2 class="faq__heading" data-reveal data-faq-heading>Frequently Asked Questions</h2>
+
+          <div class="faq__list" data-faq-list></div>
+
+          <div class="faq__closing" data-reveal>
+            <p class="faq__closing-heading" data-faq-closing-heading>Still have a question?</p>
+            <a class="btn btn--primary" data-faq-cta>
+              <span class="faq__cta-glyph" data-faq-cta-glyph></span>
+              <span data-faq-cta-label>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About us -->
+    <section id="about" class="section-stub"></section>
+
+  </main>
+
+
+  <!-- ======================================================================
+       FOOTER
+       Its wording, links and social addresses all come from
+       js/data/site-config.js; the marks come from js/icons.js — the same
+       drawings the menu uses.
+       ====================================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner" data-reveal>
+
+        <!-- Row 1 — brand, follow us, contact us -->
+        <div class="footer__top">
+
+          <div class="footer__col">
+            <a class="footer__brand" href="#top">
+              <!-- Same temporary placeholder mark as the navbar. When you
+                   swap in the real logo, replace it in both places. -->
+              <svg class="footer__mark" viewBox="0 0 26 28" aria-hidden="true" focusable="false" data-footer-logo>
+                <defs>
+                  <linearGradient id="footer-mark-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop class="brand-grad-start" offset="0%"></stop>
+                    <stop class="brand-grad-mid" offset="55%"></stop>
+                    <stop class="brand-grad-end" offset="100%"></stop>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#footer-mark-gradient)" d="M1 3.5H6V24.5H1ZM6 3.5H25L20.5 9H6ZM6 11.75H20L15.5 17.25H6ZM6 19H25L20.5 24.5H6Z"></path>
+              </svg>
+              <span class="footer__wordmark" data-footer-brand-name>Ever Invites</span>
+            </a>
+
+            <p class="footer__tagline" data-footer-tagline>Invite · Impress · Inspire</p>
+
+            <p class="footer__blurb" data-footer-blurb>Digital invitations for India's celebrations, personalised by hand and ready to share.</p>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__label" data-follow-heading>Follow us</h2>
+            <div class="footer__socials" data-follow-row></div>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__label" data-contact-heading>Contact us</h2>
+            <div class="footer__socials" data-contact-row></div>
+          </div>
+
+        </div>
+
+        <!-- Subscribe -->
+        <div class="footer__subscribe">
+          <div class="subscribe__inner">
+
+            <h2 class="subscribe__heading" data-subscribe-heading>Get new templates in your inbox</h2>
+
+            <form class="subscribe__form" data-subscribe-form novalidate>
+              <label class="u-sr-only" for="subscribe-email">Your email address</label>
+              <input class="subscribe__input" id="subscribe-email" type="email"
+                     name="email" autocomplete="email"
+                     placeholder="your@email.com" data-subscribe-input>
+
+              <!-- Spam trap. A person never sees this or tabs into it. -->
+              <input class="subscribe__trap" type="text" name="website"
+                     tabindex="-1" autocomplete="off" aria-hidden="true"
+                     data-subscribe-trap>
+
+              <button class="btn btn--primary" type="submit" data-subscribe-button>Subscribe</button>
+            </form>
+
+            <!-- Whatever the form has to say back, announced to screen readers -->
+            <div class="subscribe__status" role="status" aria-live="polite" data-subscribe-status></div>
+
+            <p class="subscribe__note" data-subscribe-note>We'll only email when there's a new template. Unsubscribe anytime.</p>
+
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer__bottom">
+          <p class="footer__copyright" data-footer-year>© EverInvites. All rights reserved.</p>
+          <nav class="footer__links" aria-label="Footer" data-footer-links></nav>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       SCRIPTS — order matters. The config must load before nav.js reads it.
+       ====================================================================== -->
+  <!-- Loads first, so its safety net is in place even if the settings
+       file below has a typo in it. -->
+  <script defer src="js/safety.js"></script>
+  <script defer src="js/data/site-config.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/process.js"></script>
+  <script defer src="js/features.js"></script>
+  <script defer src="js/faq.js"></script>
+  <script defer src="js/footer.js"></script>
+  <script defer src="js/animations.js"></script>
+
+</body>
+</html>

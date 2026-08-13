@@ -1,0 +1,15 @@
+# The saved copy of the Claude conversation that was sitting in this folder.
+# It is not part of the website, it is about 4 MB, and publishing it would put
+# the whole chat history in a public repository. Delete these two lines if you
+# actually want it published.
+Building EverInvites website with clean design - Claude.html
+Building EverInvites website with clean design - Claude_files/
+
+# Working files produced by tools/trim-phone-mockups.ps1 on the way to the
+# finished images in assets/templates/. Re-run that script to recreate them.
+tools/trimmed/
+
+# Clutter Windows and OneDrive leave behind
+Thumbs.db
+desktop.ini
+.DS_Store
