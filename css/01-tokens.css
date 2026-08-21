@@ -164,7 +164,7 @@
   --phone-col-min:    260px;   /* narrowest a template column may get, which
                                   is what caps the row at three across */
   --phone-w-sm:       240px;   /* ...on a small phone screen */
-  --phone-ratio:      251 / 480;  /* the trimmed picture's real shape, used by
+  --phone-ratio:      692 / 1324;  /* the trimmed picture's real shape, used by
                                      the placeholder so a missing image does
                                      not change the height of the row */
   --process-max:      760px;   /* the How It Works steps never grow wider than this */

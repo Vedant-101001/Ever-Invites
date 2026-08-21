@@ -27,8 +27,8 @@
      identically, which is expected — they are the same phone frame. Used for
      the img width/height attributes, so the browser reserves exactly the
      right space before the picture arrives and nothing jumps. */
-  var PHONE_W = 251;
-  var PHONE_H = 480;
+  var PHONE_W = 692;
+  var PHONE_H = 1324;
 
   /* ======================================================================
      THE SPARKLE
