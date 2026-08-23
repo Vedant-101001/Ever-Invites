@@ -97,19 +97,68 @@
 /* ==========================================================================
    SECONDARY — the quiet outlined pill
    ========================================================================== */
+/* A GRADIENT RING, NOT A FLAT LINE.
+
+   A border can only be one colour, so the ring is drawn as two stacked
+   background layers instead:
+
+     - the top layer is the button's own surface, painted flat, and clipped to
+       the PADDING box — so it stops at the inside edge of the border
+     - the layer underneath is the brand gradient, clipped to the BORDER box —
+       so it fills the whole button, edge to edge
+
+   The border itself is transparent, which turns it into a window: the only
+   part of the gradient still visible is the 1.5px frame around the surface.
+   That is the ring.
+
+   `background-origin: border-box` is what makes the gradient measure itself
+   against the full button rather than starting inside the border, which would
+   leave the corners short.
+
+   It stays the quieter of the two buttons. Buy now is filled with the same
+   gradient and Preview only wears it as an outline, so the pair still reads
+   in the right order: Buy now is the one you press, Preview is the one you
+   notice second. */
 .btn--secondary {
   padding: 14px 24px;
   min-height: var(--btn-h-card);
 
   color: var(--ink);
-  background-color: transparent;
-  border: 1px solid var(--hairline-strong);
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    var(--brand-gradient);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* The two background layers have to fade as a pair for the hover to read as
+     one movement. `background-image` is not in the shared .btn transition
+     list, so it is added here. */
+  transition:
+    transform        var(--dur-base) var(--ease-out),
+    box-shadow       var(--dur-base) var(--ease-out),
+    background-image var(--dur-base) var(--ease-out),
+    color            var(--dur-base) var(--ease-out);
 }
 
+/* On hover the ring deepens rather than changing into something else, so the
+   colour arriving in the label looks like it came from the border it is
+   sitting inside. The surface layer picks up the same faint wash the button
+   always used, and the gradient underneath is swapped for its solid deep end,
+   which reads as the same ring turned up. */
+/* THREE LAYERS ON HOVER, NOT TWO. --ink-wash is only 4% opaque — it is a
+   tint, meant to be laid over something. Used on its own as the surface layer
+   it would let the gradient beneath show through at almost full strength and
+   flood the whole button orange. So the wash goes over an opaque white of its
+   own, and both are clipped to the padding box, leaving the gradient visible
+   only in the ring exactly as before. */
 .btn--secondary:hover {
-  background-color: var(--ink-wash);
-  border-color: var(--orange);
   color: var(--orange-deep);
+  background-image:
+    linear-gradient(var(--ink-wash), var(--ink-wash)),
+    linear-gradient(var(--surface), var(--surface)),
+    linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+  background-clip: padding-box, padding-box, border-box;
 }
 
 

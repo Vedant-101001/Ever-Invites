@@ -1,25 +1,72 @@
 /* ==========================================================================
-   10-FEATURES.CSS  —  "Why EverInvites", the seven feature cards
+   10-FEATURES.CSS  —  "Why EverInvites", the notebook page
    --------------------------------------------------------------------------
-   This section sits on --cream-deep while How It Works above it sits on plain
-   --cream. That small change of tone is the only thing separating them, and
-   it also lets the white cards lift off the page. No borders, no dividers,
-   no decoration.
+   The heading block sits on a warm amber band. Below it, the six points are
+   written on a single spiral-bound notebook page.
 
-   The cards themselves use the shared `.card` look from 03-layout.css — the
-   very same surface, corners, border, shadow and hover lift as the template
-   cards in Section 2. Only what is unique to a feature card is below.
+   HOW THE NOTEBOOK IS DRAWN
+   Two things, and only two:
 
-   The cards are built by js/features.js from the `features` list in
+     1. the page    — a white sheet, rounded on its right corners only,
+                      because the left edge is the bound one
+     2. the binding — a strip of evenly spaced rings down the left of it
+
+   Nothing sits behind or beside the rings. They stand against the section's
+   own background, and the white of the page begins exactly where they end.
+
+   The rings are a REPEATING BACKGROUND IMAGE, not a row of hand-placed
+   circles. This matters more than it looks. The page gets taller whenever an
+   item is added, whenever a paragraph wraps onto another line, and whenever
+   the window narrows — and a fixed number of rings would drift out of
+   alignment or simply run out. A pattern cannot: it tiles to whatever height
+   the page turns out to be, and nothing has to know that height in advance.
+
+   THERE ARE NO LINES ON THE PAGE, horizontal or vertical. Ruled lines have to
+   sit on the text baselines or they look sloppy, and that alignment cannot be
+   held across two font sizes, text that wraps differently at every width, and
+   a title set in a clamp(). The spiral carries the idea on its own.
+
+   The rows are built by js/features.js from the `features` list in
    js/data/site-config.js.
    ========================================================================== */
 
+/* The band. A shade warmer than the --cream sections above and below it —
+   just enough that you can see where this section begins and ends, and no
+   more. It is the same paper, not a different colour. */
 .features {
-  background-color: var(--cream-deep);
+  background-color: var(--amber-band);
+
+  /* ------------------------------------------------------------------
+     THE TWO MEASUREMENTS THE NOTEBOOK IS BUILT FROM.
+
+     --bind      how wide the ring column is. 99-responsive.css widens it from
+                 600px up, and the page's position follows.
+     --page-pad  the page's margin, the same on all four sides.
+
+     They are declared on the section rather than on .notebook so that one
+     media query can move both, and so anything else in the section can measure
+     against them.
+
+     --page-pad USED TO CARRY --bind ON TOP of the margin, which pushed the
+     left side out to 56px against 32px everywhere else. That extra width was
+     there to keep the words clear of the rings back when the rings were drawn
+     ON the page and overlapped its left edge. They sit outside it now, so the
+     allowance was doing nothing but holding the icons a ring's width further
+     in than they needed to be. Removing it moved the icons — and, through the
+     grid, the text with them — that much closer to the spiral, and left the
+     sheet with an even margin on all four sides.
+     ------------------------------------------------------------------ */
+  --bind: var(--notebook-bind-sm);
+  --page-pad: var(--space-5);
 }
+
 
 /* ==========================================================================
    HEADING BLOCK
+   Sits above the notebook, centred, with the shared eyebrow in its usual
+   centred form — a hairline either side of the label, exactly as in every
+   other section. Only the six items on the notebook below are left-aligned.
+
    Treated exactly like the How It Works heading so the two read as siblings:
    the heading rises up from behind a hidden edge instead of simply fading.
    ========================================================================== */
@@ -64,118 +111,196 @@
 
 
 /* ==========================================================================
-   THE GRID
-   One column on a phone. Two columns from 720px up — see 99-responsive.css.
-   ========================================================================== */
-.features__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+   THE NOTEBOOK — two stacked layers
 
-  max-width: var(--features-max);
+     z 1  .notebook__page      the white sheet
+     z 2  .notebook__binding   the rings
+
+   .notebook itself draws nothing — it only sets the geometry the two layers
+   position themselves against.
+   ========================================================================== */
+/* --bind is NOT redeclared here. It is inherited from .features above, which
+   is also where 99-responsive.css widens it from 600px up. Declaring it again
+   on this element would shadow that inherited value and pin the notebook to
+   the narrow binding at every width, while the heading block beside it moved. */
+.notebook {
+  position: relative;
+  max-width: var(--notebook-max);
   margin-top: var(--space-6);
   margin-inline: auto;
+  /* Room down the left for the ring column, and nothing more. The page starts
+     exactly where the rings end, so its white runs straight up to them. */
+  padding-left: var(--bind);
+}
+
+/* --- 1. the page --------------------------------------------------------- */
+.notebook__page {
+  position: relative;
+  z-index: 1;
+
+  background-color: var(--surface);
+  /* Rounded on the right only. The left edge is held in the binding, and a
+     bound edge does not round off — this one detail does as much to say
+     "notebook" as the rings themselves. */
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+  /* Lifts the sheet off the band behind it. */
+  box-shadow: var(--shadow-page);
+
+  /* Even on all four sides — there is no longer anything on the left for the
+     words to clear. One value, so the two sides cannot drift apart. */
+  padding: var(--page-pad);
+}
+
+
+/* --- 2. the binding ------------------------------------------------------ */
+/* The rings, running the page's full height and sitting in front of it. */
+.notebook__binding {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--bind);
+
+  /* A PHOTOGRAPH OF ONE REAL RING, TILED.
+
+     Cut from assets/spiral notebook.png and recoloured from red to the brand
+     orange by tools/extract-binding.ps1. The shading, the highlight along the
+     top of the wire and the shadow it drops on the paper are all photographed,
+     not drawn — which is the whole reason for using it. The CSS gradient this
+     replaces got the shape right and never got the material right.
+
+     The column sits to the LEFT of the paper, not across it. The tile was
+     originally cropped so its midline was the paper's edge in the photograph,
+     which mattered when the rings straddled the sheet; they no longer do, so
+     that alignment is no longer used. The crop itself is untouched — it is
+     simply placed beside the page now rather than over its edge.
+
+     `auto` height, never a fixed one: the tile keeps its own 48:31 proportions
+     whatever width the column is, so the rings never stretch. And repeat-y is
+     what makes the photo work at all — a notebook page grows with its content,
+     and a single fixed-height picture of a binding would run out partway down
+     the first time an item was added. */
+  background-image: url("../assets/notebook/ring-tile.png");
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: var(--bind) auto;
+
+  /* The rings are in front of the words. Nothing is written under them, but a
+     stray click near the edge should still land on the page. */
+  pointer-events: none;
 }
 
 
 /* ==========================================================================
-   ONE FEATURE CARD
-   `height: 100%` is what keeps two cards in the same row the same height,
-   however much longer one card's paragraph happens to be.
+   THE LIST
+   Six rows, one column, stacked. Never numbered: an unordered list because
+   these are six separate things that are true, not six steps in an order.
    ========================================================================== */
-.feature {
-  height: 100%;
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
+.notebook__list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Holds the title and the paragraph together, so that when the wide card
-   turns horizontal they move as one block beside the icon. */
-.feature__text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
 
-/* --- the icon tile ------------------------------------------------------ */
-.feature__icon {
-  width: var(--tile-size);
-  height: var(--tile-size);
-  flex: none;
-  align-self: flex-start;   /* never stretches to the card's full width */
-  border-radius: var(--radius-sm);
-  background-color: var(--amber-wash);
-  /* The drawing inside inherits this colour, which is how all seven icons
-     recolour from a single line in 01-tokens.css. */
-  color: var(--orange);
+/* ==========================================================================
+   ONE ROW
+   The icon in the left column, the title and body sharing the right one.
+   ========================================================================== */
+.note {
   display: grid;
-  place-items: center;
-  transition: background-color var(--dur-base) var(--ease-out);
+  grid-template-columns: var(--note-icon-col) 1fr;
+  gap: var(--space-3);
+  align-items: start;
 }
 
-.feature__icon svg {
-  width: var(--tile-icon);
-  height: var(--tile-icon);
+/* The space between rows, and the hairline that separates them.
+
+   Written as a rule on every row EXCEPT the first, rather than on every row
+   except the last. Both give the same six rows the same five dividers, but
+   this way round survives the list changing length: `+` only ever fires
+   between two rows that both exist, so the last row can never end up with a
+   line hanging under it. */
+.note + .note {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
 }
 
-/* --- the words ---------------------------------------------------------- */
-.feature__title {
-  margin-top: var(--space-3);
+/* --- the icon ------------------------------------------------------------ */
+/* No tile and no background behind it. On a notebook page the icon should
+   read as having been drawn onto the paper, not stuck on top of it. */
+.note__icon {
+  display: flex;
+  justify-content: center;
+  /* Nudged down so the drawing sits on the title's optical centre rather than
+     riding above its cap height. */
+  padding-top: 0.15em;
+  /* The drawing inherits this, which is how every icon on the page takes its
+     colour from one line here. */
+  color: var(--orange);
+}
+
+.note__icon svg {
+  width: var(--note-icon);
+  height: var(--note-icon);
+}
+
+/* --- the words ----------------------------------------------------------- */
+.note__text {
+  min-width: 0;   /* lets long words wrap instead of widening the row */
+}
+
+/* Bold and clearly larger than the paragraph below it. This contrast is the
+   whole point of the layout: the titles should be readable on their own, as a
+   list of six claims, before a word of the bodies is read. */
+.note__title {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-feature-title);
+  font-weight: 700;
+  font-size: var(--fs-note-title);
   line-height: 1.3;
   color: var(--ink);
+  text-wrap: balance;
 }
 
-.feature__body {
+.note__body {
   margin-top: var(--space-2);
+  max-width: var(--measure-note);
+
   font-family: var(--font-body);
-  font-size: var(--fs-feature-body);
+  font-weight: 400;
+  font-size: var(--fs-note-body);
   line-height: var(--lh-body);
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
-/* --- hover -------------------------------------------------------------- */
-/* The lift, shadow and border come from the shared `.card` rule, so a
-   feature card and a template card behave identically. The only addition
-   here is the icon tile deepening. */
-@media (hover: hover) {
-
-  .feature:hover .feature__icon {
-    background-color: var(--amber-wash-deep);
-  }
-}
-
 
 /* ==========================================================================
    THE ARRIVAL
-   Each card fades up on its own as it scrolls into view, handled by the
-   shared observer in js/animations.js. The icon tile then settles into place
-   80ms behind its own card — one clean scale, no bounce.
+   Each row fades up on its own as it is reached, handled by the shared
+   observer in js/animations.js, which stops watching a row once it has
+   arrived. 16px rather than the 20px the shared rule uses: these rows sit
+   close together, and a longer travel would have the lower ones still moving
+   while the upper ones had settled.
 
-   --reveal-delay is set on the card by that observer, so the icon simply
-   adds its own 80ms on top of whatever its card was given.
+   NOTHING ELSE ON THIS SECTION MOVES. The page does not animate in, and
+   neither do the rings. The notebook is the thing the words are written on,
+   not a performance in its own right — and a spiral that assembled itself
+   would pull the eye away from the first row just as it arrived.
    ========================================================================== */
-.js .feature .feature__icon {
-  opacity: 0;
-  transform: scale(0.85);
-  transition:
-    opacity   var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out),
-    background-color var(--dur-base) var(--ease-out);
-  transition-delay: calc(var(--reveal-delay, 0ms) + var(--stagger-icon));
-}
-
-.js .feature.is-visible .feature__icon {
-  opacity: 1;
-  transform: scale(1);
+.js .note[data-reveal] {
+  transform: translateY(16px);
 }
 
 
 /* ==========================================================================
    CLOSING BUTTON
+   Kept as it was, a clear --space-7 below the notebook.
    ========================================================================== */
 .features__cta {
   margin-top: var(--space-7);
@@ -185,18 +310,12 @@
 
 /* ==========================================================================
    REDUCED MOTION
-   Every card and every icon is simply present, at full size, straight away.
-   Nothing here waits to be scrolled to and nothing moves.
+   Every row is simply present, straight away. Nothing waits to be scrolled to
+   and nothing moves.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
 
-  .js .feature[data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js .feature .feature__icon,
-  .js .feature.is-visible .feature__icon {
+  .js .note[data-reveal] {
     opacity: 1;
     transform: none;
   }

@@ -15,9 +15,15 @@
    only ever writes the four filenames listed below.
 
    HOW TO RUN IT
-     node tools/make-web-images.js
+     node tools/make-web-images.js               # every job below
+     node tools/make-web-images.js hero-phones   # just the one named
    then open http://127.0.0.1:8099 in a browser. It converts, saves, and tells
    you the file sizes. Press Ctrl+C when it says it is done.
+
+   Each job reads tools/trimmed/<name>.png — the output of
+   trim-phone-mockups.ps1 — and writes <name>.webp and <name>.png into the
+   folder named in `dest`. Images are encoded at their existing size; nothing
+   is scaled up, because enlarging a picture cannot add detail it never had.
    ============================================================================= */
 
 const http = require('http');
@@ -28,15 +34,26 @@ const ROOT = path.resolve(__dirname, '..');
 const PORT = 8099;
 const QUALITY = 0.82;
 
-/* The only files this is allowed to write. Anything else is refused. */
-const ALLOWED = [
-  'bappas-blessing-phone.webp',
-  'bappas-blessing-phone.png',
-  'ganesh-utsav-phone.webp',
-  'ganesh-utsav-phone.png'
+/* Every file this is allowed to write, and where each one goes. Anything not
+   on this list is refused, so a typo in the URL cannot overwrite something
+   else in the project. */
+const JOBS = [
+  { name: 'bappas-blessing-phone', dest: 'assets/templates' },
+  { name: 'ganesh-utsav-phone',    dest: 'assets/templates' },
+  { name: 'hero-phones',           dest: 'assets/hero' }
 ];
 
-const NAMES = ['bappas-blessing-phone', 'ganesh-utsav-phone'];
+const only = process.argv[2];
+const RUN = only ? JOBS.filter(j => j.name === only) : JOBS;
+if (only && RUN.length === 0) {
+  console.error("No job named '" + only + "'. Known jobs: " + JOBS.map(j => j.name).join(', '));
+  process.exit(1);
+}
+
+const NAMES = RUN.map(j => j.name);
+const DEST = {};
+RUN.forEach(j => { DEST[j.name + '.webp'] = j.dest; DEST[j.name + '.png'] = j.dest; });
+const ALLOWED = Object.keys(DEST);
 
 const PAGE = `<!doctype html><meta charset="utf-8"><title>Converting…</title>
 <style>body{font:14px/1.7 system-ui;padding:28px;background:#FDFBF5;color:#4A4341}
@@ -110,10 +127,12 @@ http.createServer((req, res) => {
     req.on('data', c => chunks.push(c));
     req.on('end', () => {
       const buf = Buffer.concat(chunks);
-      const dest = path.join(ROOT, 'assets', 'templates', name);
-      fs.writeFileSync(dest, buf);
-      const msg = (buf.length / 1024).toFixed(1) + ' KB  ->  assets/templates/' + name;
-      console.log('  ' + name.padEnd(30) + (buf.length / 1024).toFixed(1) + ' KB');
+      const folder = DEST[name];
+      const dir = path.join(ROOT, folder);
+      if (!fs.existsSync(dir)) { fs.mkdirSync(dir, { recursive: true }); }
+      fs.writeFileSync(path.join(dir, name), buf);
+      const msg = (buf.length / 1024).toFixed(1) + ' KB  ->  ' + folder + '/' + name;
+      console.log('  ' + name.padEnd(30) + (buf.length / 1024).toFixed(1) + ' KB  -> ' + folder);
       res.writeHead(200, { 'Content-Type': 'text/plain' }).end(msg);
     });
     return;

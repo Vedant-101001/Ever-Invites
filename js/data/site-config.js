@@ -79,27 +79,62 @@ const SITE_CONFIG = {
   hero: {
     eyebrow: 'Invite · Impress · Inspire',
     heading: 'Ever Invites',
-    description:
-      "EverInvites brings India's celebrations online — weddings, birthdays, " +
-      'festivals, and every occasion, all beautifully designed and deeply ' +
-      'personal. Choose a template that speaks to you, share your details, and ' +
-      'we take it from there — no editing, no guesswork, no stress. We ' +
-      'personalise it ourselves and deliver it ready to share. Because we ' +
-      "believe the best invitations don't just tell people where to be; they " +
-      'make them want to be there.',
+
+    // The one bold line under the wordmark.
+    tagline: 'Every celebration begins with an invitation.',
+
+    /* THE OPENING PARAGRAPHS.
+
+       A list, not one long string. Each entry becomes its own paragraph on
+       the page, so where the breaks fall is decided here rather than in the
+       HTML. Add a fourth entry and a fourth paragraph appears, spaced like
+       the others; delete one and it goes, with nothing else to change. */
+    paragraphs: [
+      'From weddings, birthdays, festivals, and every special occasion, we ' +
+      'create beautiful digital invitations made around your celebration.',
+
+      'Choose from our thoughtfully crafted templates, or let us personalise ' +
+      "one just for you. Simply share your details, and we'll handle the " +
+      'rest—no editing, no stress.',
+
+      "Because we believe the best invitations don't just tell guests where to " +
+      'be; they make them want to be there.'
+    ],
+
     ctaLabel: 'Choose template',
-    ctaHref: '#templates'
+    ctaHref: '#templates',
+
+    // The small line under the button, with a star to its left.
+    signOff: 'Thoughtfully crafted, beautifully yours'
+
+    /* NOTE: the hero's photograph is NOT named here. It is written straight
+       into index.html, because the browser starts downloading pictures it can
+       see in the HTML before it has run any JavaScript — and this one is the
+       first thing on the page, so it must not wait. To change it, run
+       tools/make-hero-photos.js and swap the file names in index.html. */
   },
 
   /* ------------------------------------------------------------------
      TOP NAVBAR LINKS
-     The three links that sit inline in the bar on desktop. They disappear
-     once you scroll past the hero, leaving the logo and the menu button.
+     The links that sit inline in the middle of the bar on desktop. They
+     stay visible the whole way down the page. Below 900px they are hidden
+     and the hamburger is the only way to navigate.
+
+     ⚠ "Reviews" points at a section that exists but is EMPTY. Clicking it
+       scrolls to roughly where reviews will go and appears to do nothing.
+       Either put content into #reviews before you launch, or delete the
+       Reviews line below. See README.md.
+
+       It is now in BOTH lists — this one and menuNav underneath — so if you
+       decide to drop it before launch, remember to drop it twice.
      ------------------------------------------------------------------ */
   topNav: [
-    { label: 'Home',       href: '#top' },
-    { label: 'Invitation', href: '#templates' },
-    { label: 'About',      href: '#about' }
+    { label: 'Home',      href: '#top' },
+    { label: 'Templates', href: '#templates' },
+    { label: 'Process',   href: '#process' },
+    { label: 'Reviews',   href: '#reviews' },
+    // "About us" goes to the footer, which is where the contact details are.
+    { label: 'About us',  href: '#about' }
   ],
 
   /* ------------------------------------------------------------------
@@ -111,6 +146,7 @@ const SITE_CONFIG = {
     { label: 'Home',      href: '#top' },
     { label: 'Templates', href: '#templates' },
     { label: 'Process',   href: '#process' },
+    { label: 'Reviews',   href: '#reviews' },
     { label: 'Features',  href: '#features' },
     { label: 'FAQ',       href: '#faq' },
     { label: 'About Us',  href: '#about' }
@@ -176,9 +212,17 @@ const SITE_CONFIG = {
   },
 
   /* ------------------------------------------------------------------
-     WHY EVERINVITES — the seven feature cards
+     WHY EVERINVITES — the six points on the notebook page
+     One entry here = one row on the notebook. Add a seventh and it appears
+     with its own divider above it; the spiral binding and the margin rule
+     simply grow with the page, so there is nothing else to change.
+
      Each "icon" below is the short name of a drawing in js/icons.js. To
      change a picture, change that one word — the wording stays put.
+
+     The order is the order below. Nothing is numbered on the page, on
+     purpose: these are not ranked, and numbering them would only invite the
+     question of why the last one came last.
      ------------------------------------------------------------------ */
   features: {
     eyebrow: 'Why EverInvites',
@@ -198,17 +242,17 @@ const SITE_CONFIG = {
               '2–4 days. Fast, simple, and ready for your celebration.'
       },
       {
+        /* Keeps the door icon rather than the temple arch it used to have.
+           There used to be a separate "Interactive & Alive" item, and when the
+           two were merged the sentence about door-swings and scratch cards
+           came with it — so most of what this item now says is about
+           interactivity, and the door is the truer picture of it.
+           'temple-arch' is still in js/icons.js, simply unused. */
         icon: 'door-ajar',
-        title: 'Interactive & Alive',
-        body: 'From door-swing reveals to scratch cards and live countdowns, every ' +
-              "invite feels interactive. It's more than an invitation — it's an " +
-              'experience.'
-      },
-      {
-        icon: 'temple-arch',
         title: 'Rooted in Tradition, Made for Today',
         body: 'We blend authentic Indian elements with modern, elegant design. ' +
-              'Traditional charm meets a fresh contemporary look.'
+              'From door-swing reveals to scratch cards and live countdowns, ' +
+              'every invite feels interactive.'
       },
       {
         icon: 'tag-rupee',
@@ -225,9 +269,8 @@ const SITE_CONFIG = {
       {
         icon: 'language-toggle',
         title: 'Available in Your Native Language',
-        body: 'Your invitation is built in English and your native language, so ' +
-              'every guest reads it in the words that feel like home. A simple ' +
-              'toggle lets them switch, right there in the invitation.'
+        body: 'We build EverInvites in English as well as your native language, ' +
+              'so your experience feels truly familiar.'
       }
     ],
     cta: {
@@ -266,6 +309,19 @@ const SITE_CONFIG = {
            'personalization process for you.'
       },
       {
+        /* Sits here, early, beside the other "how does this actually work"
+           questions rather than at the end of the list.
+
+           NOTE ON THE WORDING: the toggle is inside each invitation, on the
+           invitation's own page. It is NOT in this website's navigation menu —
+           this site has no language toggle at all. An earlier draft said
+           "in the navigation menu", which would send visitors looking for
+           something that is not there. Please keep the wording as it is. */
+        q: 'Can I have my invitation in my native language?',
+        a: 'Yes. Each invitation includes a language toggle right on the page — ' +
+           'just switch it to view your invitation in your preferred language.'
+      },
+      {
         q: 'Will this open like a website?',
         a: 'Yes, your invitation is a fully functional webpage — it opens instantly ' +
            'in any browser, no app or download required.'
@@ -281,9 +337,12 @@ const SITE_CONFIG = {
            'guests plenty of time to revisit it.'
       },
       {
-        q: 'Can I add background music to my invitation?',
-        a: "Not yet, due to copyright restrictions on music — but we're actively " +
-           'working on offering this soon.'
+        /* A plain no, with nothing promised for later. The previous answer
+           said we were "actively working on offering this soon"; that has been
+           dropped deliberately, so please do not put a future promise back in. */
+        q: 'Can I add my preferred background music or song to my invitation?',
+        a: "Due to copyright restrictions, we're unable to add copyrighted songs " +
+           'or music to invitations.'
       },
       {
         q: 'How do I share my invitation with guests?',
@@ -291,13 +350,12 @@ const SITE_CONFIG = {
            'or attachments needed.'
       },
       {
-        q: 'Do you make fully custom designs?',
-        a: 'Not at the moment — you choose from our existing template collection, ' +
-           'and we personalize it fully with your details.'
-      },
-      {
-        q: 'Do I need to buy a domain name for my invitation?',
-        a: 'No, your invitation link is hosted by us — no domain purchase needed.'
+        q: 'Do you offer fully customizable websites?',
+        a: "Yes! We'd love to bring your story on our canvas. Customization " +
+           'requests must be made at least 30 days before the event to allow ' +
+           'enough time for design and development. Custom websites are priced ' +
+           'separately based on requirement. Contact us to discuss your ideas. ' +
+           'We would love to create something special for you!'
       },
       {
         q: 'Is this cheaper than paper invitations?',
@@ -417,13 +475,12 @@ const SITE_CONFIG = {
       phoneImage:     'assets/templates/bappas-blessing-phone.png',
       phoneImageWebp: 'assets/templates/bappas-blessing-phone.webp',
       phoneImageAlt:  "Bappa's Blessing invitation shown on a phone",
-      // TODO: replace with the live demo web address
-      previewUrl: '#TODO-preview-bappas-blessing',
+      previewUrl: "https://demo-bappasblessing.everinvites.in/",
       // What it costs. When the offer ends, delete the priceOriginal and
       // offerLabel lines and the card goes back to showing one clean price
       // with no crossed-out figure and no orange offer line.
-      price:         "₹1,000",
-      priceOriginal: "₹2,000",
+      price:         "₹999",
+      priceOriginal: "₹1,999",
       offerLabel:    "50% off — festive offer",
       isAvailable: true
     },
@@ -434,10 +491,9 @@ const SITE_CONFIG = {
       phoneImage:     'assets/templates/ganesh-utsav-phone.png',
       phoneImageWebp: 'assets/templates/ganesh-utsav-phone.webp',
       phoneImageAlt:  'Ganesh Utsav invitation shown on a phone',
-      // TODO: replace with the live demo web address
-      previewUrl: '#TODO-preview-ganesh-utsav',
-      price:         "₹1,000",
-      priceOriginal: "₹2,000",
+      previewUrl: "https://demo-ganeshutsav.everinvites.in/",
+      price:         "₹999",
+      priceOriginal: "₹1,999",
       offerLabel:    "50% off — festive offer",
       isAvailable: true
     }

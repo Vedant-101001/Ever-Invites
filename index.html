@@ -23,12 +23,36 @@
 
   <!-- ====================================================================
        FAVICON
-       Both sizes were generated from assets/favicon/ — the large source
-       image, cropped to the mark and scaled down. If you ever change the
-       logo, regenerate both rather than pointing these at a big image:
-       a browser told to shrink a 1254px picture into a 32px tab icon
-       makes a poor job of it.
+       Every size here is generated from the one large source artwork by
+       tools/make-favicons.ps1, cropped to the mark and scaled down. If you
+       ever change the logo, re-run that script rather than pointing these
+       at a big image: a browser told to shrink a 1254px picture into a 32px
+       tab icon makes a poor job of it.
+
+       WHY THERE ARE FOUR rel="icon" LINES AND NOT ONE.
+       Browsers are easy to please — the 32 was enough for them, which is
+       why the tab icon has always looked right. GOOGLE is not: for a
+       favicon to appear beside the site in a search result it has to be
+       square AND a multiple of 48px. 32 is not, so as far as Google was
+       concerned this site had no usable favicon at all, and no amount of
+       waiting would have changed that. 48, 96 and 144 all qualify.
+         https://developers.google.com/search/docs/appearance/favicon-in-search
+
+       The 32 stays because it is still the sharpest thing to draw in a
+       16px or 32px browser tab, and the 180 stays because that is the iOS
+       home-screen size. Neither is doing search any harm by being here.
+
+       The 32 is listed LAST on purpose. A browser that ignores the sizes
+       attribute and simply takes the final rel="icon" it sees ends up with
+       exactly the icon this site was already shipping, so nothing anyone
+       has looked at changes. The ones Google needs are above it.
+
+       These paths must not change between deploys. Google remembers the
+       URL it found the icon at; move the file and it starts over.
        ==================================================================== -->
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="assets/favicon/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
 
@@ -113,10 +137,12 @@
         <span class="nav__wordmark" data-brand-name>Ever Invites</span>
       </a>
 
-      <div class="nav__right">
-        <!-- The three inline links are built from js/data/site-config.js -->
-        <nav class="nav__links" aria-label="Primary" data-top-nav></nav>
+      <!-- The inline links are built from js/data/site-config.js. They sit in
+           the middle of the bar on desktop and are hidden below 900px, where
+           the hamburger takes over. -->
+      <nav class="nav__links" aria-label="Primary" data-top-nav></nav>
 
+      <div class="nav__right">
         <button class="hamburger" type="button"
                 aria-label="Open menu"
                 aria-expanded="false"
@@ -171,37 +197,111 @@
          js/data/site-config.js — edit it THERE, not here.
          ==================================================================== -->
     <section class="hero" aria-label="Introduction">
+
+      <!-- ================================================================
+           THE PHOTOGRAPH
+
+           WRITTEN OUT HERE IN THE HTML, NOT BUILT BY JAVASCRIPT. This is the
+           first thing anyone sees, and the browser starts fetching pictures it
+           can find in the HTML before it has even run any script. Building
+           this in JavaScript would hold the most important image on the page
+           back until the scripts had loaded and run.
+
+           Two crops, and the `media` on the first one chooses between them:
+             - 900px and up: the landscape crop, phones on the right, used as
+               the background with the words over the clear left-hand side
+             - below that:    the taller crop, phones at the bottom, sitting
+               UNDER the words rather than behind them
+
+           `sizes` tells the browser how wide the picture will actually be
+           drawn before it knows anything about the page's CSS, so it can pick
+           the right file the first time instead of downloading twice. Both
+           crops are drawn full-bleed, hence 100vw.
+
+           Decorative: the words carry all the meaning, so alt is empty and the
+           whole thing is hidden from screen readers.
+           ================================================================ -->
+      <picture class="hero__photo" aria-hidden="true">
+        <source
+          media="(min-width: 900px)"
+          type="image/webp"
+          sizes="100vw"
+          srcset="assets/hero/hero-landscape-800.webp   800w,
+                  assets/hero/hero-landscape-1200.webp 1200w,
+                  assets/hero/hero-landscape-1600.webp 1600w">
+        <source
+          media="(min-width: 900px)"
+          type="image/jpeg"
+          sizes="100vw"
+          srcset="assets/hero/hero-landscape-800.jpg   800w,
+                  assets/hero/hero-landscape-1200.jpg 1200w,
+                  assets/hero/hero-landscape-1600.jpg 1600w">
+        <source
+          type="image/webp"
+          sizes="100vw"
+          srcset="assets/hero/hero-portrait-600.webp 600w,
+                  assets/hero/hero-portrait-827.webp 827w">
+        <img
+          class="hero__photo-img"
+          src="assets/hero/hero-portrait-600.jpg"
+          srcset="assets/hero/hero-portrait-600.jpg 600w,
+                  assets/hero/hero-portrait-827.jpg 827w"
+          sizes="100vw"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+          width="827" height="1600">
+      </picture>
+
       <div class="hero__inner container">
 
-        <!-- 1. Eyebrow -->
-        <p class="eyebrow load-item" style="--load-step: 1">
-          <span class="eyebrow__text" data-hero-eyebrow>Invite · Impress · Inspire</span>
-        </p>
+        <!-- ============================================================
+             LEFT COLUMN — all the words
+             ============================================================ -->
+        <div class="hero__text">
 
-        <!-- 2. Wordmark — the page's single h1, and the one big motion moment.
-             The wrapper holds the amber glow behind the letters. -->
-        <div class="hero__wordmark-wrap load-item" style="--load-step: 2">
-          <h1 class="hero__wordmark" data-hero-heading>Ever Invites</h1>
-        </div>
+          <!-- 1. Eyebrow -->
+          <p class="eyebrow hero__eyebrow load-item" style="--load-step: 1">
+            <span class="eyebrow__text" data-hero-eyebrow>Invite · Impress · Inspire</span>
+          </p>
 
-        <!-- 3. Description -->
-        <p class="hero__lead load-item" style="--load-step: 3" data-hero-description>EverInvites brings India's celebrations online — weddings, birthdays, festivals, and every occasion, all beautifully designed and deeply personal. Choose a template that speaks to you, share your details, and we take it from there — no editing, no guesswork, no stress. We personalise it ourselves and deliver it ready to share. Because we believe the best invitations don't just tell people where to be; they make them want to be there.</p>
+          <!-- 2. Wordmark — the page's single h1, and the one big motion
+               moment. The wrapper holds the amber glow behind the letters. -->
+          <div class="hero__wordmark-wrap load-item" style="--load-step: 2">
+            <h1 class="hero__wordmark" data-hero-heading>Ever Invites</h1>
+          </div>
 
-        <!-- 4. Call to action -->
-        <div class="hero__cta-wrap load-item" style="--load-step: 4">
-          <a class="btn btn--primary" href="#templates" data-cta>
-            <span data-cta-label>Choose template</span>
-            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M4 12h15M13 6l6 6-6 6"></path>
-            </svg>
-          </a>
-        </div>
+          <!-- 3. Divider — a hairline either side of the four-pointed star
+               from js/icons.js. Purely decorative; js/nav.js drops the star
+               into the middle of it. -->
+          <div class="hero__divider load-item" style="--load-step: 3" data-hero-divider aria-hidden="true"></div>
 
-        <!-- 5. Scroll cue — decoration only -->
-        <div class="hero__cue load-item" style="--load-step: 5" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
+          <!-- 4. Headline. One line, always — see .hero__headline in
+               css/05-hero.css for why it is sized the way it is. -->
+          <p class="hero__headline load-item" style="--load-step: 4" data-hero-tagline>Every celebration begins with an invitation.</p>
+
+          <!-- 5. The opening paragraphs. Built by js/nav.js from the
+               `hero.paragraphs` list; the one below is the no-JavaScript
+               fallback and is replaced on load. -->
+          <div class="hero__lead load-item" style="--load-step: 5" data-hero-paragraphs>
+            <p>From weddings, birthdays, festivals, and every special occasion, we create beautiful digital invitations made around your celebration.</p>
+          </div>
+
+          <!-- 6. Call to action -->
+          <div class="hero__cta-wrap load-item" style="--load-step: 6">
+            <a class="btn btn--primary" href="#templates" data-cta>
+              <span data-cta-label>Choose template</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4 12h15M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- 7. Sign-off. The star is drawn by js/nav.js from js/icons.js. -->
+          <p class="hero__signoff load-item" style="--load-step: 7" data-hero-signoff-wrap>
+            <span data-hero-signoff>Thoughtfully crafted, beautifully yours</span>
+          </p>
+
         </div>
 
       </div>
@@ -327,7 +427,29 @@
 
         <p class="features__lead" data-reveal data-reveal-delay="120" data-features-lead>Everything you need, nothing you have to figure out</p>
 
-        <div class="features__grid" data-features-grid></div>
+        <!-- ============================================================
+             THE NOTEBOOK
+             The rows inside the list are built by js/features.js from the
+             `features.items` list in site-config.js.
+
+             TWO LAYERS:
+
+               1. page    — the white sheet, which all the words sit on
+               2. binding — the spiral rings, standing against the section's
+                            own background down the left of the sheet
+
+             The binding is an empty element and is aria-hidden: it is a
+             picture of a spiral, with nothing in it for a screen reader to
+             read out. It holds no rings of its own either — the rings are a
+             repeating background image drawn by 10-features.css, so they keep
+             their spacing however tall the page becomes.
+             ============================================================ -->
+        <div class="notebook">
+          <div class="notebook__page">
+            <ul class="notebook__list" data-features-list></ul>
+          </div>
+          <div class="notebook__binding" aria-hidden="true"></div>
+        </div>
 
         <div class="features__cta" data-reveal>
           <a class="btn btn--primary" href="#templates" data-features-cta>
@@ -372,8 +494,19 @@
       </div>
     </section>
 
-    <!-- About us -->
-    <section id="about" class="section-stub"></section>
+    <!-- ====================================================================
+         REVIEWS — nothing here yet
+         The "Reviews" link in the navbar points at this. It exists so that
+         link has a real target and does not throw the visitor to the top of
+         the page; it has no height and draws nothing, so an empty one is
+         invisible.
+
+         ⚠ BEFORE LAUNCH: either put the reviews in here, or delete the
+           "Reviews" line from `topNav` in js/data/site-config.js. As it
+           stands, clicking Reviews scrolls to about here and appears to do
+           nothing at all. See README.md.
+         ==================================================================== -->
+    <section id="reviews" class="section-stub"></section>
 
   </main>
 
@@ -384,7 +517,11 @@
        js/data/site-config.js; the marks come from js/icons.js — the same
        drawings the menu uses.
        ====================================================================== -->
-  <footer class="footer" role="contentinfo">
+  <!-- id="about" is what the navbar's "About us" link points at: who we are
+       and how to reach us is all down here. The global `[id]` rule in
+       02-reset.css gives it scroll-margin-top, so the top of the footer lands
+       below the fixed navbar rather than underneath it. -->
+  <footer class="footer" id="about" role="contentinfo">
     <div class="container">
       <div class="footer__inner" data-reveal>
 

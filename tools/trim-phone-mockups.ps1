@@ -17,8 +17,15 @@
 # System.Drawing ships with Windows and reads alpha channels perfectly well,
 # so there is nothing to install.
 #
-# Run it from the project folder:  .\tools\trim-phone-mockups.ps1
+# Run it from the project folder:
+#
+#     .\tools\trim-phone-mockups.ps1              # every job below
+#     .\tools\trim-phone-mockups.ps1 hero-phones  # just the one named
+#
+# The name to pass is the output file's name without .png.
 # =============================================================================
+
+param([string]$Only = '')
 
 Add-Type -AssemblyName System.Drawing
 
@@ -29,8 +36,15 @@ $MARGIN = 8
 #   10.09.29 - golden temple interior with red hibiscus
 $JOBS = @(
     @{ Src = 'assets\originals\ganesh-utsav-phone-original.png';    Out = 'tools\trimmed\ganesh-utsav-phone.png';    Name = 'Ganesh Utsav' },
-    @{ Src = 'assets\originals\bappas-blessing-phone-original.png'; Out = 'tools\trimmed\bappas-blessing-phone.png'; Name = "Bappa's Blessing" }
+    @{ Src = 'assets\originals\bappas-blessing-phone-original.png'; Out = 'tools\trimmed\bappas-blessing-phone.png'; Name = "Bappa's Blessing" },
+    # The pair of phones in the hero. One picture, both phones in it.
+    @{ Src = 'assets\phone template.png';                           Out = 'tools\trimmed\hero-phones.png';           Name = 'Hero phones' }
 )
+
+if ($Only -ne '') {
+    $JOBS = @($JOBS | Where-Object { [System.IO.Path]::GetFileNameWithoutExtension($_.Out) -eq $Only })
+    if ($JOBS.Count -eq 0) { throw "No job named '$Only'." }
+}
 
 
 function Get-AlphaBounds {

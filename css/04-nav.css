@@ -46,12 +46,45 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* THREE COLUMNS, AND THE MIDDLE ONE IS TRULY IN THE MIDDLE.
+
+   Logo left, links centre, hamburger right. The outer two columns are given
+   the SAME width — `1fr` each — rather than being left to size themselves,
+   because that is the only thing that puts the links in the centre of the BAR
+   rather than in the centre of whatever space the logo happens to leave over.
+   The logo is much wider than the hamburger, so with automatic widths the
+   links would sit noticeably right of centre, and would drift every time the
+   brand name changed length. */
 .nav__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-4);
   height: 100%;
+}
+
+/* EACH ONE IS TOLD WHICH COLUMN IT IS IN, rather than being left to fall into
+   the next free one.
+
+   This matters below 900px, where the links are `display: none` and stop being
+   a grid item at all. Left to place themselves, the brand would take column 1
+   and the hamburger would take column 2 — the MIDDLE — leaving it stranded in
+   the centre of the bar with the whole right-hand column empty beside it.
+   Naming the columns means the hamburger is on the right whether the links are
+   there or not. */
+.nav__brand {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.nav__links {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.nav__right {
+  grid-column: 3;
+  justify-self: end;
 }
 
 /* ==========================================================================
@@ -144,31 +177,15 @@
   transform: scaleX(1);
 }
 
-/* Once the hero is behind us the inline links fade up and out of the way,
-   and out of the keyboard tab order (JavaScript also sets tabindex="-1"). */
-.nav--scrolled .nav__links {
-  opacity: 0;
-  transform: translateY(-6px);
-  visibility: hidden;
-  pointer-events: none;
-}
+/* THE LINKS DO NOT HIDE ON SCROLL ANY MORE.
 
-.nav__links {
-  opacity: 1;
-  transform: translateY(0);
-  visibility: visible;
-  transition:
-    opacity    var(--dur-base) var(--ease-out),
-    transform  var(--dur-base) var(--ease-out),
-    visibility 0s linear 0s;
-}
+   They used to fade up and out once the hero was behind you, leaving only the
+   logo and the hamburger. They now stay put for the whole page: five links is
+   a real navigation, and a navigation that disappears the moment you start
+   reading is a navigation you have to go looking for.
 
-.nav--scrolled .nav__links {
-  transition:
-    opacity    var(--dur-base) var(--ease-out),
-    transform  var(--dur-base) var(--ease-out),
-    visibility 0s linear var(--dur-base);
-}
+   `.nav--scrolled` still exists and still does its other job — the bar picks
+   up its hairline and shadow on scroll. It simply no longer touches these. */
 
 /* ==========================================================================
    4. HAMBURGER — three lines that fold into a cross

@@ -298,6 +298,33 @@ loop is physically shorter on a narrow screen and would otherwise crawl.
 
 ---
 
+## 10c. ⚠ The Reviews link has nowhere to go yet
+
+**The Reviews link is live in the nav but the section is empty — add content to
+`#reviews` before launch, or remove the link from `site-config.js`.**
+
+There is a real `<section id="reviews">` on the page, immediately after the
+questions and answers, so the link is not broken and does not throw anyone back
+to the top. But it is empty and has no height, so **clicking Reviews scrolls to
+roughly where reviews will go and appears to do nothing.**
+
+Two ways to fix it, whichever suits:
+
+- **Add the reviews.** Put the content inside `<section id="reviews">` in
+  `index.html`. The link then works with nothing else to change.
+- **Take the link down for now.** Open `js/data/site-config.js` and delete
+  this line **from both `topNav` and `menuNav`** — Reviews sits in the top
+  bar on desktop and in the hamburger menu everywhere, and the two lists are
+  separate:
+
+  ```js
+  { label: 'Reviews',   href: '#reviews' },
+  ```
+
+  You can put it back the day the reviews are ready.
+
+---
+
 ## 11. Things still to drop in
 
 ### The logo (currently a placeholder)
@@ -316,11 +343,47 @@ broken. To swap in the real one:
    there for you. **The footer has a copy of the same placeholder mark** —
    search for `footer__mark` and swap that one too.
 
-### The browser-tab icon
+### The browser-tab icon — done, with one thing worth knowing
 
-Right now the tab icon is a small built-in orange mark. To use a real one, save
-a square PNG into `assets/favicon/` and point the `<link rel="icon">` line in
-`index.html` at it.
+The real icon is in and wired up. `assets/favicon/` holds five PNGs, all cut
+from the same source artwork by `tools/make-favicons.ps1`:
+
+| File | Size | What it is for |
+|---|---|---|
+| `favicon-32.png`  | 32x32   | the browser tab |
+| `favicon-48.png`  | 48x48   | Google search results |
+| `favicon-96.png`  | 96x96   | Google search results (the main one) |
+| `favicon-144.png` | 144x144 | Google search results, high-density screens |
+| `favicon-180.png` | 180x180 | the iOS home-screen icon |
+
+**Why there are three sizes just for Google.** Google will only use a favicon
+that is square *and a multiple of 48px*. A browser has no such rule, which is
+why the tab icon looked right from day one while search showed nothing. The
+32px file on its own could never have appeared in a search result, no matter
+how long anyone waited.
+
+**Google's search-result favicon updates only when Google re-crawls the
+homepage — expect days to weeks after indexing, not immediately.**
+
+There is nothing to do about that and no change to the site that speeds it
+up. Requesting indexing for the homepage in Google Search Console is the only
+nudge available, and it is a nudge, not a switch.
+
+Two things to leave alone, because Google remembers them:
+
+- **Do not move or rename the files.** Google remembers the address it found
+  the icon at. A new path means it starts over.
+- **Do not add a `robots.txt` that blocks `assets/`.** There is no
+  `robots.txt` in this project at the moment, which is exactly right —
+  everything is crawlable. If one is ever added, the favicon folder has to
+  stay reachable or the icon is invisible to Google again.
+
+If the artwork ever changes, replace the source image in `assets/favicon/`
+and re-run:
+
+```
+.	oolsmake-favicons.ps1
+```
 
 ### Everything marked `TODO:`
 

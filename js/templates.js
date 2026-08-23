@@ -289,19 +289,35 @@
 
   /* Builds one complete card: picture, name, two buttons. */
   function buildCard(template, index) {
+    /* TWO ELEMENTS, DOING TWO SEPARATE JOBS.
+
+       The outer <article> is the grid cell, and it is what scroll-reveals:
+       it fades and rises once as it comes into view.
+
+       The panel inside it is the column of content — the phone, the divider
+       and the words. It is a plain element with no look of its own; it exists
+       to take the grid cell's full height so that two templates side by side
+       finish level and their buttons land on the same line.
+
+       There is no `card` class on it any more. This section used to draw a
+       white card here; it does not, and the phone now stands directly on the
+       section's background. */
     var card = document.createElement('article');
     card.className = 'template';
 
-    /* Hands the card to the shared scroll-reveal system in animations.js.
+    /* Hands the template to the shared scroll-reveal system in animations.js.
        The delay makes the second one arrive just after the first. */
     card.setAttribute('data-reveal', '');
     card.setAttribute('data-reveal-delay', String(index * 120));
 
-    card.appendChild(buildPhone(template));
+    var panel = document.createElement('div');
+    panel.className = 'template__panel';
+    card.appendChild(panel);
 
-    /* Keeps its old class name, and so does everything inside it — the name,
-       price, offer line and buttons are unchanged. Only the panel that used
-       to be drawn around them has gone. */
+    panel.appendChild(buildPhone(template));
+
+    /* The name, price, offer line and buttons, stacked under the phone and
+       filling the card's width so they line up with its padding edge. */
     var body = document.createElement('div');
     body.className = 'card__body';
 
@@ -345,7 +361,7 @@
 
     body.appendChild(actions);
 
-    card.appendChild(body);
+    panel.appendChild(body);
     return card;
   }
 

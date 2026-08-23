@@ -4,19 +4,47 @@
    CTA button, scroll cue.
    ========================================================================== */
 
+/* MOBILE: A PHOTOGRAPH WITH THE WORDS ON IT — the same relationship desktop
+   has always had, using the portrait crop instead of the landscape one.
+
+   WHAT THIS REPLACED, AND WHY IT WAS WRONG. This used to be a plain stack,
+   and the comment here said "words first, photograph underneath". The markup
+   never did that: <picture class="hero__photo"> is written BEFORE
+   .hero__inner in index.html, because desktop needs it behind everything, so
+   in a column flexbox the picture came out FIRST and every word landed under
+   it. On top of that the section carried 92px of padding-top and the picture
+   carried another 48px of margin-top, which put 140px of bare cream between
+   the navbar and the top of the photograph with nothing in it — the empty
+   block that made the whole thing look broken.
+
+   Both are gone. The picture is taken out of the flow and hung from the
+   BOTTOM of the section, the words sit above it in their own layer, and the
+   section is painted the same cream as the top of the photograph so the two
+   are indistinguishable where they meet.
+
+   HEIGHT. min-height keeps it filling a screen when the copy is short; the
+   reserve at the foot is what stops the words running into the picture, so on
+   a phone the section ends up a good deal taller than the viewport. That
+   overflow is PHOTOGRAPH, never text — the words are all above the fold and
+   none of them is covered. See --hero-photo-reserve in 01-tokens.css for how
+   the number is arrived at. */
 .hero {
   position: relative;
-  min-height: 100vh;        /* fallback for older browsers */
-  min-height: 100svh;       /* svh = the small viewport height, so mobile
-                               browser chrome can never crop the content */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   text-align: center;
   overflow: hidden;         /* keeps the glow and grain inside the section */
 
+  background-color: var(--hero-photo-cream);
+
+  min-height: 100vh;        /* fallback for older browsers */
+  min-height: 100svh;       /* svh = the small viewport height */
+
   padding-top: calc(var(--nav-h-mobile) + var(--space-6));
-  padding-bottom: max(var(--space-7), env(safe-area-inset-bottom));
+  /* Everything from the first non-cream row of the photograph downwards, kept
+     clear of the words — plus a deliberate gap, so the sign-off does not sit
+     hard against the flowers it now clears. */
+  padding-bottom: calc(var(--hero-photo-reserve) + var(--space-6));
 }
 
 /* --------------------------------------------------------------------------
@@ -50,9 +78,54 @@
   pointer-events: none;
 }
 
+/* --------------------------------------------------------------------------
+   THE PHOTOGRAPH
+
+   THE BACKGROUND OF THE SECTION AT EVERY WIDTH. Only the crop and the way it
+   is anchored change: here it is the portrait file, full width, at its own
+   proportions, hung from the bottom edge; from 900px up it is the landscape
+   file stretched over the whole section (see 99-responsive.css).
+
+   WHY IT HANGS FROM THE BOTTOM RATHER THAN COVERING THE SECTION. The phones
+   are a fixed distance above the bottom of the picture, so anchoring that
+   edge is what keeps them in a place the layout can reason about. Whatever
+   room is left above the picture is flat cream — and because the section is
+   painted the cream sampled from the top of the picture itself, that gap is
+   invisible. The photograph appears to simply start higher up.
+
+   Deliberately NOT object-fit:cover over the whole section here: cover would
+   scale the picture up until it filled the height, which drags the phones up
+   the screen and into the words. The distance from the bottom is the whole
+   point.
+   -------------------------------------------------------------------------- */
+.hero__photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: var(--container);
+}
+
+/* Everything that is words. On a phone it is the whole hero; from 900px it is
+   the left-hand column, over the clear part of the photograph. */
+.hero__text {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -76,7 +149,7 @@
    fade-up so the wordmark itself is free to run the light sweep. */
 .hero__wordmark-wrap {
   position: relative;
-  margin-top: var(--space-4);
+  margin-top: var(--hero-gap);
 }
 
 .hero__wordmark-wrap::before {
@@ -137,56 +210,168 @@
 }
 
 /* ==========================================================================
-   3. DESCRIPTION
+   3. THE DIVIDER
+   A hairline out to each side of the four-pointed star. The star is the same
+   drawing used on the ticker, the offer pill and the sign-off — js/nav.js
+   puts it in; the two rules are the flex children either side of it.
+   ========================================================================== */
+/* WIDTH: the rules either side of the star are half what they were.
+
+   At full width they ran the entire text column — about 150px each on a 390px
+   phone — and a 14px ornament with 150px of rule on each side does not read as
+   an ornament between two rules, it reads as a line across the screen with a
+   dot in it. That is what was making the whole block feel stretched.
+
+   56% is arithmetic, not taste. Each rule is (width - star - two gaps) / 2, so
+   halving a rule means the container loses one whole rule's length: from 100%
+   to (100% + star + gaps) / 2, which on the widths this layout actually gets
+   is a shade under 57%. The star, the gaps and the rule weight are untouched —
+   only how far the rules reach. Back to full width at 900px, where the column
+   is already narrow and the line does not overreach. */
+.hero__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 56%;
+  margin-top: var(--hero-gap);
+}
+
+/* One rule each side, both growing to share whatever room is left over, so
+   the star stays in the middle and the pair spans the text column. */
+.hero__divider::before,
+.hero__divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--hero-rule);
+}
+
+.hero__divider-star {
+  display: flex;
+  flex: none;
+}
+
+.hero__divider-star svg {
+  width: var(--star-size-sm);
+  height: var(--star-size-sm);
+  fill: var(--hero-rule-star);
+}
+
+/* ==========================================================================
+   4. THE HEADLINE
+   IT WRAPS NOW, AND THAT IS THE POINT.
+
+   This rule used to carry `white-space: nowrap` and the whole comment here
+   explained how the size was shrunk until one unbroken line fitted a 320px
+   screen. It worked, and it cost too much: the line came out at 13.7px on a
+   390px phone, smaller than the paragraphs below it, so the second-loudest
+   sentence in the hero was the quietest thing on the screen.
+
+   nowrap is gone. The size is now chosen for the hierarchy — clearly under
+   the wordmark, clearly over the body — and the line breaks wherever it has
+   to. On a phone that is two lines. On a wide screen the column is long
+   enough that it stays on one by itself, with no rule needed to force it.
+
+   `text-wrap: balance` is what makes two lines acceptable: without it the
+   browser fills the first line and drops whatever is left onto the second,
+   which on this sentence strands "invitation." on its own. balance shares the
+   words out so the two lines come out close to even. It overrides the
+   `text-wrap: pretty` that 02-reset.css puts on every paragraph.
+   ========================================================================== */
+.hero__headline {
+  margin-top: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-hero-headline);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   5. THE OPENING PARAGRAPHS
+   A container of <p>s rather than one block of text — js/nav.js builds one
+   paragraph per entry in `hero.paragraphs`. The spacing between them is set
+   on the paragraphs themselves, so adding a fourth needs nothing here.
    ========================================================================== */
 .hero__lead {
-  margin-top: var(--space-4);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-body);
+  margin-top: var(--space-5);
+  max-width: var(--measure-hero);
+}
+
+/* --fs-hero-lead, not --fs-lead: the hero's paragraphs are a notch smaller
+   than the ones in the process steps and the features copy, which go on
+   reading --fs-lead and are untouched by this.
+
+   1.6 rather than --lh-body's 1.75. Across eleven lines on a 390px phone that
+   is about 26px of height back, and 1.6 on 16px type is still an easy read —
+   it is the leading, not the size, that was the cheaper thing to spend. */
+.hero__lead p {
+  font-size: var(--fs-hero-lead);
+  line-height: 1.6;
   color: var(--ink-soft);
-  max-width: var(--measure);
   text-wrap: pretty;
 }
 
+/* Between paragraphs only, never above the first or below the last. */
+.hero__lead p + p {
+  margin-top: var(--space-3);
+}
+
 /* ==========================================================================
-   4. CTA BUTTON
+   6. CTA BUTTON
    The button itself is the shared .btn--primary, defined in 06-buttons.css
-   because the template cards use exactly the same one. Only its position in
-   the hero is set here.
+   because the template previews use exactly the same one. Only its position
+   in the hero is set here.
    ========================================================================== */
+/* WIDTH: the button is sized by its own label, not by the column.
+
+   It used to be stretched to the full width of the text block on a phone —
+   a 350px pill around a 120px label, which reads as a banner rather than as
+   something to press. fit-content and an auto inline margin give it back its
+   own size and keep it centred.
+
+   The button's own padding, height, gradient, shadow, arrow, hover and focus
+   ring all live on .btn / .btn--primary in 06-buttons.css and are deliberately
+   not touched here: the template cards use exactly the same button, and this
+   is a width change only. Its 40px of horizontal padding was already the
+   comfortable figure the brief asked for. */
 .hero__cta-wrap {
-  margin-top: var(--space-5);
+  width: fit-content;
+  margin-top: var(--space-6);
+  margin-inline: auto;
 }
 
 /* ==========================================================================
-   5. SCROLL CUE
-   Purely decorative, so it is hidden from screen readers in the HTML.
+   7. SIGN-OFF
+   The quiet line under the button. Small, letter-spaced and muted so it reads
+   as a closing note rather than as another thing to do.
    ========================================================================== */
-.hero__cue {
-  margin-top: var(--space-6);
-  color: var(--ink-faint);
-  animation: cue-bob 2.4s var(--ease-soft) infinite;
+.hero__signoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  /* Closer to the button than the other gaps in this block, on purpose. The
+     sign-off is a closing note ON the call to action, not a separate beat
+     after it — at --space-6 it read as its own floating element. */
+  margin-top: var(--space-4);
+
+  font-family: var(--font-eyebrow);
+  font-weight: 500;
+  font-size: var(--fs-hero-signoff);
+  color: var(--ink-muted);
 }
 
-.hero__cue svg {
-  width: 22px;
-  height: 22px;
+.hero__signoff-star {
+  display: flex;
+  flex: none;
 }
 
-@keyframes cue-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
-}
-
-/* The load-in fade and the endless bob are two animations on one element,
-   so the bob only starts after the item has arrived. */
-.hero__cue.load-item {
-  animation:
-    rise-in var(--dur-slow) var(--ease-out) both,
-    cue-bob 2.4s var(--ease-soft) infinite;
-  animation-delay:
-    calc(var(--load-step, 0) * var(--stagger)),
-    calc((var(--load-step, 0) * var(--stagger)) + var(--dur-slow));
+.hero__signoff-star svg {
+  width: var(--star-size-sm);
+  height: var(--star-size-sm);
+  fill: var(--orange);
 }
 
 /* ==========================================================================

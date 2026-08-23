@@ -53,13 +53,69 @@
      Everything below reads from js/data/site-config.js.
      ====================================================================== */
 
+  /* The paragraphs under the wordmark.
+
+     One <p> per entry in `hero.paragraphs`, so where the breaks fall is a
+     decision made in the config rather than in the markup. The fallback
+     paragraph sitting in index.html is thrown away first, which is what makes
+     the page still readable with JavaScript switched off. */
+  function renderHeroParagraphs() {
+    var host = $('[data-hero-paragraphs]');
+    if (!host || !Array.isArray(cfg.hero.paragraphs)) { return; }
+
+    host.innerHTML = '';
+    cfg.hero.paragraphs.forEach(function (text) {
+      var p = document.createElement('p');
+      p.textContent = text;
+      host.appendChild(p);
+    });
+  }
+
+  /* The small star before the sign-off line. Decorative — the words next to
+     it say everything, so it is hidden from screen readers. */
+  function renderHeroSignOff() {
+    setText('[data-hero-signoff]', cfg.hero.signOff);
+
+    var wrap = $('[data-hero-signoff-wrap]');
+    if (!wrap || typeof iconSVG !== 'function') { return; }
+    if (wrap.querySelector('svg')) { return; }
+
+    var star = document.createElement('span');
+    star.className = 'hero__signoff-star';
+    star.setAttribute('aria-hidden', 'true');
+    star.innerHTML = iconSVG('star');
+    wrap.insertBefore(star, wrap.firstChild);
+  }
+
+  /* The little rule under the wordmark: a hairline, the four-pointed star,
+     another hairline.
+
+     The star is the SAME drawing used between the ticker items, on the offer
+     pill and on the sign-off line — pulled from js/icons.js rather than being
+     a new glyph invented for this one spot. The two rules are drawn by CSS;
+     only the star has to be put in from here. */
+  function renderHeroDivider() {
+    var host = $('[data-hero-divider]');
+    if (!host || typeof iconSVG !== 'function') { return; }
+
+    host.innerHTML = '';
+    var star = document.createElement('span');
+    star.className = 'hero__divider-star';
+    star.innerHTML = iconSVG('star');
+    host.appendChild(star);
+  }
+
   function renderBrandAndHero() {
     setText('[data-brand-name]', cfg.brand.name);
     setText('[data-tagline]', cfg.brand.tagline);
 
     setText('[data-hero-eyebrow]', cfg.hero.eyebrow);
     setText('[data-hero-heading]', cfg.hero.heading);
-    setText('[data-hero-description]', cfg.hero.description);
+    setText('[data-hero-tagline]', cfg.hero.tagline);
+
+    renderHeroDivider();
+    renderHeroParagraphs();
+    renderHeroSignOff();
 
     var cta = $('[data-cta]');
     var ctaLabel = $('[data-cta-label]');
@@ -216,27 +272,17 @@
 
   var nav = $('.nav');
   var sentinel = $('[data-nav-sentinel]');
-  var topNavHost = $('[data-top-nav]');
   var scrollObserver = null;
 
+  /* The bar has one scrolled state, and it now changes one thing: the bar
+     itself firms up with a hairline and a shadow.
+
+     It used to also hide the inline links and pull them out of the tab order.
+     That has gone — the links stay visible and reachable the whole way down
+     the page, so there is nothing here to take out of the tab order any more. */
   function setScrolledState(isScrolled) {
     if (!nav) { return; }
-
     nav.classList.toggle('nav--scrolled', isScrolled);
-
-    /* CSS already takes the links out of the tab order with
-       visibility: hidden. Setting tabindex too makes the intent explicit
-       and guards against any browser that treats visibility differently. */
-    if (topNavHost) {
-      var links = topNavHost.querySelectorAll('a');
-      for (var i = 0; i < links.length; i++) {
-        if (isScrolled) {
-          links[i].setAttribute('tabindex', '-1');
-        } else {
-          links[i].removeAttribute('tabindex');
-        }
-      }
-    }
   }
 
   function watchScrollPosition() {

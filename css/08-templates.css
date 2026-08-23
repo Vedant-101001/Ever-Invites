@@ -1,13 +1,17 @@
 /* ==========================================================================
    08-TEMPLATES.CSS  —  the template previews
    --------------------------------------------------------------------------
-   Each template is shown as a phone standing on the page, with its name,
-   price and buttons underneath. There is no card around it: no border, no
-   white panel, no padding. The phone sits directly on the section's cream
-   background, lifted by a soft shadow.
+   Each template is one white card standing on the section's cream background.
+   Inside the card, top to bottom: the phone, the name and price on one row,
+   the offer line, and the two buttons.
 
-   THE SHADOW IS A drop-shadow FILTER, NOT A box-shadow. That matters. The
-   picture file is a rectangle with a phone-shaped hole punched through the
+   The card itself — the white surface, the hairline border, the rounded
+   corners, the soft shadow and the small lift on hover — is NOT written here.
+   It is the shared `.card` look defined once in 03-layout.css, which every
+   card on the site uses. This file only adds what is specific to a template.
+
+   THE PHONE'S SHADOW IS A drop-shadow FILTER, NOT A box-shadow. That matters.
+   The picture file is a rectangle with a phone-shaped hole punched through the
    transparent parts, so box-shadow would draw a hard rectangle floating
    behind a rounded phone. A drop-shadow filter follows the transparency, so
    the shadow takes the phone's real outline.
@@ -33,9 +37,18 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-8);
-  align-items: start;
+  /* stretch, not start: every card in a row is drawn the full height of the
+     tallest one, so their borders line up top and bottom. A row of white
+     boxes ending at different heights looks like a mistake in a way that a
+     row of borderless phones never did. */
+  align-items: stretch;
 
-  max-width: var(--templates-max);
+  /* The single-column width. One card per row down here, and a card is a
+     visible box now — left to run the full width of a tablet it would leave a
+     300px phone stranded in the middle of a very wide white panel. From 860px
+     up, where the cards sit side by side, 99-responsive.css opens this back
+     out to --templates-max. */
+  max-width: var(--template-solo-max);
   margin-top: var(--space-6);
   margin-inline: auto;
 }
@@ -43,18 +56,40 @@
 
 /* ==========================================================================
    ONE TEMPLATE
+
+   NO CARD. There is no box, no border, no panel, no shadow and no background
+   of any kind. The phone stands on the section's own cream, the words sit
+   underneath it, and one hairline separates the two. Everything the visitor
+   reads as an object here is the phone itself.
+
+   Two elements all the same. `.template` is the grid cell and the thing that
+   scroll-reveals; `.template__panel` inside it holds the contents and takes
+   the cell's full height, which is what keeps two templates in a row the same
+   height and their buttons on the same line.
    ========================================================================== */
+
+/* The grid cell. Nothing visible of its own — it exists to be revealed, and
+   to hand its full height down to the column inside it. */
 .template {
+  display: flex;
+}
+
+.template__panel {
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  width: 100%;
+  /* Fills whatever height `align-items: stretch` handed the grid cell, so
+     every template in a row is the same height and their buttons line up. */
+  height: 100%;
 }
 
 
 /* ==========================================================================
    THE PHONE
    ========================================================================== */
-.template .card__phone {
+.template__panel .card__phone {
   width: 100%;
   max-width: var(--phone-w);
   margin-inline: auto;
@@ -72,7 +107,12 @@
 
   /* Two shadows, not one: a tight close shadow and a wide soft one. Together
      they read as a real object lifted off the page. A single shadow reads as
-     a sticker stuck onto it. */
+     a sticker stuck onto it.
+
+     These values are tuned for the CREAM background the phone stands on. They
+     were briefly eased back while the phone sat on a white card, because the
+     same shadow reads heavier on plain white; the card is gone and the cream
+     is back, so they are back too. */
   filter:
     drop-shadow(0 8px 16px rgba(20, 17, 15, 0.10))
     drop-shadow(0 24px 48px rgba(20, 17, 15, 0.14));
@@ -83,10 +123,15 @@
 }
 
 /* Only on devices with a real pointer. On a phone a "hover" is a tap, and a
-   picture that shifts under your finger feels broken rather than alive. */
+   picture that shifts under your finger feels broken rather than alive.
+
+   ONE LIFT. The phone is the only thing that moves — there is no card behind
+   it any more to move as well. It was briefly halved to 3px while the card
+   was there, because the card's own 3px lift added to it and 9px of travel
+   read as a jump; alone, it goes back to the 6px it had before. */
 @media (hover: hover) {
 
-  .template:hover .card__phone-img {
+  .template__panel:hover .card__phone-img {
     transform: translateY(-6px);
     filter:
       drop-shadow(0 10px 20px rgba(20, 17, 15, 0.12))
@@ -132,15 +177,43 @@
 
 
 /* ==========================================================================
-   THE WORDS AND BUTTONS BELOW
-   Unchanged from before, other than losing the panel they used to sit in.
-   Capped at the phone's width and left-aligned beneath it.
+   THE WORDS AND BUTTONS
+   The name, the price, the offer and the two buttons, in a column under the
+   phone, separated from it by one hairline.
+
+   NO BOX, NO FILL, NO SHADOW. This group has been through a box with a tinted
+   fill and a bordered panel, and it is back to none of them. What holds it
+   together now is that everything shares one width — the phone's — and that
+   single line across the top of it. That is enough: the four things read as
+   belonging to the picture above them, rather than as a separate card sitting
+   under it.
    ========================================================================== */
 .card__body {
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  /* Capped to the phone's width and centred under it, so the words, the line
+     and the picture all share one column and one set of edges. */
   max-width: var(--phone-w);
-  margin-top: var(--space-4);
   margin-inline: auto;
+
+  /* THE DIVIDER.
+
+     Drawn as this element's top border rather than as a rule of its own, which
+     is what guarantees it can only ever be as wide as the words beneath it.
+     A separate element would have to be given a width, and that width would be
+     one more thing to keep in step with --phone-w; a border cannot drift.
+
+     The margin above it and the padding below it are the same step, so the
+     line sits in the middle of its own clear space rather than closer to one
+     side than the other. */
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-4);
+
+  /* Takes up whatever height is left over in a stretched cell, which is what
+     lets the buttons sit at the bottom of it. */
+  flex: 1 1 auto;
 }
 
 /* The name and the price share one row.
@@ -176,29 +249,55 @@
   flex: none;
 }
 
+/* Both prices are set in the display serif rather than the body sans.
+
+   In Inter these two numbers looked like values in a form — the same face the
+   paragraphs are set in, so nothing marked them out as prices at all. In
+   Playfair they read as a price written deliberately, which is what a
+   crossed-out "was" and a "now" are meant to be. */
 .card__price-was {
-  font-family: var(--font-body);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--fs-price-was);
   color: var(--ink-muted);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
 
+/* The figure that should catch the eye first in the whole panel: the heaviest
+   weight on the card, and the largest thing in the box after the name. */
 .card__price-now {
-  font-family: var(--font-body);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-price);
   line-height: 1.2;
   color: var(--ink);
 }
 
-/* The offer line, directly under the name */
+/* The offer, as a small pill on its own line under the price row.
+
+   Still Montserrat, still small, spaced and uppercase — that was already
+   doing the right job, and a label is what this is. What has changed is that
+   it now sits in an amber pill instead of running loose as a caption, which
+   is the difference between a line of small print and a price tag.
+
+   `inline-flex`, not `flex`: the pill has to shrink to its own words. Full
+   width it would stretch the length of the panel and start to look like a
+   promotional banner, which is exactly what it should not look like.
+
+   NO BORDER, NO SHADOW, NO GRADIENT on the pill. The amber fill and the
+   serif price above it are carrying this; anything more and it turns into a
+   coupon. */
 .card__offer {
-  display: flex;
+  display: inline-flex;
+  align-self: flex-start;   /* stops the flex column stretching it full width */
   align-items: center;
   gap: var(--space-1);
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
+
+  padding: 4px 12px;
+  background-color: var(--amber-wash);
+  border-radius: var(--radius-pill);
 
   font-family: var(--font-eyebrow);
   font-weight: 500;
@@ -215,10 +314,16 @@
   fill: var(--orange);
 }
 
+/* `margin-top: auto` pushes the buttons to the bottom of the card and soaks
+   up any spare height above them. In a row of equal-height cards this is what
+   keeps both pairs of buttons on the same line even when one template's name
+   wraps onto a second line and the other's does not. --space-4 is the floor,
+   so they never crowd the offer line above. */
 .card__actions {
   display: flex;
   gap: var(--space-2);
-  margin-top: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
 }
 
 /* The two buttons split the width evenly and stay side by side at every

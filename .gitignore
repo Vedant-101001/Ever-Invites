@@ -13,3 +13,26 @@ tools/trimmed/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Dependencies. Nothing here installs any, but if a build step is ever added
+# this stops thousands of files being pushed to the live site by accident.
+node_modules/
+
+# Secrets. There is no .env in this project and there should never be one —
+# every file in this folder is served publicly, so a key put in one would be
+# readable by anyone. This is here so that if a form service or an API is
+# ever wired up, the key cannot be committed by mistake.
+.env
+.env.*
+!.env.example
+
+# The full-resolution phone artwork that tools/trim-phone-mockups.ps1 crops
+# down into assets/templates/. About 3.2 MB, and the website never asks for
+# any of it — only the trimmed WebP and PNG in assets/templates/ are served.
+# Kept on disk and kept in the git history, just not deployed from here on.
+assets/originals/
+
+# Claude Code settings that belong to one machine, not to the project.
+# .claude/launch.json IS committed on purpose — it is how the dev server is
+# started, and it pairs with tools/serve.js.
+.claude/settings.local.json

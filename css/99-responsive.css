@@ -30,18 +30,14 @@
     gap: var(--space-3);
   }
 
-  .hero__cta-wrap {
-    width: 100%;
-  }
+  /* NOTHING ABOUT THE HERO BUTTON HERE ANY MORE.
 
-  /* Scoped to the hero on purpose. The template cards use the same button,
-     and they must stay side by side rather than going full width. */
-  .hero__cta-wrap .btn {
-    display: flex;
-    width: 100%;
-    max-width: 320px;
-    margin-inline: auto;
-  }
+     This block used to stretch it: width 100% on the wrapper, and display
+     flex / width 100% / max-width 320px on the button itself, so on a small
+     phone it ran the full width of the text column. It has been removed
+     rather than overridden — the button is sized by its label now, in
+     .hero__cta-wrap in 05-hero.css, and a rule here fighting that rule would
+     only be something to trip over later. */
 }
 
 
@@ -100,11 +96,18 @@
 /* ==========================================================================
    UNDER 480px — the phone mockups shrink a little
    They must never touch the edges of the screen.
+
+   THE WORDS SHRINK WITH THE PHONE, not just the phone. The divider is the top
+   border of the text block, so the text block's width IS the divider's width —
+   and the whole point of that line is that it runs exactly as wide as the
+   picture above it and the buttons below it. Cap the phone alone and the line
+   overhangs the phone by 60px on a small screen, which is the one thing it
+   must never do.
    ========================================================================== */
 @media (max-width: 479px) {
 
-  .template .card__phone,
-  .template .card__body {
+  .template__panel .card__phone,
+  .template__panel .card__body {
     max-width: var(--phone-w-sm);
   }
 }
@@ -128,6 +131,18 @@
   .templates__list {
     grid-template-columns: repeat(auto-fit, minmax(var(--phone-col-min), 1fr));
     gap: var(--space-6);
+
+    /* Releases the narrow single-column cap set in 08-templates.css, now that
+       there is more than one card on the row to fill the width.
+
+       Written as an override HERE rather than as a `max-width: 859px` rule of
+       its own, on purpose. A 859/860 pair looks watertight but is not: on a
+       screen whose width lands on a fraction of a pixel — which is normal on
+       a scaled display — the real viewport can measure 859.2px, and that is
+       neither "at most 859" nor "at least 860". Both rules miss, and the
+       cards fall back to whatever the base rule said. Overriding one base
+       value at one breakpoint cannot leave a gap like that. */
+    max-width: var(--templates-max);
   }
 }
 
@@ -185,51 +200,211 @@
 
 
 /* ==========================================================================
-   720px AND UP — the feature cards go into two columns
-   Below this width they are a single stack, and the last card is an ordinary
-   card like all the others.
+   600px AND UP — the notebook's binding widens
+   Below this, the binding is the narrower 32px set in 10-features.css: on a
+   small phone it costs width that the words need more. It is never removed at
+   any size — the rings are the only thing making this a notebook rather than a
+   plain list, and a plain list is exactly what it would go back to being.
+
+   Only the two custom properties change, and they are set on .features rather
+   than on .notebook so the heading block moves with it. The ring column, the
+   page's padding and the heading block's alignment are all written in terms of
+   them, so all three step across together and cannot fall out of line.
    ========================================================================== */
-@media (min-width: 720px) {
+@media (min-width: 600px) {
 
-  .features__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* The last card spans both columns when there is an odd number of them,
-     so it is never left as an orphan beside an empty space. js/features.js
-     decides which card that is and adds this class. */
-  .feature--wide {
-    grid-column: 1 / -1;
-
-    /* Spanning cards do not simply stretch — they change shape. The icon
-       moves to the left with the words in a column beside it, so the card
-       reads as a wide card rather than a tall one that got pulled. */
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-
-  .feature--wide .feature__title {
-    margin-top: 0;
-  }
-
-  /* Without this the paragraph would run the full 1040px, which is far too
-     long a line to read comfortably. */
-  .feature--wide .feature__body {
-    max-width: var(--measure-feature);
+  .features {
+    --bind: var(--notebook-bind);
+    --page-pad: var(--space-6);
   }
 }
 
 
 /* ==========================================================================
-   900px AND UP — the three inline nav links appear
-   Below this width the hamburger is the only way to navigate, in both
-   scroll states.
+   900px AND UP — the three inline nav links appear, and the hero splits in two
+   Below this width the hamburger is the only way to navigate, in both scroll
+   states, and the hero is a single centred column of words laid over the
+   portrait crop, with the phones in the picture below them.
    ========================================================================== */
 @media (min-width: 900px) {
 
   .nav__links {
     display: block;
+  }
+
+  /* ---- THE HERO SPLITS INTO TWO COLUMNS ----
+
+     The picture is the background of the section at every width. What changes
+     here is the crop and the anchoring: below 900px it is the portrait file
+     hung from the bottom edge at its own proportions, with the words above the
+     phones; here it is the landscape file stretched over the whole section,
+     with the words beside them on the clear left-hand side of the scene. */
+  .hero {
+    justify-content: center; /* the column of words sits vertically centred */
+    text-align: left;
+    padding-top: calc(var(--nav-h) + var(--space-6));
+    /* The reserve the phone layout keeps under the words is not needed here —
+       the landscape crop puts the phones out to the RIGHT of the text column,
+       not under it. Back to an ordinary bottom padding. */
+    padding-bottom: var(--space-7);
+    background-color: transparent;
+  }
+
+  /* The rhythm inside the text block opens back up once there is room. */
+  :root {
+    --hero-gap: var(--space-4);
+  }
+
+  /* Hung from the bottom on a phone; stretched over the whole section here. */
+  .hero__photo {
+    inset: 0;
+  }
+
+  .hero__photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* CENTRED, not pinned right — and that is the opposite of what it looks
+       like it should be.
+
+       Anchoring the right edge keeps the whole right of the scene on screen,
+       which sounds correct because that is where the phones are. But `cover`
+       then crops entirely from the LEFT, and as it does, everything in the
+       picture slides left with it — including the phones. Measured at 1280px
+       wide, right-anchoring brought the phones to 39% of the screen, well
+       inside the text column. Centring the crop takes a little off each side
+       instead and holds the phones out at 59%, clear of the words. */
+    object-position: 50% 50%;
+  }
+
+  /* THE SCRIM — a veil of paper colour under the words.
+
+     WHY IT IS HERE AND NOT SOMETHING ELSE. The photograph's left side is
+     mostly clear cream and the text reads fine over it, but not entirely: the
+     wax seal and its wooden stamp sit in the bottom-left corner, and how much
+     of the clear area survives depends on the shape of the window, because
+     `cover` crops the sides of a 16:9 picture whenever the hero is taller than
+     that. Measured across desktop sizes, between 3.6% and 13% of the text's
+     area was landing on something too dark to read against.
+
+     The alternatives were worse. Darkening the type would fight the whole
+     design; a solid panel would put a hard-edged box over a photograph. This
+     is the page's own paper colour, at 85%, fading to nothing well before it
+     reaches the phones — so the picture still reads as a picture, and the
+     words always have calm paper behind them.
+
+     It sits above the photograph and below the words. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to right,
+      var(--hero-scrim) 0%,
+      var(--hero-scrim) 48%,
+      var(--hero-scrim-fade) 60%
+    );
+  }
+
+  /* The column of words is pushed to the LEFT of the hero. Without this it
+     inherits the centring used when the hero is a single stack, and the whole
+     column sits in the middle of the frame — directly over the phones. */
+  .hero__inner {
+    align-items: flex-start;
+  }
+
+  /* The words take the left of the frame and stop well short of the phones. */
+  .hero__text {
+    align-items: flex-start;
+    width: var(--hero-text-col);
+    max-width: var(--hero-text-col);
+  }
+
+  /* THE WORDMARK NEEDS ITS OWN SIZE ONCE THE COLUMN NARROWS — same reason as
+     the headline below, and it was WRAPPING before this rule existed.
+
+     "Ever Invites" set in Playfair 700 is 5.24 times as wide as it is tall.
+     The narrowest the text column ever gets is at exactly 900px, where the
+     gutter is still fluid: 900 - 2x45 = 796 of container, 45% of that = 358px.
+     The shared --fs-hero puts the wordmark at 8.4vw = 75.6px there, which
+     wants 396px — so it broke onto a second line, directly under a rule
+     whose whole job is to sit under a single line. (It did this at the old
+     9.5vw too, which wanted 448px. The type reduction made it closer but
+     did not fix it.)
+
+     7.4vw asks for 349px at 900, inside the column with room to spare, and
+     reaches the same 5.5rem cap as --fs-hero by 1189px — so on a full-size
+     screen nothing has changed except that it can no longer wrap. */
+  .hero__wordmark {
+    font-size: clamp(2.125rem, 7.4vw, 5.5rem);
+  }
+
+  /* The rules either side of the star are halved on a phone, where they ran
+     the whole screen. Here the text column is only 45% of the frame and the
+     divider is already short, so it goes back to spanning it. */
+  .hero__divider {
+    width: 100%;
+  }
+
+  /* THE BUTTON STOPS CENTRING ITSELF.
+
+     .hero__cta-wrap carries `margin-inline: auto` so it sits in the middle
+     of the centred phone layout. Here the column is left-aligned, and an
+     auto inline margin on a flex item OVERRIDES align-items: flex-start —
+     it eats the free space on both sides and centres the item regardless.
+     Left unreset, the button alone sat 58px in from the eyebrow, the
+     headline and the sign-off, which all start at the column edge. */
+  .hero__cta-wrap {
+    margin-inline: 0;
+  }
+
+  /* THE HEADLINE NEEDS ITS OWN SIZE ONCE THE COLUMN NARROWS.
+
+     Below 900px the words have the whole screen. Here they have
+     --hero-text-col of it — 45% — so the same 5.6vw would run far outside the
+     column and across the photograph.
+
+     THE ORDER MATTERS MORE THAN THE ONE-LINE HABIT. The previous value here
+     was clamp(0.8rem, 1.8vw, 1.35rem), chosen so the sentence never broke.
+     At 900px that is 16.2px against 16px of body copy — the two are the same
+     size to the eye, and the hierarchy the phone layout now gets right would
+     have come apart the moment the window widened past 900. So this is sized
+     for the hierarchy first, exactly as the phone is.
+
+     What that costs: between 900px and about 1160px the sentence takes two
+     balanced lines, because the line wants 474px at 24px and the column is
+     only 358px at 900. From roughly 1160px up the column is long enough and
+     it settles onto one line by itself — no nowrap anywhere, at any width.
+     Two even lines under the divider is a fair price for a headline that is
+     visibly a headline.
+
+     THE CAP IS 1.5rem AND THE MEASUREMENT IS WHY. The widest the column ever
+     gets is 497px: the container caps at 1200px and loses 48px of gutter each
+     side, and 45% of what is left is 497. This sentence measures 19.73px of
+     width per 1px of font-size, so one line needs the font to stay under
+     497 / 19.73 = 25.19px. A 1.625rem cap was tried first and came to 26px,
+     which wants 513px — eight pixels over, and enough to break a 1920px
+     screen onto two lines for no reason. 1.5rem asks for 474px and clears it
+     with room to spare. */
+  .hero__headline {
+    font-size: clamp(1.5rem, 1.9vw, 1.5rem);
+  }
+
+  /* The eyebrow reads left to right now, so one rule leads into the label
+     instead of two sitting either side of it. The shared `.eyebrow` is left
+     alone — the hero is the only place it is not centred. */
+  .hero__eyebrow {
+    justify-content: flex-start;
+  }
+
+  .hero__eyebrow::after {
+    display: none;
+  }
+
+  .hero__signoff {
+    justify-content: flex-start;
   }
 }
 
@@ -238,21 +413,13 @@
    SHORT SCREENS — phones held sideways, or a small desktop window
    ========================================================================== */
 
-/* The scroll cue is the first thing to go when height is scarce */
-@media (max-height: 600px) {
-
-  .hero__cue {
-    display: none;
-  }
-}
-
 /* In landscape the hero stops trying to fill the screen and simply grows to
    fit its content, so nothing is ever cut off or scrolled past. */
 @media (orientation: landscape) and (max-height: 600px) {
 
   .hero {
     min-height: auto;
-    padding-top: calc(var(--nav-h-mobile) + var(--space-5));
+    padding-top: calc(var(--nav-h-mobile) + var(--space-4));
     padding-bottom: var(--space-5);
   }
 
@@ -280,16 +447,56 @@
   }
 }
 
+/* A phone held sideways is WIDE, and below 900px it still gets the portrait
+   crop. At its natural proportions that is nearly twice the screen width
+   tall — an 850px handset would be handed a 1640px photograph and a reserve
+   to match, which is absurd. So in landscape the picture stops hanging at
+   full height and becomes a band across the foot of the section showing the
+   phones and little else, with the reserve cut to match the band.
+
+   The 67% is the same measurement as everywhere else, converted: the phone
+   bezels start 47.56% down the file, and 0.4756 of the 1160px that overflows
+   a 473px-tall band is where the band has to start reading from. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 899px) {
+
+  /* The band, plus the same --space-6 the upright layout keeps between the
+     sign-off and the first thing in the photograph. Without it the sign-off
+     would sit hard against the top edge of the band, which is not cream —
+     the band starts partway down the picture. */
+  .hero {
+    padding-bottom: calc(56vw + var(--space-6));
+  }
+
+  .hero__photo {
+    height: 56vw;
+  }
+
+  .hero__photo-img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 67%;
+  }
+}
+
 
 /* ==========================================================================
    VERY WIDE SCREENS — 1600px and up
-   The container is already capped at 1200px. This just stops the hero copy
-   from looking marooned in the middle of a huge empty screen by letting the
-   amber glow spread a little further behind the wordmark.
+   The container is already capped at 1200px. This widens the amber glow a
+   little so the wordmark does not look marooned in the middle of a very large
+   screen.
+
+   NOTE: this rule used to be written as `.hero::before`, which was a mistake
+   — the glow is drawn by `.hero__wordmark-wrap::before`, and `.hero::before`
+   did not exist at all, so the rule had never done anything. It went unnoticed
+   because a rule pointing at a pseudo-element that is never created simply has
+   no effect. It matters now, because `.hero::before` HAS been created — it is
+   the scrim over the photograph — and left as it was, this would have shrunk
+   that scrim to 46% on wide screens and pulled the paper out from under the
+   right-hand end of the words. Pointed at the element the comment always meant.
    ========================================================================== */
 @media (min-width: 1600px) {
 
-  .hero::before {
-    width: 46%;
+  .hero__wordmark-wrap::before {
+    width: 146%;
   }
 }

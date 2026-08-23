@@ -1,12 +1,20 @@
 /* ==========================================================================
-   FEATURES.JS  —  builds the "Why EverInvites" cards
+   FEATURES.JS  —  builds the "Why EverInvites" notebook page
    --------------------------------------------------------------------------
-   Every card on this section comes from the `features.items` list in
-   js/data/site-config.js. Add an entry there and a card appears here,
-   already styled, already animated, already in the right place.
+   Every row on this section comes from the `features.items` list in
+   js/data/site-config.js. Add an entry there and a row appears here, already
+   styled, already animated, already in the right place.
 
-   Each card's picture is looked up from js/icons.js by the short name given
-   in the config, so changing a picture never means touching the wording.
+   Each row's picture is looked up from js/icons.js by the short name given in
+   the config, so changing a picture never means touching the wording.
+
+   THE PAGE ITSELF IS NOT BUILT HERE. The spiral binding and the orange margin
+   rule are drawn by 10-features.css as repeating patterns on the page, not as
+   a fixed number of hand-placed rings. That is deliberate: the page gets
+   taller when an item is added, when a paragraph wraps onto another line, or
+   simply when the window is narrow, and anything counted out in advance would
+   drift out of step or run out. Nothing in this file knows how tall the page
+   is, and nothing needs to.
    ========================================================================== */
 
 (function () {
@@ -18,19 +26,10 @@
   }
 
   var cfg = SITE_CONFIG.features;
-  var grid = document.querySelector('[data-features-grid]');
-  if (!cfg || !grid || !Array.isArray(cfg.items)) { return; }
+  var list = document.querySelector('[data-features-list]');
+  if (!cfg || !list || !Array.isArray(cfg.items)) { return; }
 
   var icons = (typeof ICONS !== 'undefined') ? ICONS : {};
-
-  /* How far behind the left-hand card its right-hand neighbour arrives.
-
-     Deliberately a row-pair stagger rather than a running one. If every card
-     waited a little longer than the one before it, the seventh would sit
-     blank for half a second after it was already on screen — which reads as
-     the page being slow, not as choreography. Pairing keeps every card
-     feeling immediate while still arriving in order. */
-  var ROW_STAGGER_MS = 110;
 
 
   function setText(selector, value) {
@@ -40,53 +39,46 @@
     }
   }
 
-  /* Builds one card.
+  /* Builds one row: the icon in the left margin, then the title, then the
+     body underneath it.
 
-     THE FULL-WIDTH RULE, in plain English:
-     the cards sit in two columns, so an odd number of them always leaves the
-     last one alone on its own row with a gap beside it. When that happens,
-     that last card is widened to fill the row and laid out sideways instead.
+     No number, and no stagger on the way in. These six are not a sequence —
+     they are six separate things that happen to be true — so nothing counts
+     them off and nothing arrives in a queue. The icons are the markers. */
+  function buildItem(item) {
+    var row = document.createElement('li');
+    row.className = 'note';
 
-     With seven features that is card seven. If an eighth is ever added the
-     count becomes even, the rows fill up neatly four-by-two, and no card is
-     widened at all — this works itself out, with nothing to remember. */
-  function buildCard(item, index, total) {
-    var isLast = (index === total - 1);
-    var leavesAnOrphan = (total % 2 === 1);
-    var spansFullWidth = isLast && leavesAnOrphan;
+    /* Hands the row to the shared reveal system in js/animations.js, which
+       fades it up on its own as it comes into view and then stops watching
+       it. No data-reveal-delay: a delay is what makes a stagger, and each
+       row here should arrive the moment it is reached. */
+    row.setAttribute('data-reveal', '');
 
-    var card = document.createElement('article');
-    card.className = 'card feature' + (spansFullWidth ? ' feature--wide' : '');
-
-    /* Hands the card to the shared reveal system in js/animations.js.
-       A card in the left column arrives immediately; its neighbour on the
-       right follows 110ms later. A full-width card has no neighbour, so it
-       arrives immediately too. */
-    card.setAttribute('data-reveal', '');
-    card.setAttribute('data-reveal-delay',
-      String(spansFullWidth ? 0 : (index % 2) * ROW_STAGGER_MS));
-
-    var tile = document.createElement('div');
-    tile.className = 'feature__icon';
-    tile.innerHTML = icons[item.icon] || '';
+    /* aria-hidden because the drawing repeats the title beside it. A screen
+       reader that announced both would say everything twice. */
+    var icon = document.createElement('span');
+    icon.className = 'note__icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = icons[item.icon] || '';
 
     var text = document.createElement('div');
-    text.className = 'feature__text';
+    text.className = 'note__text';
 
     var title = document.createElement('h3');
-    title.className = 'feature__title';
+    title.className = 'note__title';
     title.textContent = item.title;
 
     var body = document.createElement('p');
-    body.className = 'feature__body';
+    body.className = 'note__body';
     body.textContent = item.body;
 
     text.appendChild(title);
     text.appendChild(body);
 
-    card.appendChild(tile);
-    card.appendChild(text);
-    return card;
+    row.appendChild(icon);
+    row.appendChild(text);
+    return row;
   }
 
   function render() {
@@ -98,14 +90,13 @@
     var cta = document.querySelector('[data-features-cta]');
     if (cta) { cta.setAttribute('href', cfg.cta.href); }
 
-    grid.innerHTML = '';
+    list.innerHTML = '';
 
-    var total = cfg.items.length;
-    cfg.items.forEach(function (item, index) {
-      grid.appendChild(buildCard(item, index, total));
+    cfg.items.forEach(function (item) {
+      list.appendChild(buildItem(item));
     });
   }
 
-  runSection('the Why EverInvites cards', render);
+  runSection('the Why EverInvites notebook', render);
 
 }());

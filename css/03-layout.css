@@ -96,12 +96,15 @@
 
 /* --------------------------------------------------------------------------
    CARD
-   The shared look of every card on the site — the white surface, the hairline
-   border, the rounded corners, the soft shadow, and the small lift on hover.
+   The shared look of a card — white surface, hairline border, rounded corners,
+   soft shadow, small lift on hover.
 
-   Used by the template cards in Section 2 and the feature cards in Section 4.
-   They must look like they came from the same studio, so the appearance is
-   defined once, here, and each section only adds what is unique to it.
+   ⚠ NOTHING ON THE SITE USES THIS AT THE MOMENT. It was written for the
+   template previews and the feature cards; the features are a notebook page
+   now, and the template previews have gone back to a phone standing on the
+   section background with no box around it. It is left here, unused, because
+   this is the one place a card look should ever be defined — if a card is
+   wanted again, add the class rather than writing a second one.
    -------------------------------------------------------------------------- */
 .card {
   background-color: var(--surface);

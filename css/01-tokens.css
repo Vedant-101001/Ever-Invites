@@ -23,8 +23,21 @@
   --orange-bright:    #F7941D;   /* ribbon highlight / gradient start */
   --orange-deep:      #D9531E;   /* ribbon shadow / gradient end, hover state */
   --amber:            #F59E0B;   /* Amber Minimal accent — glows, subtle fills */
-  --amber-wash:       #FEF3E2;   /* tinted wash — the feature icon tiles sit on this */
-  --amber-wash-deep:  rgba(245, 158, 11, 0.18);  /* ...and deepen to this on hover */
+  --amber-wash:       #FEF3E2;   /* fill behind the offer pill on a template card */
+  --amber-wash-deep:  rgba(245, 158, 11, 0.18);  /* ...its deeper partner — reserved, unused */
+  --amber-band:       #FCF4E7;   /* warm wash behind the features section. Meant to read as
+                                    the same paper as the rest of the site, a shade warmer —
+                                    NOT as a separate coloured block. It was #FBEAD2, which
+                                    was twice as saturated and popped out of the page. Half
+                                    the colour, and about a third of the distance from
+                                    --cream, is enough: you still see where the band starts
+                                    and stops, and the white notebook page still lifts off
+                                    it, but it no longer competes with the orange the
+                                    buttons are drawn in.
+
+                                    Do not take it much further. At around #FDF8F1 the edge
+                                    against --cream stops being visible at all and the
+                                    section reads as one flat run of background. */
 
   /* ------------------------------------------------------------------
      INK — the wordmark black is warm, not neutral
@@ -50,12 +63,41 @@
   --hairline-strong:  rgba(20, 17, 15, 0.14);
   --ink-wash:         rgba(20, 17, 15, 0.04);   /* faint tint behind the secondary button on hover */
   --orange-ring:      rgba(242, 106, 33, 0.10); /* soft halo around an active step number */
-
+  /* The little rule under the hero wordmark. A muted gold rather than the
+     brand orange: it sits directly beneath the wordmark, which is already
+     filled with the orange gradient, and a second orange that close would
+     compete with it instead of framing it. */
+  --hero-rule:        #DCC6A0;   /* the two hairlines */
+  --hero-rule-star:   #C0A063;   /* ...and the small ornament between them */
+  /* A veil of the page's own paper colour, laid over the left of the
+     photograph so the words always have something calm behind them. Strong
+     enough that even the darkest thing in the picture cannot drag the text
+     below a readable contrast, and it fades out completely before it reaches
+     the phones. Pre-mixed from --cream: if you change --cream, change this. */
+  --hero-scrim:       rgba(253, 251, 245, 0.85);
+  /* The same colour with no opacity at all, for the far end of that fade.
+     Written out rather than using the keyword `transparent`, which is really
+     transparent BLACK — fading cream to it can pull a grey cast through the
+     middle of the gradient. Fading to the same colour at zero alpha cannot. */
+  --hero-scrim-fade:  rgba(253, 251, 245, 0);
+  /* THE CREAM AT THE TOP OF THE PORTRAIT PHOTOGRAPH, sampled from the file
+     rather than picked by eye: the average of the top twelve rows of
+     assets/Potrait.jpeg is #F9F4EE. Below 900px the hero is painted this
+     colour and the photograph is hung from the BOTTOM of the section, so the
+     paper above the picture and the paper inside it are the same colour and
+     there is no seam where the two meet. It is deliberately NOT --cream:
+     that is the page's #FDFBF5, four shades lighter, and the join would show.
+     If you ever replace the photograph, re-sample this. */
+  --hero-photo-cream: #F9F4EE;
   --brand-gradient:   linear-gradient(135deg, var(--orange-bright) 0%, var(--orange) 55%, var(--orange-deep) 100%);
   --glow-amber:       radial-gradient(ellipse at center, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0) 68%);
 
   --shadow-sm:        0 1px 2px rgba(20, 17, 15, 0.04), 0 2px 8px rgba(20, 17, 15, 0.04);
   --shadow-md:        0 4px 12px rgba(20, 17, 15, 0.06), 0 12px 32px rgba(20, 17, 15, 0.07);
+  /* The notebook page. Deeper than --shadow-md because this one has to hold a
+     sheet of paper off a coloured band and read as a physical object, not as a
+     panel resting on the page. */
+  --shadow-page:      0 12px 28px rgba(20, 17, 15, 0.12), 0 2px 6px rgba(20, 17, 15, 0.08);
   --shadow-cta:       0 4px 14px rgba(242, 106, 33, 0.24), 0 10px 30px rgba(242, 106, 33, 0.18);
   --shadow-cta-hover: 0 6px 18px rgba(242, 106, 33, 0.30), 0 16px 40px rgba(242, 106, 33, 0.22);
 
@@ -108,9 +150,56 @@
   --font-eyebrow: 'Montserrat', system-ui, sans-serif;  /* small uppercase labels only */
 
   /* Fluid scale — these grow with the screen, so type needs no media queries */
-  --fs-hero:    clamp(2.75rem, 9.5vw, 7rem);
+  /* THE WORDMARK — "Ever Invites". The largest thing in the hero, and it has
+     to stay unmistakably larger than the headline under it.
+
+     It went 44px -> 34px -> 38px -> 42px on a 390px phone. 44 was too big
+     back when the text block still ran down over the photograph; 34
+     overcorrected; 38 and then 42 walked it back up once the layout had the
+     room. The floor is what decides this on a phone: 8.4vw only asks for
+     32.8px at 390, so anything narrower than 500px gets the 2.625rem floor.
+
+     42px keeps a comfortable margin at the narrow end — "Ever Invites" sets
+     about 5.2px wide per 1px of font-size, so 42px wants 220px and the
+     smallest container this layout has is 280px at 320px wide.
+
+     The cap is untouched, so desktop is exactly as it was. */
+  --fs-hero:    clamp(2.625rem, 8.4vw, 5.5rem);
+  /* THE HEADLINE UNDER THE DIVIDER — "Every celebration begins with an
+     invitation."
+
+     THE ONE-LINE RULE IS GONE, AND THAT IS THE WHOLE POINT OF THIS SIZE.
+
+     This line used to carry `white-space: nowrap`, which meant it could
+     never break — so on a narrow screen the only way to make it fit was to
+     make it small. It ended up at 13.7px on a 390px phone, SMALLER than the
+     15-16px paragraphs underneath it. The hierarchy read backwards: the
+     sentence meant to be second-loudest was the quietest thing on screen.
+
+     Dropping nowrap trades one line for a readable size, deliberately. At
+     5.6vw the headline is 21.8px at 390 — comfortably below the 38px
+     wordmark and comfortably above the 15.2px body, so the order reads at a
+     glance instead of needing to be measured. It wraps to two lines on a
+     phone; `text-wrap: balance` in 05-hero.css is what keeps those two lines
+     close to even rather than stranding a word on its own.
+
+     The 1.3125rem floor holds it at 21px down at 320px, where 5.6vw alone
+     would drop it to 17.9px and start closing the gap on the body text. */
+  --fs-hero-headline: clamp(1.3125rem, 5.6vw, 1.75rem);
+  --fs-hero-signoff:  0.875rem;                         /* "Thoughtfully crafted…" */
   --fs-h2:      clamp(1.9rem, 4vw, 3rem);
   --fs-lead:    clamp(1rem, 1.05vw + 0.82rem, 1.1875rem);
+  /* THE HERO'S OWN PARAGRAPH SIZE, two notches under --fs-lead now.
+     Separate from --fs-lead ON PURPOSE: that token is also read by the
+     process steps and the features copy, and neither of those is being
+     changed.
+
+     15.2px on a 390px phone, down from 15.9. That is a real step but a
+     small one, and it is as far as this goes: at 1.6 leading, 15px Inter is
+     still an easy read, and 14 would not be. THIS IS THE FLOOR. If the hero
+     ever needs to be shorter again, take it out of the spacing or out of
+     the wordmark — not out of here. */
+  --fs-hero-lead: clamp(0.9375rem, 0.5vw + 0.83rem, 1rem);
   --fs-body:    1rem;
   --fs-nav:     0.9375rem;
   --fs-eyebrow: clamp(0.6875rem, 0.9vw, 0.8125rem);
@@ -120,13 +209,19 @@
   --fs-cta:       1rem;
   --fs-marquee:    clamp(1.25rem, 3.2vw, 2.25rem);   /* the coming-soon ticker items */
   --fs-card-title: clamp(1.375rem, 2.2vw, 1.75rem);  /* a template's name on its card */
-  --fs-price:      clamp(1.125rem, 1.8vw, 1.375rem); /* what a template costs now */
+  --fs-price:      clamp(1.25rem, 2vw, 1.5rem);      /* what a template costs now */
   --fs-price-was:  0.9375rem;                        /* ...and what it cost before */
   --fs-offer:      0.75rem;                          /* "50% off — festive offer" */
   --fs-step-title: clamp(1.25rem, 2.4vw, 1.625rem);  /* "Choose Your Template" etc. */
   --fs-step-num:   1.125rem;                          /* the 1 / 2 / 3 inside the circles */
-  --fs-feature-title: clamp(1.0625rem, 1.6vw, 1.25rem);  /* "Done For You" etc. */
-  --fs-feature-body:  0.9375rem;                         /* a feature card's paragraph */
+  --fs-feature-title: clamp(1.0625rem, 1.6vw, 1.25rem);  /* reserved — was the old card title */
+  --fs-feature-body:  0.9375rem;                         /* reserved — was the old card body */
+  --fs-note-title:    clamp(1.125rem, 2vw, 1.5rem);      /* "Done For You" on the notebook.
+                                                            Deliberately bigger and heavier
+                                                            than the paragraph under it —
+                                                            the titles are what this layout
+                                                            is for. */
+  --fs-note-body:     0.9375rem;                         /* the paragraph under a title */
   --fs-faq-question:  clamp(1rem, 1.5vw, 1.125rem);      /* an FAQ question */
   --fs-faq-closing:   clamp(1.125rem, 2vw, 1.375rem);    /* "Still have a question?" */
   --fs-subscribe:     clamp(1.125rem, 2vw, 1.375rem);    /* "Get new templates..." */
@@ -140,6 +235,7 @@
   --ls-wordmark: -0.015em;
 
   --measure:    68ch;   /* body copy never runs wider than this */
+  --measure-hero: 62ch; /* ...and the hero's opening paragraphs stop a little sooner */
 
   /* ------------------------------------------------------------------
      SPACING
@@ -160,6 +256,11 @@
   --container-narrow: 780px;
   --card-max:         880px;   /* reserved — no longer used by the template row */
   --templates-max:    1000px;  /* the row of template previews, capped and centred */
+  --template-solo-max: 420px;  /* below 860px the cards stack one per row. Without
+                                  a cap a single card would stretch the full width
+                                  of a tablet with a 300px phone marooned in the
+                                  middle of it. 420px keeps the border a
+                                  comfortable distance around its contents. */
   --phone-w:          300px;   /* how wide a phone mockup renders */
   --phone-col-min:    260px;   /* narrowest a template column may get, which
                                   is what caps the row at three across */
@@ -168,7 +269,14 @@
                                      the placeholder so a missing image does
                                      not change the height of the row */
   --process-max:      760px;   /* the How It Works steps never grow wider than this */
-  --features-max:     1040px;  /* the feature card grid never grows wider than this */
+  --features-max:     1040px;  /* reserved — the feature grid this capped has been replaced */
+  --notebook-max:     820px;   /* the notebook page never grows wider than this */
+  --notebook-bind:    44px;    /* the spiral binding strip down its left edge... */
+  --notebook-bind-sm: 32px;    /* ...narrowed on a small phone, where 44px costs too much
+                                  of the width the words need. Never removed: without the
+                                  binding this stops being a notebook and is just a list. */
+  --note-icon-col:    32px;    /* the left column of a row, which the icon sits in */
+  --note-icon:        22px;    /* the icon drawn in it */
   --faq-max:          820px;   /* the FAQ list never grows wider than this */
   --footer-max:       1100px;  /* the footer never grows wider than this */
   --subscribe-max:    520px;   /* the subscribe box, centred inside it */
@@ -183,7 +291,9 @@
   --circle-size: 48px;
   --rail-line:   2px;
   --measure-step: 58ch;   /* step body copy never runs wider than this */
-  --measure-feature: 70ch; /* the wide feature card's copy stops well short of the edge */
+  --measure-feature: 70ch; /* reserved — was the old wide feature card's measure */
+  --measure-note:    62ch; /* a notebook paragraph stops here, so the line never grows
+                              longer than the eye can comfortably track back from */
 
   --tile-size: 44px;      /* the rounded square behind a feature icon */
   --tile-icon: 22px;      /* the icon drawn inside it */
@@ -210,6 +320,56 @@
   --social-size:   22px;  /* social icon glyph size */
   --social-gap:    4px;   /* 44px tap targets + 4px = icon centres exactly 48px apart */
   --btn-h-card:    48px;  /* minimum height of the buttons on a template card */
+  --hero-text-col:    45%;    /* how much of the width the words take on desktop */
+
+  /* ------------------------------------------------------------------
+     THE MOBILE HERO, MEASURED OFF THE PHOTOGRAPH
+
+     Below 900px the portrait photograph is the background of the hero and
+     the words sit on top of it. The words have to finish before the picture
+     does anything, and where that is depends on the picture, so the numbers
+     below were measured from assets/Potrait.jpeg (827 x 1600) rather than
+     guessed. Re-measure if it is ever replaced:
+
+         tools/measure-hero-photo.ps1
+
+     WHAT THIS USED TO BE, AND WHY IT WAS WRONG.
+
+     The first version of this reserved down to the PHONES, which start 47.6%
+     of the way down the file. That put the sign-off on cream as far as the
+     phones were concerned and straight on top of the gypsophila and the silk
+     at the left edge, which start a good deal higher. The sign-off was in
+     front of them — the stacking was never wrong — but text in front of
+     flowers is just as unreadable as text behind them.
+
+     So the boundary is now the first row of the file that is NOT flat cream,
+     anywhere across its width, which measures 39.5% down. Scanning the file
+     row by row, it is clean paper to 39.5%, then content ramps in: 1% of the
+     row at 40%, 9% by 43%, a third by 47%. Nothing after 39.5% is safe to put
+     words on, so nothing is.
+
+     THE ARITHMETIC. The picture hangs from the bottom of the section at its
+     own proportions, so the first content sits
+
+         (1 - 0.395) x 1.9347  =  1.1705  times the width
+
+     above the bottom edge. Reserving that much as padding under the words is
+     what makes the text stop on clean paper at EVERY width, with no
+     hard-coded pixels: percentage padding resolves against the containing
+     block's WIDTH, which is the whole trick. Rounded up to 118%.
+
+     05-hero.css adds --space-6 on top of this, so the gap between the
+     sign-off and the first thing in the photograph is a deliberate 48px
+     rather than nought.
+     ------------------------------------------------------------------ */
+  --hero-photo-reserve: 118%;
+
+  /* The vertical rhythm between the tight top group — eyebrow, wordmark,
+     divider. Its own token so the hero can be tuned without touching the
+     --space-* scale the rest of the page is built on. Everything below the
+     divider sets its own, larger gap directly; see 05-hero.css. */
+  --hero-gap: var(--space-4);
+
   --star-size:     14px;  /* the sparkle between ticker items */
   --star-size-sm:  12px;  /* ...on a template card's offer line */
   --star-size-lg:  32px;  /* ...on a missing-image placeholder */
