@@ -220,10 +220,10 @@
   }
 
   function setUpSubscribe() {
-    setText('[data-subscribe-heading]', subCfg.heading);
-    setText('[data-subscribe-note]', subCfg.note);
-    if (button) { button.textContent = subCfg.buttonLabel || 'Subscribe'; }
-    if (input && subCfg.placeholder) { input.placeholder = subCfg.placeholder; }
+    /* The heading, the note, the button label and the placeholder are all in
+       index.html and were being overwritten here with the identical strings
+       from the config — no visible change, and one more way for the two copies
+       to drift. Only the form's behaviour is set up from here now. */
     if (!form) { return; }
 
     /* No form service set up yet: mark the button and block the send, but

@@ -42,28 +42,8 @@
      different size, update the width and height in index.html to match.
    */
 
-  /* ======================================================================
-     THE SPARKLE
-     The four-pointed star from the logo mark. Used between ticker items and
-     on the placeholder shown when a template has no screenshot yet.
-     Drawn with curved sides so the points taper, rather than being a plus
-     sign with straight edges.
-     ====================================================================== */
-  function starSVG(className) {
-    /* One definition, in js/icons.js — this just tags it with the class the
-       stylesheet needs for whichever size it is being drawn at. */
-    return iconSVG('star').replace('<svg ', '<svg class="' + className + '" ');
-  }
-
   function $(selector) {
     return document.querySelector(selector);
-  }
-
-  function setText(selector, value) {
-    var el = $(selector);
-    if (el && typeof value === 'string') {
-      el.textContent = value;
-    }
   }
 
   /* Has the real WhatsApp number been filled in yet? */
@@ -93,38 +73,36 @@
      so the occasions are not announced twice.
      ====================================================================== */
 
-  function buildTickerSet(isSpare) {
-    var set = document.createElement('div');
-    set.className = 'marquee__set' + (isSpare ? ' marquee__set--duplicate' : '');
+  /* THE SPARE SET, CLONED FROM THE ONE IN THE HTML.
 
-    if (isSpare) {
-      set.setAttribute('aria-hidden', 'true');
-    }
+     The strip needs its list of occasions twice: once to read, and once
+     immediately after so the scroll can loop round with no visible gap. The
+     readable set is written out in index.html. This copies it.
 
-    cfg.comingSoon.items.forEach(function (text) {
-      var item = document.createElement('span');
-      item.className = 'marquee__item';
-      item.innerHTML = starSVG('marquee__star');
+     IT USED TO BUILD BOTH FROM THE CONFIG, and that was wrong once the first
+     set moved into the HTML — it began with track.innerHTML = '', so it threw
+     the static set away and rebuilt two from `comingSoon.items`. The page
+     looked identical, which is exactly why it would have gone unnoticed: the
+     words in the HTML were being discarded on every load, and editing them
+     would have appeared to do nothing.
 
-      var label = document.createElement('span');
-      label.textContent = text;
-      item.appendChild(label);
-
-      set.appendChild(item);
-    });
-
-    return set;
-  }
-
-  function renderTicker() {
+     Cloning means the occasions are typed once, in the HTML, and the spare
+     cannot disagree with them. The spare is hidden from screen readers so the
+     list is not read out twice. */
+  function cloneTickerSpare() {
     var track = $('[data-marquee-track]');
-    if (!track || !cfg.comingSoon || !cfg.comingSoon.items) { return; }
+    if (!track) { return; }
 
-    setText('[data-coming-soon-label]', cfg.comingSoon.label);
+    var original = track.querySelector('.marquee__set');
+    if (!original) { return; }
 
-    track.innerHTML = '';
-    track.appendChild(buildTickerSet(false));   // the real one
-    track.appendChild(buildTickerSet(true));    // the spare, for the loop
+    /* Already done — don't stack up a third set on a re-run. */
+    if (track.querySelector('.marquee__set--duplicate')) { return; }
+
+    var spare = original.cloneNode(true);
+    spare.classList.add('marquee__set--duplicate');
+    spare.setAttribute('aria-hidden', 'true');
+    track.appendChild(spare);
   }
 
 
@@ -179,7 +157,7 @@
      ====================================================================== */
   /* Two separate safety nets: a problem with the ticker's wording cannot stop
      the Buy now addresses being refreshed, or the other way round. */
-  runSection('the coming-soon ticker', renderTicker);
+  runSection('the coming-soon ticker', cloneTickerSpare);
   runSection('the Buy now addresses', refreshWhatsAppLinks);
 
 }());
