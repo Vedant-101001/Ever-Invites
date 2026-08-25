@@ -83,6 +83,11 @@ const SITE_CONFIG = {
   /* ------------------------------------------------------------------
      HERO — the first screen a visitor sees
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ MOSTLY NO LONGER READ. The eyebrow, wordmark, headline, all three
+     paragraphs and the sign-off are written out in index.html now.
+     Editing them here changes nothing.
+     ================================================================== */
   hero: {
     eyebrow: 'Invite · Impress · Inspire',
     heading: 'Ever Invites',
@@ -135,6 +140,10 @@ const SITE_CONFIG = {
        It is now in BOTH lists — this one and menuNav underneath — so if you
        decide to drop it before launch, remember to drop it twice.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The navbar links are written out in index.html.
+     Kept as a record; delete whenever you like.
+     ================================================================== */
   topNav: [
     { label: 'Home',      href: '#top' },
     { label: 'Templates', href: '#templates' },
@@ -149,6 +158,10 @@ const SITE_CONFIG = {
      The full navigation, inside the slide-in panel.
      Add or remove a line here and the menu updates itself.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The menu links are written out in index.html,
+     each with its --i stagger number. Kept as a record.
+     ================================================================== */
   menuNav: [
     { label: 'Home',      href: '#top' },
     { label: 'Templates', href: '#templates' },
@@ -164,6 +177,11 @@ const SITE_CONFIG = {
      The scrolling strip below the hero. Add, remove or reorder the items
      here and the ticker updates itself — the HTML never needs touching.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The ticker items are written out in index.html.
+     js/templates.js still clones that set at runtime to make the loop
+     seamless, but it clones the HTML rather than reading this list.
+     ================================================================== */
   comingSoon: {
     label: "We're working on",
     items: [
@@ -178,6 +196,9 @@ const SITE_CONFIG = {
   /* ------------------------------------------------------------------
      THE TEMPLATES SECTION HEADING
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The eyebrow and heading are in index.html.
+     ================================================================== */
   templatesSection: {
     eyebrow: 'Available now',
     heading: 'Choose your template'
@@ -189,6 +210,14 @@ const SITE_CONFIG = {
      order of this list, so if you ever add a fourth step here, the circle,
      the number and the connecting line all extend by themselves.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The three steps are written out in index.html now,
+     in the section marked THE THREE STEPS. Editing the words below
+     changes nothing on the page, and adding a fourth step here does not
+     add a fourth step there.
+
+     Kept as a record of the wording. Delete it whenever you like.
+     ================================================================== */
   process: {
     eyebrow: 'Simple Process',
     heading: 'How It Works',
@@ -231,6 +260,15 @@ const SITE_CONFIG = {
      purpose: these are not ranked, and numbering them would only invite the
      question of why the last one came last.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The six rows are written out in index.html now, in
+     the section marked THE SIX ROWS, drawings included. js/features.js —
+     the file that used to build them from this list — has been deleted,
+     along with its <script> tag.
+
+     Editing the words below changes nothing on the page. Kept as a record
+     of the wording; delete it whenever you like.
+     ================================================================== */
   features: {
     eyebrow: 'Why EverInvites',
     heading: 'Built for Every Celebration',
@@ -296,6 +334,17 @@ const SITE_CONFIG = {
      "q" is the question, "a" is the answer. Nothing is numbered — an
      accordion is not a sequence, so the order is simply the order below.
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The twelve questions are written out in index.html
+     now — twice: once in the FAQ section that visitors read, and once in
+     the JSON-LD block in <head> that Google reads. Editing the words
+     below changes neither.
+
+     whatsapp.askMessage at the top of this file IS still read, by the
+     Chat on WhatsApp button. Only the questions moved.
+
+     Kept as a record of the wording; delete it whenever you like.
+     ================================================================== */
   faq: {
     eyebrow: 'Common Questions',
     heading: 'Frequently Asked Questions',
@@ -396,7 +445,7 @@ const SITE_CONFIG = {
      ------------------------------------------------------------------ */
   social: {
     instagram: "https://www.instagram.com/everinvites7/",
-    facebook:  "https://www.facebook.com/share/1DAU6kQCik/",
+    facebook:  "https://www.facebook.com/share/14i34D8Hgz1/",
     youtube:   "https://www.youtube.com/channel/UCsuwVNAlBIJDiHATxEypwHQ",
     pinterest: "https://pin.it/3aOawUiYu",
     email:     "hello.everinvites@gmail.com"
@@ -405,6 +454,10 @@ const SITE_CONFIG = {
   /* ------------------------------------------------------------------
      THE FOOTER
      ------------------------------------------------------------------ */
+  /* ==================================================================
+     ⚠ NO LONGER READ. The blurb, the two column headings and the three
+     footer links are written out in index.html.
+     ================================================================== */
   footer: {
     blurb: "Digital invitations for India's celebrations, personalised by " +
            'hand and ready to share.',
@@ -473,6 +526,20 @@ const SITE_CONFIG = {
      blocked from opening and drawn with a dashed orange outline on the
      page, so you cannot forget about it. Replace it with the real web
      address and the outline disappears on its own.
+     ================================================================== */
+  /* ==================================================================
+     ⚠ THIS LIST IS NO LONGER READ BY ANYTHING. Leaving it here as a
+     record of what the two cards say — but editing it changes nothing,
+     and adding an entry does NOT add a card.
+
+     The cards are written out in index.html now. They used to be drawn
+     from this list when the page loaded, which meant they did not exist
+     for anything that does not run JavaScript: link previews on WhatsApp
+     and Facebook, search crawlers on their first pass, and anyone whose
+     connection dropped the script.
+
+     TO ADD A TEMPLATE: copy a card block in index.html. See section 5 of
+     README.md. Delete this list whenever you like.
      ================================================================== */
   templates: [
     {

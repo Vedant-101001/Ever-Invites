@@ -1,31 +1,29 @@
 /* ==========================================================================
-   PROCESS.JS  —  builds and animates the "How It Works" steps
+   PROCESS.JS  —  animates the "How It Works" steps
    --------------------------------------------------------------------------
-   Two jobs:
+   THIS FILE NO LONGER WRITES THE STEPS. It used to build all three from the
+   `process` settings in js/data/site-config.js, which meant "How It Works" was
+   a heading with nothing under it for anything that does not run JavaScript.
+   The steps are written out in index.html now.
 
-     1. Build the three steps from the `process` settings in
-        js/data/site-config.js. The numbers come from the order of that list,
-        so adding a fourth step there adds a fourth circle here, extends the
-        connecting line, and numbers it 4 — with no code changes.
+   One job left: draw the connecting line downward as the visitor scrolls,
+   lighting each circle as the line reaches it.
 
-     2. Draw the connecting line downward as the visitor scrolls, lighting
-        each circle as the line reaches it.
+   IT NO LONGER READS SITE_CONFIG AT ALL, and that is deliberate. It used to
+   stop dead if the config file had not loaded — which was fine when it needed
+   the words from it, and is not fine now. css/09-process.css holds
+   .process__title and .process__body at opacity 0 until this file marks a step
+   active, so bailing out early would leave three perfectly good steps sitting
+   invisible on the page. The less this file depends on, the fewer ways the
+   words can fail to appear.
 
-   If the visitor's device asks for less motion, job 2 is skipped entirely —
-   no scroll listener is ever attached — and the CSS shows the finished state
-   straight away.
+   If the visitor's device asks for less motion the animation is skipped
+   entirely — no scroll listener is ever attached — and the CSS shows the
+   finished state straight away.
    ========================================================================== */
 
 (function () {
   'use strict';
-
-  if (typeof SITE_CONFIG === 'undefined') {
-    console.warn('site-config.js did not load — check the script tags in index.html');
-    return;
-  }
-
-  var cfg = SITE_CONFIG.process;
-  if (!cfg) { return; }
 
   var section = document.querySelector('#process');
   var list = document.querySelector('[data-process-steps]');
@@ -33,80 +31,13 @@
 
   var ACTIVE = 'process__step--active';
 
-
-  /* ======================================================================
-     PART 1 — PUT THE WORDS ON THE PAGE
-     ====================================================================== */
-
-  function setText(selector, value) {
-    var el = document.querySelector(selector);
-    if (el && typeof value === 'string') {
-      el.textContent = value;
-    }
-  }
-
-  /* One step: the numbered circle on the left, the words on the right.
-
-     `index` is the step's position in the list, so the visible number is
-     simply index + 1. It is marked aria-hidden because the step is already
-     inside a numbered list — a screen reader announces "1" from the list
-     itself, and would otherwise say it twice. */
-  function buildStep(step, index) {
-    var li = document.createElement('li');
-    li.className = 'process__step';
-
-    var circle = document.createElement('div');
-    circle.className = 'process__num';
-
-    var number = document.createElement('span');
-    number.className = 'process__num-text';
-    number.setAttribute('aria-hidden', 'true');
-    number.textContent = String(index + 1);
-    circle.appendChild(number);
-
-    var content = document.createElement('div');
-    content.className = 'process__content';
-
-    var title = document.createElement('h3');
-    title.className = 'process__title';
-    title.textContent = step.title;
-
-    var body = document.createElement('p');
-    body.className = 'process__body';
-    body.textContent = step.body;
-
-    content.appendChild(title);
-    content.appendChild(body);
-
-    li.appendChild(circle);
-    li.appendChild(content);
-    return li;
-  }
-
-  function render() {
-    setText('[data-process-eyebrow]', cfg.eyebrow);
-    setText('[data-process-heading]', cfg.heading);
-    setText('[data-process-lead]', cfg.lead);
-    setText('[data-process-cta-label]', cfg.cta.label);
-
-    var cta = document.querySelector('[data-process-cta]');
-    if (cta) { cta.setAttribute('href', cfg.cta.href); }
-
-    list.innerHTML = '';
-    cfg.steps.forEach(function (step, index) {
-      list.appendChild(buildStep(step, index));
-    });
-  }
-
-  runSection('the How It Works steps', render);
-
   var steps = Array.prototype.slice.call(list.querySelectorAll('.process__step'));
   var rail = document.querySelector('.process__rail');
   if (!steps.length || !rail) { return; }
 
 
   /* ======================================================================
-     PART 2 — MEASURE THE LINE
+     PART 1 — MEASURE THE LINE
      The line has to start at the middle of the first circle and stop at the
      middle of the last one. Those positions depend on how long each step's
      text is, so they are measured rather than guessed. This runs on load and
@@ -186,7 +117,7 @@
 
 
   /* ======================================================================
-     PART 3 — DRAW THE LINE AS THE PAGE SCROLLS
+     PART 2 — DRAW THE LINE AS THE PAGE SCROLLS
      --progress goes from 0 (nothing drawn) to 1 (fully drawn) depending on
      how far an imaginary trigger line, sitting 60% of the way down the
      screen, has travelled through the rail.
@@ -235,7 +166,7 @@
 
 
   /* ======================================================================
-     PART 4 — LIGHT EACH CIRCLE AS THE LINE REACHES IT
+     PART 3 — LIGHT EACH CIRCLE AS THE LINE REACHES IT
      Once a step has been seen it stays lit. Un-lighting it on the way back
      up reads as flickering, not as feedback, so each step is only ever
      switched on once and then stopped being watched.

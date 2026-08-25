@@ -29,6 +29,30 @@ GitHub Pages. No settings to configure.
 
 ---
 
+---
+
+## 1b. ⚠ After you edit a CSS or JS file: bump `?v=`
+
+Hostinger caches these files hard. A visitor who already has the old ones keeps
+using them for days — the new HTML arrives, the stylesheet and scripts it needs
+do not, and the page renders wrong in a way that is very hard to work out.
+
+In `index.html` every stylesheet and script address ends with `?v=2`:
+
+```
+<link rel="stylesheet" href="css/05-hero.css?v=2">
+<script defer src="js/nav.js?v=2"></script>
+```
+
+**Whenever you change anything in `css/` or `js/`, change every one of those to
+`?v=3`** — then `?v=4` the time after that. The number means nothing; it only
+has to be different from last time. Editing just the one file you changed is not
+enough to remember reliably, so change them all.
+
+**This does not apply to the favicons.** Leave those addresses exactly as they
+are: Google remembers where it found your icon, and a new address starts that
+clock over.
+
 ## 2. Where everything lives
 
 ```
@@ -53,7 +77,6 @@ js/
   nav.js                    makes the navbar and menu work
   templates.js              builds the ticker and the template cards
   process.js                builds the How It Works steps and draws its line
-  features.js               builds the Why EverInvites cards
   faq.js                    builds the questions, and the summary Google reads
   footer.js                 builds the footer and runs the subscribe form
   animations.js             fades things in as you scroll
@@ -124,34 +147,69 @@ Two colours worth knowing about:
 
 ## 5. How to add a template
 
-Adding a template means editing **one file** — `js/data/site-config.js`. Nothing
-else. Not the HTML, not the CSS, not the JavaScript.
+**This changed.** Templates used to be a list in `js/data/site-config.js`, and
+the cards were drawn by JavaScript when the page opened. They are now written
+out in `index.html` instead, so **adding a template means editing the HTML.**
 
-Near the bottom of that file is the `templates:` list. Copy one of the existing
-blocks, paste it below the last one, and change the details:
+Why the change: a card that only exists after JavaScript has run is invisible to
+anything that does not run JavaScript — and WhatsApp, Facebook and most other
+link-preview services never do. Neither does anyone whose connection drops the
+script. The names and the prices were there for you and missing for them.
 
-```js
-{
-  id:           'marigold',
-  name:         'Marigold',
-  occasion:     'Wedding',
-  thumbnail:    'assets/templates/marigold.jpg',
-  thumbnailAlt: 'Marigold digital invitation template',
-  previewUrl:   'https://demo.everinvites.in/marigold',
-  isAvailable:  true
-}
-```
+### What to do
 
-Put the screenshot in `assets/templates/`, save, refresh. A new card appears,
-styled and working, in the same order as the list.
+1. Open `index.html` and find the comment that says **THE TEMPLATE CARDS**.
+2. Copy one whole `<article class="template"> … </article>` block, from the
+   opening tag to the closing one, and paste it after the last one.
+3. Change these, and nothing else:
 
-Notice there is no "buy" address to fill in. The **Buy now** button opens a
-WhatsApp chat with the message already written out — that is built for you from
-your number, so a new template needs nothing extra.
+| What | Where in the block |
+|---|---|
+| The name | `<h3 class="card__title">` — it also appears twice in the `aria-label`s at the bottom, and once in `data-wa-template` |
+| The old price | `<s class="card__price-was">` |
+| The price now | `<span class="card__price-now">` |
+| The offer line | the `<span>` inside `<p class="card__offer">` |
+| The two picture files | `srcset` on the `<source>`, and `src` on the `<img>` |
+| The picture description | `alt` on the `<img>` |
+| The preview address | the `href` on **both** the phone link and the Preview button |
+| Its turn in the sequence | `data-reveal-delay` — 0, then 120, then 240, and so on |
 
-**Watch the commas.** Every block except the last one needs a comma after its
-closing `}`. If the cards vanish, a missing or extra comma is almost always why —
-undo your change and try again.
+4. Put the pictures in `assets/templates/`. Save, refresh.
+
+**The name has to match in all four places.** The heading is what people read;
+the two `aria-label`s are what a screen reader announces; and `data-wa-template`
+is what puts the template's name into the WhatsApp message. Miss one and the
+card still looks right but says the wrong thing.
+
+**If the pictures are a different size** from the existing ones, change `width`
+and `height` on the `<img>` to match. Those numbers stop the page jumping about
+as the pictures arrive.
+
+### The Buy now button
+
+There is still no "buy" address to fill in. The button opens a WhatsApp chat
+with the message already written out.
+
+The address is written into the HTML **and** rebuilt from `site-config.js` when
+the page loads. Two copies, on purpose: the written-out one means the button
+still works if the JavaScript never arrives, and the rebuilt one means
+`whatsapp.number` is still the one place you change your number.
+
+**If you change your number,** change it in `js/data/site-config.js` as before —
+that is what everyone with working JavaScript will use. Then search `index.html`
+for `wa.me` and update those addresses too, so the fallback is not left pointing
+at the old number.
+
+### What still lives in `js/data/site-config.js`
+
+Everything that is a *contact detail* rather than *words on the page*:
+
+- `whatsapp.number` and the two message templates
+- the five `social` addresses and your email
+- `subscribe.endpoint`
+
+Those appear in several places at once, so they stay in one file. The wording of
+the site now lives in `index.html`, where you can see it.
 
 ### Going live — your WhatsApp number
 
@@ -205,34 +263,96 @@ and the connecting line grows to reach it — with nothing else to change.
 
 ---
 
-## 7. The "Why EverInvites" cards
+## 7. The "Why EverInvites" notebook
 
-The seven cards live in the `features` block of `js/data/site-config.js` — the
-heading, the line beneath it, and each card's title and words.
+**This changed twice, so ignore anything you remember.** These six rows are no
+longer cards in a grid, and they are no longer in `js/data/site-config.js`. They
+are written out in `index.html`, on the sheet of notebook paper.
 
-Each card's `icon` is the short name of a drawing in `js/icons.js`. To change a
-picture, change that one word; the wording stays untouched.
+They moved out of the config for the same reason the templates did: a row that
+only exists after JavaScript has run is invisible to link previews, to search
+crawlers on their first pass, and to anyone whose connection dropped the script.
+The notebook was a blank sheet of paper to all of them.
 
-**The last card goes full width automatically, but only when it needs to.** The
-cards sit in two columns, so an odd number always leaves the last one alone with
-a gap beside it — when that happens it widens to fill the row and turns
-sideways. Add an eighth feature and the count becomes even, the rows fill neatly
-four-by-two, and no card is widened at all. Nothing to remember either way.
+### To change the words
+
+Open `index.html`, find the comment that says **THE SIX ROWS**, and edit the
+`<h3 class="note__title">` or the `<p class="note__body">` you want. That is all.
+
+### To add a row
+
+Copy one whole `<li class="note"> … </li>` block, paste it before the closing
+`</ul>`, and change the drawing and the words.
+
+Nothing else needs touching. The spiral binding is a repeating background
+pattern in `css/10-features.css`, not a counted-out set of rings, so the page
+simply gets taller and the rings keep their spacing. There is no grid to
+rebalance and no odd-number special case any more — the rows are a single
+column down the page.
+
+**Leave `data-reveal` on the new `<li>`, and do not add `data-reveal-delay`.**
+The delay is what makes things arrive in a queue, and these six are not a
+sequence — they are six separate things that happen to be true, so each fades up
+the moment it is scrolled to.
+
+### The drawings
+
+Each row's picture is inline SVG, sitting in `<span class="note__icon">`. It is
+`aria-hidden` on purpose: the title next to it says the same thing, and a screen
+reader that read both would announce every row twice.
+
+`js/icons.js` still holds the original set — `envelope-check`, `calendar-range`,
+`door-ajar`, `tag-rupee`, `phone-chat`, `language-toggle` and others. To use a
+different one, copy its `<svg>` out of that file and paste it in place of the
+one you are replacing. The icons used to be looked up from there by name, and
+that lookup is exactly what needed JavaScript.
 
 ---
 
 ## 8. The questions and answers
 
-The twelve questions live in the `faq` block of `js/data/site-config.js`. Each
-one is a `q` (the question) and an `a` (the answer).
+**This changed, and this one needs care.** The twelve questions are no longer in
+`js/data/site-config.js`. They are written out in `index.html` — **twice**, and
+you have to keep both copies saying the same thing.
 
-To add a thirteenth, copy one of the blocks and change the words. It appears on
-the page **and** in the hidden summary Google reads — the two are built from the
-same list, so they can never end up saying different things.
+### The two copies
 
-The **Chat on WhatsApp** button at the bottom uses the same one number as every
-Buy now button. Its message is `whatsapp.askMessage`, just above the questions in
-the same file.
+| Where | What it is |
+|---|---|
+| The FAQ section, marked **THE TWELVE QUESTIONS** | What visitors read |
+| A `<script type="application/ld+json">` block in `<head>` | What Google reads |
+
+They used to be built from one list by `js/faq.js`, which meant they could not
+possibly disagree. Now that the rows are written out — so that crawlers and
+anyone with failed JavaScript can actually see them — that safety net is gone.
+
+> ⚠ **If you change a question or an answer, change it in both places, word for
+> word.** Google treats structured data that disagrees with the visible page as
+> a reason to distrust the page, and can withdraw the rich result over it. This
+> is the one place in this project where the same words are typed twice, and it
+> is worth being careful about.
+
+### To add a thirteenth question
+
+1. In the FAQ section, copy one whole `<div class="faq__item"> … </div>` block
+   and paste it before the closing `</div>` of the list.
+2. Change **all four** occurrences of the number: `faq-question-13` twice and
+   `faq-answer-13` twice. Those ids are what tie a question to its answer for
+   screen readers — get them wrong and the accordion still looks fine but reads
+   wrongly aloud.
+3. Leave `aria-expanded="false"` as it is. Every row starts closed.
+4. Add the same question and answer to the JSON-LD block in `<head>`, at the
+   end of the list, copying the shape of the entries already there.
+
+### The Chat on WhatsApp button
+
+Still uses the same one number as every Buy now button, and its message is
+`whatsapp.askMessage` in `js/data/site-config.js`.
+
+The address is written into the HTML as well, so the button works with no
+JavaScript at all — before, it was a dead link with no icon until the scripts
+ran. As with the Buy now buttons: **if you change your number, change it in
+`site-config.js` and search `index.html` for `wa.me` too.**
 
 ---
 

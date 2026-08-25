@@ -41,81 +41,40 @@
 
 
   /* ======================================================================
-     PART 1 — THE SIX SOCIAL MARKS
+     THE SIX SOCIAL MARKS ARE IN THE HTML NOW.
+
+     Both rows — Follow us and Contact us — are written out in index.html,
+     icons and addresses included, so the footer is not an empty pair of
+     headings when the JavaScript does not arrive.
+
+     Keeping their addresses in step with site-config.js is handled in one
+     place for the whole page, by refreshSocialLinks in js/nav.js. It walks
+     every social-link-- and social-tile-- on the document, so it covers the
+     menu and both footer rows at once, and there is no second copy of that
+     logic here to drift out of step with it.
      ====================================================================== */
 
-  /* Which marks go in which column, and what a screen reader should say. */
-  var FOLLOW = [
-    { id: 'facebook',  label: 'EverInvites on Facebook' },
-    { id: 'instagram', label: 'EverInvites on Instagram' },
-    { id: 'youtube',   label: 'EverInvites on YouTube' },
-    { id: 'pinterest', label: 'EverInvites on Pinterest' }
-  ];
 
-  var CONTACT = [
-    { id: 'whatsapp', label: 'Message us on WhatsApp' },
-    { id: 'email',    label: 'Email EverInvites' }
-  ];
+  /* WHATSAPP, FOR THE SUBSCRIBE FORM'S FAILURE MESSAGE ONLY.
 
-  /* Works out where a mark should point. WhatsApp is built from the shared
-     number with the same enquiry message the FAQ button uses; email becomes
-     a mailto:; the rest come straight from the config. */
+     These two used to serve all six social marks. Those are written out in
+     index.html now and kept in step by refreshSocialLinks in js/nav.js, so all
+     that is left needing them here is showError below — the message shown when
+     the mailing list cannot be reached, which ends with a live WhatsApp link so
+     that someone who hits a wall still has a way to get in touch.
+
+     That message is built at the moment it is needed and does not exist on the
+     page beforehand, so it cannot be written out in the HTML. */
   function urlFor(id) {
-    var social = cfg.social || {};
-
-    if (id === 'whatsapp') {
-      var wa = cfg.whatsapp || {};
-      return 'https://wa.me/' + (wa.number || '') +
-             (wa.askMessage ? '?text=' + encodeURIComponent(wa.askMessage) : '');
-    }
-    if (id === 'email') {
-      return 'mailto:' + (social.email || '');
-    }
-    return social[id] || '';
+    if (id !== 'whatsapp') { return ''; }
+    var wa = cfg.whatsapp || {};
+    return 'https://wa.me/' + (wa.number || '') +
+           (wa.askMessage ? '?text=' + encodeURIComponent(wa.askMessage) : '');
   }
 
   function isReady(id) {
-    if (id === 'whatsapp') {
-      return isSet(cfg.whatsapp && cfg.whatsapp.number);
-    }
-    return isSet((cfg.social || {})[id]);
-  }
-
-  function buildTile(item) {
-    var link = document.createElement('a');
-    link.className = 'social-tile social-tile--' + item.id;
-    link.href = urlFor(item.id);
-    link.setAttribute('aria-label', item.label);
-    link.innerHTML = iconSVG(item.id, 'footer-' + item.id);
-
-    /* Email opens the visitor's own mail app, so it must stay in this tab.
-       Everything else goes to another site, so it opens in a new one. */
-    if (item.id !== 'email') {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
-
-    /* Not set up yet: dead on purpose, and marked so you can see which */
-    if (!isReady(item.id)) {
-      link.classList.add('link--pending');
-      link.setAttribute('aria-disabled', 'true');
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-      });
-    }
-
-    return link;
-  }
-
-  function renderSocials() {
-    [['[data-follow-row]', FOLLOW], ['[data-contact-row]', CONTACT]].forEach(function (pair) {
-      var host = $(pair[0]);
-      if (!host) { return; }
-      host.innerHTML = '';
-      pair[1].forEach(function (item) {
-        host.appendChild(buildTile(item));
-      });
-    });
+    if (id !== 'whatsapp') { return false; }
+    return isSet(cfg.whatsapp && cfg.whatsapp.number);
   }
 
 
@@ -280,42 +239,39 @@
   /* ======================================================================
      PART 3 — THE REST
      ====================================================================== */
+  /* WHAT IS LEFT OF renderRest.
+
+     The blurb, the two column headings, the tagline, the brand name and the
+     footer links were all in index.html already, and this function was
+     overwriting each of them with the identical string from the config. That
+     bought nothing and risked the two copies disagreeing, so those setText
+     calls have gone.
+
+     Two things genuinely belong here:
+
+       - THE YEAR, taken from the clock so the copyright line is right every
+         January without anyone remembering. The HTML carries a year too, so
+         the line is never missing one; this keeps it current.
+
+       - THE LOGO, swapped from the hand-drawn placeholder to the real
+         picture only once the browser confirms it loaded — so a missing or
+         slow file leaves the placeholder rather than a broken image. */
   function renderRest() {
-    setText('[data-footer-blurb]', footerCfg.blurb);
-    setText('[data-follow-heading]', footerCfg.followHeading);
-    setText('[data-contact-heading]', footerCfg.contactHeading);
-    setText('[data-footer-tagline]', cfg.brand.tagline);
-    setText('[data-footer-brand-name]', cfg.brand.name);
+    if (typeof applyBrandMark === 'function') {
+      /* alt is empty on purpose: the words "Ever Invites" sit right beside
+         it, and announcing the brand twice in a row is just noise. */
+      applyBrandMark(document.querySelector('[data-footer-logo]'), 'footer__mark', '');
+    }
 
-    /* Same logo, same one setting. alt is empty on purpose here: the words
-       "Ever Invites" sit right beside it, and a screen reader announcing the
-       brand twice in a row is just noise. */
-    applyBrandMark(document.querySelector('[data-footer-logo]'), 'footer__mark', '');
-
-    /* Taken from today's date, so it is right every January without anyone
-       remembering to change it. */
     setText('[data-footer-year]',
       '© ' + new Date().getFullYear() + ' ' +
       (cfg.brand.legalName || cfg.brand.name) + '. All rights reserved.');
-
-    var host = $('[data-footer-links]');
-    if (host && Array.isArray(footerCfg.links)) {
-      host.innerHTML = '';
-      footerCfg.links.forEach(function (item) {
-        var a = document.createElement('a');
-        a.className = 'footer__link';
-        a.href = item.href;
-        a.textContent = item.label;
-        host.appendChild(a);
-      });
-    }
   }
 
 
   /* Three separate safety nets: a bad social address cannot stop the
      subscribe form working, and neither can stop the copyright appearing. */
-  runSection('the footer wording and links', renderRest);
-  runSection('the footer social icons', renderSocials);
+  runSection('the copyright year and logo', renderRest);
   runSection('the subscribe form', setUpSubscribe);
 
 }());

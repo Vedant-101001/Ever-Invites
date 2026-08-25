@@ -26,8 +26,9 @@
    held across two font sizes, text that wraps differently at every width, and
    a title set in a clamp(). The spiral carries the idea on its own.
 
-   The rows are built by js/features.js from the `features` list in
-   js/data/site-config.js.
+   The rows are written out in index.html. (They used to be built by
+   js/features.js from the `features` list in
+   js/data/site-config.js.)
    ========================================================================== */
 
 /* The band. A shade warmer than the --cream sections above and below it —

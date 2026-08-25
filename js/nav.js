@@ -41,155 +41,43 @@
 
   /* Writes a piece of text from the config onto the page, if both the
      element and the text exist. */
-  function setText(selector, value) {
-    var el = $(selector);
-    if (el && typeof value === 'string') {
-      el.textContent = value;
-    }
-  }
-
   /* ======================================================================
      PART 1 — PUT THE CONTENT ON THE PAGE
      Everything below reads from js/data/site-config.js.
      ====================================================================== */
 
-  /* The paragraphs under the wordmark.
+  /* ======================================================================
+     THE HERO AND THE LINKS ARE IN THE HTML NOW.
 
-     One <p> per entry in `hero.paragraphs`, so where the breaks fall is a
-     decision made in the config rather than in the markup. The fallback
-     paragraph sitting in index.html is thrown away first, which is what makes
-     the page still readable with JavaScript switched off. */
-  function renderHeroParagraphs() {
-    var host = $('[data-hero-paragraphs]');
-    if (!host || !Array.isArray(cfg.hero.paragraphs)) { return; }
+     Everything that used to be built here — the three hero paragraphs, the
+     star in the divider, the star before the sign-off, the top navigation,
+     the menu links — is written out in index.html. It had to be: none of it
+     existed for a link preview, for a search crawler on its first pass, or
+     for anyone whose connection dropped the script, and the hero is the very
+     first thing any of them read.
 
-    host.innerHTML = '';
-    cfg.hero.paragraphs.forEach(function (text) {
-      var p = document.createElement('p');
-      p.textContent = text;
-      host.appendChild(p);
-    });
-  }
+     The eyebrow, the wordmark, the headline, the brand name and the tagline
+     were ALREADY in the HTML and were simply being overwritten here with the
+     identical strings from the config. Those setText calls have gone too —
+     they never changed anything a visitor could see, and every one of them
+     was a chance for the two copies to disagree.
 
-  /* The small star before the sign-off line. Decorative — the words next to
-     it say everything, so it is hidden from screen readers. */
-  function renderHeroSignOff() {
-    setText('[data-hero-signoff]', cfg.hero.signOff);
+     The one thing still swapped in is the logo picture. It is deliberately
+     left as it was: the hand-drawn placeholder is in the HTML and the real
+     picture only replaces it once the browser confirms it has loaded, so a
+     missing or slow file shows the placeholder rather than a broken image.
+     That is a fallback doing its job, not content waiting on JavaScript.
+     ====================================================================== */
 
-    var wrap = $('[data-hero-signoff-wrap]');
-    if (!wrap || typeof iconSVG !== 'function') { return; }
-    if (wrap.querySelector('svg')) { return; }
-
-    var star = document.createElement('span');
-    star.className = 'hero__signoff-star';
-    star.setAttribute('aria-hidden', 'true');
-    star.innerHTML = iconSVG('star');
-    wrap.insertBefore(star, wrap.firstChild);
-  }
-
-  /* The little rule under the wordmark: a hairline, the four-pointed star,
-     another hairline.
-
-     The star is the SAME drawing used between the ticker items, on the offer
-     pill and on the sign-off line — pulled from js/icons.js rather than being
-     a new glyph invented for this one spot. The two rules are drawn by CSS;
-     only the star has to be put in from here. */
-  function renderHeroDivider() {
-    var host = $('[data-hero-divider]');
-    if (!host || typeof iconSVG !== 'function') { return; }
-
-    host.innerHTML = '';
-    var star = document.createElement('span');
-    star.className = 'hero__divider-star';
-    star.innerHTML = iconSVG('star');
-    host.appendChild(star);
-  }
-
-  function renderBrandAndHero() {
-    setText('[data-brand-name]', cfg.brand.name);
-    setText('[data-tagline]', cfg.brand.tagline);
-
-    setText('[data-hero-eyebrow]', cfg.hero.eyebrow);
-    setText('[data-hero-heading]', cfg.hero.heading);
-    setText('[data-hero-tagline]', cfg.hero.tagline);
-
-    renderHeroDivider();
-    renderHeroParagraphs();
-    renderHeroSignOff();
-
-    var cta = $('[data-cta]');
-    var ctaLabel = $('[data-cta-label]');
-    if (cta) { cta.setAttribute('href', cfg.hero.ctaHref); }
-    if (ctaLabel) { ctaLabel.textContent = cfg.hero.ctaLabel; }
-
-    /* Swap the placeholder for the real logo once it has loaded. The navbar
-       copy carries the alt text; the footer's is decorative. */
+  function applyLogo() {
+    if (typeof applyBrandMark !== 'function' || !cfg.brand) { return; }
     applyBrandMark($('[data-logo]'), 'nav__mark', cfg.brand.logoAlt);
-  }
-
-  /* The three inline links in the bar (desktop only) */
-  function renderTopNav() {
-    var host = $('[data-top-nav]');
-    if (!host) { return; }
-
-    var list = document.createElement('ul');
-    list.className = 'nav__list';
-
-    cfg.topNav.forEach(function (item) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.className = 'nav__link';
-      a.href = item.href;
-      a.textContent = item.label;
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-
-    host.innerHTML = '';
-    host.appendChild(list);
-  }
-
-  /* The six links inside the slide-in panel.
-     --i is each link's position, which CSS uses to stagger the fade-up. */
-  function renderMenuNav() {
-    var host = $('[data-menu-nav]');
-    if (!host) { return; }
-
-    var list = document.createElement('ul');
-    list.className = 'menu__list';
-
-    cfg.menuNav.forEach(function (item, index) {
-      var li = document.createElement('li');
-      li.className = 'menu__item';
-      li.style.setProperty('--i', String(index));
-
-      var a = document.createElement('a');
-      a.className = 'menu__link';
-      a.href = item.href;
-      a.textContent = item.label;
-
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-
-    host.innerHTML = '';
-    host.appendChild(list);
   }
 
   /* Has the real WhatsApp number been filled in yet? */
   function whatsappReady() {
     return !!(cfg.whatsapp && cfg.whatsapp.number && cfg.whatsapp.number !== 'TODO');
   }
-
-  /* The three icons the menu shows, and what to call them out loud.
-     Their web addresses are NOT here — they come from the `social` list and
-     the `whatsapp` number in site-config.js, the same place the footer
-     reads from, so an address is only ever written down once. */
-  var MENU_SOCIAL = [
-    { id: 'whatsapp',  label: 'Message us on WhatsApp',  colorToken: '--social-whatsapp', newTab: true },
-    { id: 'instagram', label: 'EverInvites on Instagram', newTab: true },
-    { id: 'email',     label: 'Email EverInvites',        colorToken: '--social-email',   newTab: false }
-  ];
 
   /* Works out where a social icon should point.
 
@@ -217,48 +105,49 @@
     return !!(value && value !== 'TODO');
   }
 
-  /* The three social icons, each in its own brand colour */
-  function renderSocial() {
-    var host = $('[data-social]');
-    if (!host) { return; }
+  /* EVERY SOCIAL LINK ON THE PAGE, POINTED AT THE CONFIG.
 
-    host.innerHTML = '';
+     The icons and their addresses are written out in index.html — in the menu,
+     and twice more in the footer — so they are there with no JavaScript at
+     all. What is written there is a snapshot, though: it does not follow the
+     `social` block in site-config.js.
 
-    MENU_SOCIAL.forEach(function (item) {
-      var icon = iconSVG(item.id, 'menu');
-      if (!icon) { return; }
+     So this walks every one of them and rewrites the address from the config,
+     which keeps that file the single place an address is edited. Same bargain
+     as the Buy now buttons: the written-out address is the floor, the config
+     wins whenever the JavaScript is running.
 
-      var a = document.createElement('a');
-      a.className = 'social-link social-link--' + item.id;
-      a.href = socialUrl(item.id);
-      a.setAttribute('aria-label', item.label);
+     WHICH ICON IS WHICH comes from the modifier class — social-link--whatsapp,
+     social-tile--facebook — rather than a separate attribute, because that
+     class is already there and already has to be right for the styling.
 
-      /* Not set up yet: block the click and mark it, exactly like the
-         "Buy now" buttons, rather than opening a broken link. */
-      if (!socialReady(item.id)) {
-        a.classList.add('link--pending');
-        a.setAttribute('aria-disabled', 'true');
-        a.addEventListener('click', function (event) {
+     If an address is still TODO the link is blocked and marked, exactly as it
+     was before, rather than going nowhere. */
+  function refreshSocialLinks() {
+    var links = document.querySelectorAll('[class*="social-link--"], [class*="social-tile--"]');
+
+    for (var i = 0; i < links.length; i++) {
+      (function (link) {
+        var match = /social-(?:link|tile)--([a-z]+)/.exec(link.className);
+        if (!match) { return; }
+
+        var id = match[1];
+        var url = socialUrl(id);
+
+        if (socialReady(id) && url) {
+          link.href = url;
+          return;
+        }
+
+        link.classList.add('link--pending');
+        link.setAttribute('aria-disabled', 'true');
+        link.addEventListener('click', function (event) {
           event.preventDefault();
         });
-      }
-
-      /* mailto: links must stay in the same tab; the others open a new one */
-      if (item.newTab) {
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-      }
-
-      /* Point the icon at its colour token. Instagram skips this because it
-         paints itself with a gradient instead of a flat colour. */
-      if (item.colorToken) {
-        a.style.setProperty('--icon-color', 'var(' + item.colorToken + ')');
-      }
-
-      a.innerHTML = icon;
-      host.appendChild(a);
-    });
+      }(links[i]));
+    }
   }
+
 
   /* ======================================================================
      PART 2 — THE NAVBAR'S TWO SCROLL STATES
@@ -438,10 +327,8 @@
 
   /* Each of these is built inside its own safety net, so a typo affecting
      one of them cannot take the others down with it. See js/safety.js. */
-  runSection('the hero wording', renderBrandAndHero);
-  runSection('the top navigation links', renderTopNav);
-  runSection('the menu links', renderMenuNav);
-  runSection('the menu social icons', renderSocial);
+  runSection('the logo picture', applyLogo);
+  runSection('the social addresses', refreshSocialLinks);
   runSection('the menu open/close behaviour', wireMenu);
   runSection('the navbar scroll behaviour', watchScrollPosition);
 

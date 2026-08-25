@@ -43,6 +43,133 @@
   <link rel="canonical" href="https://everinvites.in/">
 
   <!-- ====================================================================
+       THE SUMMARY GOOGLE READS (FAQPage structured data)
+
+       This is what lets these questions appear directly underneath the site
+       in a Google result. It is invisible on the page.
+
+       IT USED TO BE GENERATED. js/faq.js built it from the same faq.items
+       list it built the visible rows from, which guaranteed the two agreed.
+       Now that the rows are written out in the HTML, that guarantee is gone
+       and it becomes YOUR JOB:
+
+         EVERY QUESTION AND ANSWER BELOW MUST MATCH THE VISIBLE TEXT IN THE
+         FAQ SECTION WORD FOR WORD.
+
+       This is not tidiness. Google treats structured data that disagrees
+       with the visible page as a reason to distrust the page, and a rich
+       result can be withdrawn over it. Edit a question in one place and you
+       must edit it in the other.
+
+       There are twelve, in the same order as the page. If you add a
+       thirteenth row, add it here too, at the end.
+       ==================================================================== -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to design or edit anything myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You choose a template and share your event details with us — our team personalizes everything and delivers it ready to share."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to receive my invitation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your personalized invitation is delivered as a ready-to-share link within 2–4 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I or my guests need any software or coding knowledge to use this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None at all. You don't touch any editor — we handle the entire personalization process for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I have my invitation in my native language?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each invitation includes a language toggle right on the page — just switch it to view your invitation in your preferred language."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this open like a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, your invitation is a fully functional webpage — it opens instantly in any browser, no app or download required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I request changes after I receive my invitation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we include up to 1–2 rounds of revisions — perfect for fixing a spelling, date, or small detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the invitation link stay live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your invitation stays live for 30 days after your event date, giving guests plenty of time to revisit it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add my preferred background music or song to my invitation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Due to copyright restrictions, we're unable to add copyrighted songs or music to invitations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I share my invitation with guests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simply share the link on WhatsApp, SMS, or any platform — no printing or attachments needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer fully customizable websites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! We'd love to bring your story on our canvas. Customization requests must be made at least 30 days before the event to allow enough time for design and development. Custom websites are priced separately based on requirement. Contact us to discuss your ideas. We would love to create something special for you!"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this cheaper than paper invitations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, digital invitations save you on printing, delivery, and last-minute reprint costs — all while looking just as elegant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What information do I need to share to get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Basic event details like names, date, venue, photos and any specific preferences — shared directly with us over WhatsApp."
+          }
+        }
+      ]
+    }
+  </script>
+
+  <!-- ====================================================================
        FAVICON
        Every size here is generated from the one large source artwork by
        tools/make-favicons.ps1, cropped to the mark and scaled down. If you
@@ -89,23 +216,89 @@
        STYLES — always linked in this numeric order.
        01 tokens must come first: every other file reads its values.
        ==================================================================== -->
-  <link rel="stylesheet" href="css/01-tokens.css">
-  <link rel="stylesheet" href="css/02-reset.css">
-  <link rel="stylesheet" href="css/03-layout.css">
-  <link rel="stylesheet" href="css/04-nav.css">
-  <link rel="stylesheet" href="css/05-hero.css">
-  <link rel="stylesheet" href="css/06-buttons.css">
-  <link rel="stylesheet" href="css/07-marquee.css">
-  <link rel="stylesheet" href="css/08-templates.css">
-  <link rel="stylesheet" href="css/09-process.css">
-  <link rel="stylesheet" href="css/10-features.css">
-  <link rel="stylesheet" href="css/11-faq.css">
-  <link rel="stylesheet" href="css/12-footer.css">
-  <link rel="stylesheet" href="css/99-responsive.css">
+  <!-- ?v=2 — CACHE BUSTING. Hostinger caches these files hard, and a visitor
+       who already has the old ones will keep using them for days after a
+       deploy: the new HTML arrives, the stylesheet and scripts it needs do
+       not, and the page renders wrong in a way that is very hard to diagnose.
+       The number is not read by anything — it only has to CHANGE. Bump every
+       one of these to ?v=3 next time you edit a CSS or JS file, and so on.
 
-  <!-- Tells the CSS that JavaScript is available. Runs here rather than in a
-       separate file so there is no flicker before the page paints. -->
-  <script>document.documentElement.classList.add('js');</script>
+       The favicons above are deliberately left alone. Google remembers the
+       address it found an icon at, and a new one starts that clock over. -->
+  <link rel="stylesheet" href="css/01-tokens.css?v=2">
+  <link rel="stylesheet" href="css/02-reset.css?v=2">
+  <link rel="stylesheet" href="css/03-layout.css?v=2">
+  <link rel="stylesheet" href="css/04-nav.css?v=2">
+  <link rel="stylesheet" href="css/05-hero.css?v=2">
+  <link rel="stylesheet" href="css/06-buttons.css?v=2">
+  <link rel="stylesheet" href="css/07-marquee.css?v=2">
+  <link rel="stylesheet" href="css/08-templates.css?v=2">
+  <link rel="stylesheet" href="css/09-process.css?v=2">
+  <link rel="stylesheet" href="css/10-features.css?v=2">
+  <link rel="stylesheet" href="css/11-faq.css?v=2">
+  <link rel="stylesheet" href="css/12-footer.css?v=2">
+  <link rel="stylesheet" href="css/99-responsive.css?v=2">
+
+  <!-- ====================================================================
+       "JAVASCRIPT IS AVAILABLE" — and, just as importantly, a way to take
+       that back.
+
+       Adding .js to <html> is what switches on the scroll reveals: css/
+       03-layout.css sets `.js [data-reveal] { opacity: 0 }`, and only
+       js/animations.js ever brings those elements back by adding
+       .is-visible. The same pattern hides .process__title, .process__body,
+       the section headings, the notebook notes, the FAQ rows and the
+       footer.
+
+       THE FAILURE THIS GUARDS AGAINST. This script is inline, so it always
+       runs — it cannot fail on a slow connection. The external JavaScript
+       CAN. If animations.js never arrives, .js is on the page and nothing
+       is left to undo the opacity, so every word sits in the document at
+       opacity 0: a blank page made of perfectly good HTML. Switching
+       JavaScript off entirely was always handled — .js is never added and
+       everything is visible — but a script that is enabled and merely
+       fails was not, and that is the common case on a bad connection.
+
+       So .js is now provisional. It is taken off again unless
+       animations.js reports for duty, in two ways:
+
+         1. at DOMContentLoaded, which is exact rather than a guess — the
+            deferred scripts have either run by then or they never will;
+         2. on a timer, for the case where they are still downloading and
+            DOMContentLoaded has not fired yet.
+
+       Every .js rule in the stylesheets hides or offsets something until
+       JavaScript reveals it, so removing the class can only ever make more
+       of the page visible, never less. Worst case the reveal animations do
+       not play and the content is simply there — which is the right way
+       round.
+
+       THE TIMEOUT IS A TRADE-OFF, tune it here. Too short and someone on a
+       merely slow connection loses the animations they would have got; too
+       long and they stare at nothing. 2000ms is generous next to a healthy
+       load, where animations.js is ready in a fraction of that.
+       ==================================================================== -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var GRACE_MS = 2000;
+
+      root.classList.add('js');
+
+      /* animations.js sets this on the way out. Its absence means the file
+         did not load, or loaded and threw before finishing. */
+      function animationsReady() {
+        return !!(window.EverInvites && window.EverInvites.observeReveals);
+      }
+
+      function showEverything() {
+        if (!animationsReady()) { root.classList.remove('js'); }
+      }
+
+      document.addEventListener('DOMContentLoaded', showEverything);
+      window.setTimeout(showEverything, GRACE_MS);
+    }());
+  </script>
 </head>
 
 <body>
@@ -161,7 +354,15 @@
       <!-- The inline links are built from js/data/site-config.js. They sit in
            the middle of the bar on desktop and are hidden below 900px, where
            the hamburger takes over. -->
-      <nav class="nav__links" aria-label="Primary" data-top-nav></nav>
+      <nav class="nav__links" aria-label="Primary" data-top-nav>
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#top">Home</a></li>
+            <li><a class="nav__link" href="#templates">Templates</a></li>
+            <li><a class="nav__link" href="#process">Process</a></li>
+            <li><a class="nav__link" href="#reviews">Reviews</a></li>
+            <li><a class="nav__link" href="#about">About us</a></li>
+          </ul>
+      </nav>
 
       <div class="nav__right">
         <button class="hamburger" type="button"
@@ -197,11 +398,27 @@
         </button>
       </div>
 
-      <nav class="menu__nav" aria-label="Menu" data-menu-nav></nav>
+      <!-- --i is each link's place in the list; css/04-nav.css multiplies it to
+           stagger the links in as the menu opens. Numbered from 0. -->
+      <nav class="menu__nav" aria-label="Menu" data-menu-nav>
+          <ul class="menu__list">
+            <li class="menu__item" style="--i: 0;"><a class="menu__link" href="#top">Home</a></li>
+            <li class="menu__item" style="--i: 1;"><a class="menu__link" href="#templates">Templates</a></li>
+            <li class="menu__item" style="--i: 2;"><a class="menu__link" href="#process">Process</a></li>
+            <li class="menu__item" style="--i: 3;"><a class="menu__link" href="#reviews">Reviews</a></li>
+            <li class="menu__item" style="--i: 4;"><a class="menu__link" href="#features">Features</a></li>
+            <li class="menu__item" style="--i: 5;"><a class="menu__link" href="#faq">FAQ</a></li>
+            <li class="menu__item" style="--i: 6;"><a class="menu__link" href="#about">About Us</a></li>
+          </ul>
+      </nav>
 
       <div class="menu__foot">
         <hr class="menu__rule">
-        <div class="menu__social" data-social></div>
+        <div class="menu__social" data-social>
+          <a class="social-link social-link--whatsapp" href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I%20have%20a%20question%20about%20your%20invitations." aria-label="Message us on WhatsApp" target="_blank" rel="noopener noreferrer" style="--icon-color: var(--social-whatsapp);"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+          <a class="social-link social-link--instagram" href="https://www.instagram.com/everinvites7/" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-menu" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-menu)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+          <a class="social-link social-link--email" href="mailto:hello.everinvites@gmail.com" aria-label="Email EverInvites" style="--icon-color: var(--social-email);"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.9-.5L12 10.75 19.1 5H4.9ZM20 7.13l-7.38 5.98a1 1 0 0 1-1.24 0L4 7.13V18.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V7.13Z"/></svg></a>
+        </div>
         <p class="menu__tagline" data-tagline>Invite · Impress · Inspire</p>
       </div>
 
@@ -295,7 +512,9 @@
           <!-- 3. Divider — a hairline either side of the four-pointed star
                from js/icons.js. Purely decorative; js/nav.js drops the star
                into the middle of it. -->
-          <div class="hero__divider load-item" style="--load-step: 3" data-hero-divider aria-hidden="true"></div>
+          <div class="hero__divider load-item" style="--load-step: 3" data-hero-divider aria-hidden="true">
+            <span class="hero__divider-star"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg></span>
+          </div>
 
           <!-- 4. Headline. One line, always — see .hero__headline in
                css/05-hero.css for why it is sized the way it is. -->
@@ -304,8 +523,13 @@
           <!-- 5. The opening paragraphs. Built by js/nav.js from the
                `hero.paragraphs` list; the one below is the no-JavaScript
                fallback and is replaced on load. -->
+          <!-- All three paragraphs are here now. Only the first used to be, as
+               a no-JavaScript fallback, and js/nav.js replaced the lot on load —
+               so a link preview or a crawler saw a third of the pitch. -->
           <div class="hero__lead load-item" style="--load-step: 5" data-hero-paragraphs>
             <p>From weddings, birthdays, festivals, and every special occasion, we create beautiful digital invitations made around your celebration.</p>
+            <p>Choose from our thoughtfully crafted templates, or let us personalise one just for you. Simply share your details, and we'll handle the rest—no editing, no stress.</p>
+            <p>Because we believe the best invitations don't just tell guests where to be; they make them want to be there.</p>
           </div>
 
           <!-- 6. Call to action -->
@@ -320,6 +544,7 @@
 
           <!-- 7. Sign-off. The star is drawn by js/nav.js from js/icons.js. -->
           <p class="hero__signoff load-item" style="--load-step: 7" data-hero-signoff-wrap>
+            <span class="hero__signoff-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg></span>
             <span data-hero-signoff>Thoughtfully crafted, beautifully yours</span>
           </p>
 
@@ -350,7 +575,21 @@
       </div>
 
       <div class="marquee">
-        <div class="marquee__track" data-marquee-track></div>
+        <!-- THE FIRST SET IS WRITTEN OUT; THE SPARE IS NOT.
+             js/templates.js adds an identical second set after this one, and
+             that is what lets the strip scroll round with no visible gap. The
+             copy is a duplicate by definition and is marked aria-hidden, so
+             writing it out here would mean editing the same five occasions in
+             two places for ever. The set below is the one anybody reads. -->
+        <div class="marquee__track" data-marquee-track>
+          <div class="marquee__set">
+            <span class="marquee__item"><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg><span>Wedding Invitation</span></span>
+            <span class="marquee__item"><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg><span>Birthday Invitation</span></span>
+            <span class="marquee__item"><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg><span>Engagement Invitation</span></span>
+            <span class="marquee__item"><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg><span>Baby Shower Invitation</span></span>
+            <span class="marquee__item"><svg class="marquee__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"/></svg><span>Festival Invitation</span></span>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -371,7 +610,148 @@
 
         <h2 class="templates__heading" data-reveal data-reveal-delay="80" data-templates-heading>Choose your template</h2>
 
-        <div class="templates__list" data-templates></div>
+        <!-- ==================================================================
+             THE TEMPLATE CARDS — WRITTEN OUT HERE, NOT BUILT BY JAVASCRIPT.
+
+             These used to be generated by js/templates.js from the `templates`
+             list in site-config.js, which meant a crawler — or anyone whose
+             JavaScript failed to load — saw a heading with nothing under it.
+             No names, no prices, no links. WhatsApp and Facebook do not run
+             JavaScript at all when they build a link preview.
+
+             TO ADD A TEMPLATE: copy one <article class="template"> block,
+             paste it after the last one, and edit the words, the two image
+             paths, the preview address and the WhatsApp address. Give it the
+             next data-reveal-delay in the sequence (0, 120, 240...) so it
+             arrives just after the one before it.
+             ================================================================== -->
+        <div class="templates__list" data-templates>
+
+          <!-- BAPPA'S BLESSING -->
+          <article class="template" data-reveal data-reveal-delay="0">
+            <div class="template__panel">
+
+              <div class="card__phone">
+                <!-- aria-hidden + tabindex="-1": the picture goes to the same
+                     place as the Preview button below, so a screen reader and
+                     the tab key are spared the duplicate. -->
+                <a class="card__phone-link" href="https://demo-bappasblessing.everinvites.in/" aria-hidden="true" tabindex="-1" target="_blank" rel="noopener noreferrer">
+                  <picture>
+                    <source srcset="assets/templates/bappas-blessing-phone.webp" type="image/webp">
+                    <img class="card__phone-img"
+                         src="assets/templates/bappas-blessing-phone.png"
+                         alt="Bappa&#39;s Blessing invitation shown on a phone"
+                         loading="lazy" decoding="async"
+                         width="692" height="1324">
+                  </picture>
+                </a>
+              </div>
+
+              <div class="card__body">
+
+                <div class="card__headline">
+                  <h3 class="card__title">Bappa's Blessing</h3>
+                  <!-- The two prices are next to each other with nothing but a
+                       strike-through to tell them apart, so each gets a hidden
+                       word in front of it: a screen reader says "Was 1,999, Now
+                       999". Neither word is visible. -->
+                  <div class="card__price">
+                    <span class="u-sr-only">Was </span>
+                    <s class="card__price-was">₹1,999</s>
+                    <span class="u-sr-only"> Now </span>
+                    <span class="card__price-now">₹999</span>
+                  </div>
+                </div>
+
+                <!-- Delete this line and the crossed-out price above when the
+                     offer ends, and the card goes back to one clean price. -->
+                <p class="card__offer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"></path></svg>
+                  <span>50% off — festive offer</span>
+                </p>
+
+                <div class="card__actions">
+                  <a class="btn btn--secondary" href="https://demo-bappasblessing.everinvites.in/" target="_blank" rel="noopener noreferrer" aria-label="Preview the Bappa's Blessing template">Preview</a>
+                  <!-- THE WHATSAPP ADDRESS IS WRITTEN OUT HERE AND ALSO REBUILT
+                       AT RUNTIME. js/templates.js overwrites this href from
+                       whatsapp.number in site-config.js on load, so the config
+                       stays the one place to change the number. The address is
+                       written out anyway so the button still works if the
+                       JavaScript never arrives — an empty href would be a dead
+                       button, which is worse than a slightly stale one.
+                       If you change the number, change it in site-config.js AND
+                       run a find-and-replace over these hrefs. -->
+                  <a class="btn btn--primary" href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I'd%20like%20to%20buy%20the%20Bappa's%20Blessing%20template.%20Could%20you%20share%20the%20next%20steps%3F" target="_blank" rel="noopener noreferrer" aria-label="Buy the Bappa's Blessing template on WhatsApp" data-wa-template="Bappa's Blessing">Buy now</a>
+                </div>
+
+              </div>
+
+            </div>
+          </article>
+
+          <!-- GANESH UTSAV -->
+          <article class="template" data-reveal data-reveal-delay="120">
+            <div class="template__panel">
+
+              <div class="card__phone">
+                <!-- aria-hidden + tabindex="-1": the picture goes to the same
+                     place as the Preview button below, so a screen reader and
+                     the tab key are spared the duplicate. -->
+                <a class="card__phone-link" href="https://demo-ganeshutsav.everinvites.in/" aria-hidden="true" tabindex="-1" target="_blank" rel="noopener noreferrer">
+                  <picture>
+                    <source srcset="assets/templates/ganesh-utsav-phone.webp" type="image/webp">
+                    <img class="card__phone-img"
+                         src="assets/templates/ganesh-utsav-phone.png"
+                         alt="Ganesh Utsav invitation shown on a phone"
+                         loading="lazy" decoding="async"
+                         width="692" height="1324">
+                  </picture>
+                </a>
+              </div>
+
+              <div class="card__body">
+
+                <div class="card__headline">
+                  <h3 class="card__title">Ganesh Utsav</h3>
+                  <!-- The two prices are next to each other with nothing but a
+                       strike-through to tell them apart, so each gets a hidden
+                       word in front of it: a screen reader says "Was 1,999, Now
+                       999". Neither word is visible. -->
+                  <div class="card__price">
+                    <span class="u-sr-only">Was </span>
+                    <s class="card__price-was">₹1,999</s>
+                    <span class="u-sr-only"> Now </span>
+                    <span class="card__price-now">₹999</span>
+                  </div>
+                </div>
+
+                <!-- Delete this line and the crossed-out price above when the
+                     offer ends, and the card goes back to one clean price. -->
+                <p class="card__offer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C12.5 6.2 17.8 11.5 24 12 17.8 12.5 12.5 17.8 12 24 11.5 17.8 6.2 12.5 0 12 6.2 11.5 11.5 6.2 12 0Z"></path></svg>
+                  <span>50% off — festive offer</span>
+                </p>
+
+                <div class="card__actions">
+                  <a class="btn btn--secondary" href="https://demo-ganeshutsav.everinvites.in/" target="_blank" rel="noopener noreferrer" aria-label="Preview the Ganesh Utsav template">Preview</a>
+                  <!-- THE WHATSAPP ADDRESS IS WRITTEN OUT HERE AND ALSO REBUILT
+                       AT RUNTIME. js/templates.js overwrites this href from
+                       whatsapp.number in site-config.js on load, so the config
+                       stays the one place to change the number. The address is
+                       written out anyway so the button still works if the
+                       JavaScript never arrives — an empty href would be a dead
+                       button, which is worse than a slightly stale one.
+                       If you change the number, change it in site-config.js AND
+                       run a find-and-replace over these hrefs. -->
+                  <a class="btn btn--primary" href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I'd%20like%20to%20buy%20the%20Ganesh%20Utsav%20template.%20Could%20you%20share%20the%20next%20steps%3F" target="_blank" rel="noopener noreferrer" aria-label="Buy the Ganesh Utsav template on WhatsApp" data-wa-template="Ganesh Utsav">Buy now</a>
+                </div>
+
+              </div>
+
+            </div>
+          </article>
+
+        </div>
 
       </div>
     </section>
@@ -413,7 +793,57 @@
               <span class="process__rail-fill"></span>
             </div>
 
-            <ol class="process__steps" data-process-steps></ol>
+            <!-- ==========================================================
+                 THE THREE STEPS — written out here, not built by JavaScript.
+
+                 They used to be drawn by js/process.js from the `process.steps`
+                 list in site-config.js, which meant "How It Works" was a
+                 heading with nothing under it for anything that does not run
+                 JavaScript.
+
+                 THE NUMBERS ARE TYPED OUT, and they are aria-hidden. That is
+                 not an oversight — this is an <ol>, so a screen reader already
+                 announces "list item 1 of 3" and reading the digit as well
+                 would say it twice. The visible numbers are decoration.
+
+                 TO ADD A STEP: copy one <li>, paste it before the closing
+                 </ol>, and type the next number. The connecting line measures
+                 itself from the first circle to the last, so it adjusts on its
+                 own — nothing to change in the CSS or the JavaScript.
+                 ========================================================== -->
+            <ol class="process__steps" data-process-steps>
+
+              <li class="process__step">
+                <div class="process__num">
+                  <span class="process__num-text" aria-hidden="true">1</span>
+                </div>
+                <div class="process__content">
+                  <h3 class="process__title">Choose Your Template</h3>
+                  <p class="process__body">Take your time, browse our collection and pick the design that matches your celebration — weddings, birthdays, festivals, and more.</p>
+                </div>
+              </li>
+
+              <li class="process__step">
+                <div class="process__num">
+                  <span class="process__num-text" aria-hidden="true">2</span>
+                </div>
+                <div class="process__content">
+                  <h3 class="process__title">Buy &amp; Share Details</h3>
+                  <p class="process__body">Click "Buy Now" to start a WhatsApp chat, complete your payment, and share your event details directly with our team — no forms, no back-and-forth.</p>
+                </div>
+              </li>
+
+              <li class="process__step">
+                <div class="process__num">
+                  <span class="process__num-text" aria-hidden="true">3</span>
+                </div>
+                <div class="process__content">
+                  <h3 class="process__title">Get Your Invitation</h3>
+                  <p class="process__body">We take care of the rest. We personalize your template with your details, location &amp; photos. You'll get a beautiful, ready-to-share link — built to send instantly on WhatsApp, wherever your guests are.</p>
+                </div>
+              </li>
+
+            </ol>
           </div>
 
           <div class="process__cta" data-reveal>
@@ -431,9 +861,11 @@
 
     <!-- ====================================================================
          WHY EVERINVITES
-         Where the menu's "Features" link lands. The seven cards are built by
-         js/features.js from the `features` list in site-config.js, and each
-         one's picture comes from js/icons.js.
+         Where the menu's "Features" link lands. The six rows and their
+         drawings are written out below. They used to be built by
+         js/features.js from the `features` list in site-config.js — that file
+         is gone now, along with its <script> tag, because nothing was left for
+         it to do once the rows were on the page.
          ==================================================================== -->
     <section id="features" class="section features">
       <div class="container">
@@ -450,8 +882,7 @@
 
         <!-- ============================================================
              THE NOTEBOOK
-             The rows inside the list are built by js/features.js from the
-             `features.items` list in site-config.js.
+             The rows inside the list are written out in the HTML below.
 
              TWO LAYERS:
 
@@ -467,7 +898,131 @@
              ============================================================ -->
         <div class="notebook">
           <div class="notebook__page">
-            <ul class="notebook__list" data-features-list></ul>
+            <!-- ======================================================
+                 THE SIX ROWS — written out here, not built by JavaScript.
+
+                 They used to be drawn by js/features.js from the
+                 `features.items` list in site-config.js, so this notebook was
+                 an empty sheet of paper for anything that does not run
+                 JavaScript.
+
+                 THE DRAWINGS ARE INLINE, and each one is aria-hidden: the
+                 title beside it says the same thing, and a screen reader that
+                 announced both would read every row twice. They used to be
+                 looked up from js/icons.js by the short name in the config
+                 ("envelope-check", "tag-rupee" and so on); that lookup is what
+                 needed JavaScript, so the markup is written out instead.
+                 js/icons.js still holds the originals if you need to copy one.
+
+                 NO data-reveal-delay ON ANY OF THEM, deliberately. These six
+                 are not a sequence, they are six separate things that happen
+                 to be true, so none of them waits its turn — each fades up the
+                 moment it is reached.
+
+                 TO ADD A ROW: copy one <li>, paste it before the closing
+                 </ul>, and change the drawing and the words. The spiral
+                 binding is a repeating background in 10-features.css, not a
+                 counted-out set of rings, so the page simply gets taller and
+                 the rings keep their spacing.
+                 ====================================================== -->
+            <ul class="notebook__list" data-features-list>
+
+              <!-- 1. Done For You -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M21 11.5V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8"/>
+                    <path d="m2.6 7.2 8.3 5.6a2 2 0 0 0 2.2 0L21.4 7.2"/>
+                    <path d="m15.8 18.2 2 2 4.2-4.2"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">Done For You</h3>
+                  <p class="note__body">Choose your favorite template and simply share your event details. We handle all the personalization and deliver it ready to share.</p>
+                </div>
+              </li>
+
+              <!-- 2. Ready in 2–4 Days -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
+                    <path d="M4 9.5h16"/>
+                    <path d="M8.5 3v3.4"/>
+                    <path d="M15.5 3v3.4"/>
+                    <path d="M7.8 14.6h6.6"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">Ready in 2–4 Days</h3>
+                  <p class="note__body">Your personalized invitation is designed and delivered within 2–4 days. Fast, simple, and ready for your celebration.</p>
+                </div>
+              </li>
+
+              <!-- 3. Rooted in Tradition, Made for Today -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3.2 21h17.6"/>
+                    <path d="M9 21V4.6a1 1 0 0 1 1-1h7.4a1 1 0 0 1 1 1V21"/>
+                    <path d="M9 5.6 4.6 8v10.6L9 20.4"/>
+                    <path d="M21 4.4v3"/>
+                    <path d="M19.5 5.9h3"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">Rooted in Tradition, Made for Today</h3>
+                  <p class="note__body">We blend authentic Indian elements with modern, elegant design. From door-swing reveals to scratch cards and live countdowns, every invite feels interactive.</p>
+                </div>
+              </li>
+
+              <!-- 4. Affordable, No Compromise -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M20.7 12.9 12.9 20.7a1.7 1.7 0 0 1-2.4 0l-7-7a1.7 1.7 0 0 1-.5-1.2V4.7A1.7 1.7 0 0 1 4.7 3h7.8c.5 0 .9.2 1.2.5l7 7a1.7 1.7 0 0 1 0 2.4z"/>
+                    <path d="M7.4 7.4h.01"/>
+                    <path d="M10.6 9.4h4.2"/>
+                    <path d="M10.6 11.7h4.2"/>
+                    <path d="m11.2 11.7 3.4 3.6"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">Affordable, No Compromise</h3>
+                  <p class="note__body">Get a beautifully personalized invitation without the premium price tag. Great design should be accessible to every celebration.</p>
+                </div>
+              </li>
+
+              <!-- 5. WhatsApp-Ready, Mobile-First -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M7 2.6h10a2 2 0 0 1 2 2v14.8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2z"/>
+                    <path d="M10.4 18.6h3.2"/>
+                    <path d="M8.6 7.2h6.8a1 1 0 0 1 1 1v3.6a1 1 0 0 1-1 1h-3.1L9.6 15.3v-2.5H8.6a1 1 0 0 1-1-1V8.2a1 1 0 0 1 1-1z"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">WhatsApp-Ready, Mobile-First</h3>
+                  <p class="note__body">Every invitation is designed to look stunning on mobile screens. Share it instantly on WhatsApp, where your guests already are.</p>
+                </div>
+              </li>
+
+              <!-- 6. Available in Your Native Language -->
+              <li class="note" data-reveal>
+                <span class="note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M11 9h8a2.4 2.4 0 0 1 2.4 2.4v4.2A2.4 2.4 0 0 1 19 18h-.4v3l-3.4-3H11a2.4 2.4 0 0 1-2.4-2.4v-4.2A2.4 2.4 0 0 1 11 9Z"/>
+                    <path d="M15 9V5.4A2.4 2.4 0 0 0 12.6 3H5A2.4 2.4 0 0 0 2.6 5.4v4.2A2.4 2.4 0 0 0 5 12h.6v3l3-3"/>
+                  </svg>
+                </span>
+                <div class="note__text">
+                  <h3 class="note__title">Available in Your Native Language</h3>
+                  <p class="note__body">We build EverInvites in English as well as your native language, so your experience feels truly familiar.</p>
+                </div>
+              </li>
+
+            </ul>
           </div>
           <div class="notebook__binding" aria-hidden="true"></div>
         </div>
@@ -501,12 +1056,259 @@
 
           <h2 class="faq__heading" data-reveal data-faq-heading>Frequently Asked Questions</h2>
 
-          <div class="faq__list" data-faq-list></div>
+          <!-- ====================================================================
+               THE TWELVE QUESTIONS — written out here, not built by JavaScript.
+
+               They used to be drawn by js/faq.js from the `faq.items` list in
+               site-config.js, which meant an empty accordion for anything that
+               does not run JavaScript.
+
+               THESE MUST MATCH THE JSON-LD IN <head> WORD FOR WORD. That block
+               is what can put these questions straight into a Google result,
+               and Google treats structured data that disagrees with the visible
+               page as a reason to distrust the page. Change a question or an
+               answer here and you MUST make the same change up there.
+
+               THE IDS ARE LOAD-BEARING. faq-question-N and faq-answer-N tie each
+               question to its answer for screen readers, through aria-controls
+               and aria-labelledby. If you add a row, give it the next number and
+               use that number in all four places.
+
+               aria-expanded="false" on every button is correct — every row
+               starts closed. js/faq.js flips it as rows are opened.
+               ==================================================================== -->
+          <div class="faq__list" data-faq-list>
+
+            <!-- 1 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+                  <span class="faq__question-text">Do I need to design or edit anything myself?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">No. You choose a template and share your event details with us — our team personalizes everything and delivers it ready to share.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                  <span class="faq__question-text">How long does it take to receive my invitation?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Your personalized invitation is delivered as a ready-to-share link within 2–4 days.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                  <span class="faq__question-text">Do I or my guests need any software or coding knowledge to use this?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">None at all. You don't touch any editor — we handle the entire personalization process for you.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                  <span class="faq__question-text">Can I have my invitation in my native language?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Yes. Each invitation includes a language toggle right on the page — just switch it to view your invitation in your preferred language.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
+                  <span class="faq__question-text">Will this open like a website?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Yes, your invitation is a fully functional webpage — it opens instantly in any browser, no app or download required.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6">
+                  <span class="faq__question-text">Can I request changes after I receive my invitation?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Yes, we include up to 1–2 rounds of revisions — perfect for fixing a spelling, date, or small detail.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-7" aria-expanded="false" aria-controls="faq-answer-7">
+                  <span class="faq__question-text">How long does the invitation link stay live?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Your invitation stays live for 30 days after your event date, giving guests plenty of time to revisit it.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-8" aria-expanded="false" aria-controls="faq-answer-8">
+                  <span class="faq__question-text">Can I add my preferred background music or song to my invitation?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Due to copyright restrictions, we're unable to add copyrighted songs or music to invitations.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-9" aria-expanded="false" aria-controls="faq-answer-9">
+                  <span class="faq__question-text">How do I share my invitation with guests?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-9" role="region" aria-labelledby="faq-question-9">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Simply share the link on WhatsApp, SMS, or any platform — no printing or attachments needed.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-10" aria-expanded="false" aria-controls="faq-answer-10">
+                  <span class="faq__question-text">Do you offer fully customizable websites?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-10" role="region" aria-labelledby="faq-question-10">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Yes! We'd love to bring your story on our canvas. Customization requests must be made at least 30 days before the event to allow enough time for design and development. Custom websites are priced separately based on requirement. Contact us to discuss your ideas. We would love to create something special for you!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-11" aria-expanded="false" aria-controls="faq-answer-11">
+                  <span class="faq__question-text">Is this cheaper than paper invitations?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-11" role="region" aria-labelledby="faq-question-11">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Yes, digital invitations save you on printing, delivery, and last-minute reprint costs — all while looking just as elegant.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="faq__item" data-reveal>
+              <h3 class="faq__question-wrap">
+                <button type="button" class="faq__question" id="faq-question-12" aria-expanded="false" aria-controls="faq-answer-12">
+                  <span class="faq__question-text">What information do I need to share to get started?</span>
+                  <svg class="faq__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M3.5 10h13"></path>
+                    <path class="faq__icon-bar" d="M10 3.5v13"></path>
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq__answer" id="faq-answer-12" role="region" aria-labelledby="faq-question-12">
+                <div class="faq__answer-clip">
+                  <p class="faq__answer-text">Basic event details like names, date, venue, photos and any specific preferences — shared directly with us over WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
 
           <div class="faq__closing" data-reveal>
             <p class="faq__closing-heading" data-faq-closing-heading>Still have a question?</p>
-            <a class="btn btn--primary" data-faq-cta>
-              <span class="faq__cta-glyph" data-faq-cta-glyph></span>
+            <!-- Written out with a working address and the glyph in place, for
+                 the same reason as the Buy now buttons: js/faq.js rewrites the
+                 href from whatsapp.number in site-config.js on load, but with no
+                 JavaScript this was previously a dead link with no icon. If you
+                 change your number, change it in site-config.js AND here. -->
+            <a class="btn btn--primary" data-faq-cta
+               href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I%20have%20a%20question%20about%20your%20invitations."
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Chat on WhatsApp about your invitations">
+              <span class="faq__cta-glyph" data-faq-cta-glyph><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg></span>
               <span data-faq-cta-label>Chat on WhatsApp</span>
             </a>
           </div>
@@ -573,12 +1375,20 @@
 
           <div class="footer__col">
             <h2 class="footer__label" data-follow-heading>Follow us</h2>
-            <div class="footer__socials" data-follow-row></div>
+            <div class="footer__socials" data-follow-row>
+              <a class="social-tile social-tile--facebook" href="https://www.facebook.com/share/1DAU6kQCik/" aria-label="EverInvites on Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.2 22V13.2h2.95l.44-3.42H14.2V7.6c0-.99.28-1.66 1.7-1.66h1.8V2.87c-.31-.04-1.39-.14-2.64-.14-2.6 0-4.39 1.59-4.39 4.51v2.54H7.7v3.42h2.97V22z"/></svg></a>
+              <a class="social-tile social-tile--instagram" href="https://www.instagram.com/everinvites7/" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-footer-instagram" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-footer-instagram)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+              <a class="social-tile social-tile--youtube" href="https://www.youtube.com/channel/UCsuwVNAlBIJDiHATxEypwHQ" aria-label="EverInvites on YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+              <a class="social-tile social-tile--pinterest" href="https://pin.it/3aOawUiYu" aria-label="EverInvites on Pinterest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.32 2.4C6.98 2.4 4.3 6.02 4.3 9.05c0 1.83.72 3.46 2.26 4.07.25.1.48 0 .55-.28.05-.19.17-.66.22-.86.07-.27.04-.36-.16-.6-.44-.52-.72-1.19-.72-2.14 0-2.76 2.13-5.23 5.54-5.23 3.02 0 4.68 1.79 4.68 4.18 0 3.14-1.44 5.8-3.58 5.8-1.18 0-2.06-.94-1.78-2.1.34-1.38.99-2.87.99-3.86 0-.89-.49-1.63-1.5-1.63-1.19 0-2.15 1.19-2.15 2.79 0 1.02.36 1.71.36 1.71l-1.44 5.9c-.43 1.75-.06 3.9-.03 4.11.02.13.19.16.27.06.11-.14 1.5-1.83 1.97-3.53.13-.48.77-2.94.77-2.94.38.71 1.5 1.34 2.69 1.34 3.54 0 5.94-3.14 5.94-7.35 0-3.18-2.77-6.19-6.96-6.19z"/></svg></a>
+            </div>
           </div>
 
           <div class="footer__col">
             <h2 class="footer__label" data-contact-heading>Contact us</h2>
-            <div class="footer__socials" data-contact-row></div>
+            <div class="footer__socials" data-contact-row>
+              <a class="social-tile social-tile--whatsapp" href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I%20have%20a%20question%20about%20your%20invitations." aria-label="Message us on WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+              <a class="social-tile social-tile--email" href="mailto:hello.everinvites@gmail.com" aria-label="Email EverInvites"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.9-.5L12 10.75 19.1 5H4.9ZM20 7.13l-7.38 5.98a1 1 0 0 1-1.24 0L4 7.13V18.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V7.13Z"/></svg></a>
+            </div>
           </div>
 
         </div>
@@ -613,8 +1423,15 @@
 
         <!-- Bottom bar -->
         <div class="footer__bottom">
-          <p class="footer__copyright" data-footer-year>© EverInvites. All rights reserved.</p>
-          <nav class="footer__links" aria-label="Footer" data-footer-links></nav>
+          <!-- js/footer.js rewrites this from today's date, so it is right
+               every January without anyone remembering. The year is typed in
+               as well so the line is not missing one with no JavaScript. -->
+          <p class="footer__copyright" data-footer-year>© 2026 EverInvites. All rights reserved.</p>
+          <nav class="footer__links" aria-label="Footer" data-footer-links>
+            <a class="footer__link" href="#templates">Templates</a>
+            <a class="footer__link" href="#process">Process</a>
+            <a class="footer__link" href="#faq">FAQ</a>
+          </nav>
         </div>
 
       </div>
@@ -626,16 +1443,15 @@
        ====================================================================== -->
   <!-- Loads first, so its safety net is in place even if the settings
        file below has a typo in it. -->
-  <script defer src="js/safety.js"></script>
-  <script defer src="js/data/site-config.js"></script>
-  <script defer src="js/icons.js"></script>
-  <script defer src="js/nav.js"></script>
-  <script defer src="js/templates.js"></script>
-  <script defer src="js/process.js"></script>
-  <script defer src="js/features.js"></script>
-  <script defer src="js/faq.js"></script>
-  <script defer src="js/footer.js"></script>
-  <script defer src="js/animations.js"></script>
+  <script defer src="js/safety.js?v=2"></script>
+  <script defer src="js/data/site-config.js?v=2"></script>
+  <script defer src="js/icons.js?v=2"></script>
+  <script defer src="js/nav.js?v=2"></script>
+  <script defer src="js/templates.js?v=2"></script>
+  <script defer src="js/process.js?v=2"></script>
+  <script defer src="js/faq.js?v=2"></script>
+  <script defer src="js/footer.js?v=2"></script>
+  <script defer src="js/animations.js?v=2"></script>
 
 </body>
 </html>

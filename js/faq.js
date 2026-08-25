@@ -1,59 +1,63 @@
 /* ==========================================================================
-   FAQ.JS  —  builds the accordion, and the summary Google reads
+   FAQ.JS  —  opens and closes the accordion, and points the WhatsApp button
    --------------------------------------------------------------------------
-   Two jobs, both from the same list:
+   THIS FILE NO LONGER WRITES THE QUESTIONS. All twelve rows are in index.html
+   now, and so is the FAQPage summary Google reads, which used to be generated
+   from the same list. Both had to move: an accordion that only exists once
+   JavaScript has run is an empty box to a link preview, to a search crawler on
+   its first pass, and to anyone whose connection dropped the script.
 
-     1. Build the twelve rows from `faq.items` in js/data/site-config.js.
-        Add a thirteenth question there and a row appears here.
+   ⚠ THE TWO COPIES CAN NOW DRIFT. The visible rows and the JSON-LD block in
+   <head> used to be built from one list, so they could not disagree. They are
+   separate now. If you edit a question or an answer, edit it in BOTH places —
+   there is a note above each of them saying so.
 
-     2. Write that same list into the page in the format Google understands,
-        so these questions can appear directly in search results.
+   WHAT IS LEFT HERE:
 
-   THE POINT OF DOING BOTH FROM ONE LIST: if the answers were typed out a
-   second time for Google, the two copies would drift apart the first time
-   you edited one, and the search result would start showing wording that no
-   longer matches the site. Built this way, that cannot happen.
+     1. OPENING AND CLOSING ROWS. One at a time: opening a row closes whichever
+        was open, and clicking an open row closes it.
+
+     2. THE CHAT ON WHATSAPP BUTTON. It already carries a working address in
+        the HTML; this rewrites it from whatsapp.number in site-config.js so
+        that file stays the one place the number is edited.
+
+   ONE CLICK LISTENER, NOT TWELVE. Each row used to get its own listener as it
+   was built. Nothing builds the rows any more, so there is nothing to hang a
+   listener on at build time — instead a single listener sits on the list and
+   works out which row was clicked. That is not a workaround; it is better. It
+   costs one listener instead of twelve, and it keeps working if a row is ever
+   added to the HTML by hand.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  if (typeof SITE_CONFIG === 'undefined') {
-    console.warn('site-config.js did not load — check the script tags in index.html');
-    return;
-  }
-
-  var cfg = SITE_CONFIG.faq;
   var list = document.querySelector('[data-faq-list]');
-  if (!cfg || !list || !Array.isArray(cfg.items)) { return; }
-
-  var icons = (typeof ICONS !== 'undefined') ? ICONS : {};
   var OPEN = 'is-open';
 
   /* Which row is open at the moment, if any. Only ever one. */
   var openRow = null;
 
 
-  function setText(selector, value) {
-    var el = document.querySelector(selector);
-    if (el && typeof value === 'string') {
-      el.textContent = value;
-    }
-  }
-
-
   /* ======================================================================
-     PART 1 — THE ROWS
+     PART 1 — OPENING AND CLOSING
+
+     Deliberately does NOT read SITE_CONFIG. This used to stop dead if the
+     config file had not loaded, which was fine when it needed the wording
+     from it. It would not be fine now: the rows are on the page either way,
+     and bailing out early would leave twelve questions that cannot be opened.
      ====================================================================== */
 
   function closeRow(row) {
     row.classList.remove(OPEN);
-    row.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+    var button = row.querySelector('.faq__question');
+    if (button) { button.setAttribute('aria-expanded', 'false'); }
   }
 
   function openRowNow(row) {
     row.classList.add(OPEN);
-    row.querySelector('.faq__question').setAttribute('aria-expanded', 'true');
+    var button = row.querySelector('.faq__question');
+    if (button) { button.setAttribute('aria-expanded', 'true'); }
   }
 
   /* One at a time: opening a row closes whichever was open, and clicking
@@ -74,156 +78,50 @@
     }
   }
 
-  function buildRow(item, index) {
-    /* Used to tie the question and its answer together for screen readers */
-    var id = index + 1;
-    var questionId = 'faq-question-' + id;
-    var answerId = 'faq-answer-' + id;
+  if (list) {
+    /* The click may land on the button, on the question text inside it, or on
+       one of the two lines of the + sign. closest() walks up from wherever it
+       landed to the button, and then to the row that owns it. */
+    list.addEventListener('click', function (event) {
+      var button = event.target.closest('.faq__question');
+      if (!button || !list.contains(button)) { return; }
 
-    var row = document.createElement('div');
-    row.className = 'faq__item';
-    row.setAttribute('data-reveal', '');
-
-    /* --- the question ------------------------------------------------- */
-    /* The heading is here so the questions sit properly in the page's
-       structure; all the styling and behaviour belong to the button. */
-    var heading = document.createElement('h3');
-    heading.className = 'faq__question-wrap';
-
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'faq__question';
-    button.id = questionId;
-    button.setAttribute('aria-expanded', 'false');   /* every row starts closed */
-    button.setAttribute('aria-controls', answerId);
-
-    var label = document.createElement('span');
-    label.className = 'faq__question-text';
-    label.textContent = item.q;
-    button.appendChild(label);
-
-    /* The + is decoration only — aria-expanded above already tells assistive
-       technology whether the row is open. */
-    button.insertAdjacentHTML('beforeend', icons.plus || '');
-
-    heading.appendChild(button);
-
-    /* --- the answer ---------------------------------------------------- */
-    var answer = document.createElement('div');
-    answer.className = 'faq__answer';
-    answer.id = answerId;
-    answer.setAttribute('role', 'region');
-    answer.setAttribute('aria-labelledby', questionId);
-
-    var clip = document.createElement('div');
-    clip.className = 'faq__answer-clip';
-
-    var text = document.createElement('p');
-    text.className = 'faq__answer-text';
-    text.textContent = item.a;
-
-    clip.appendChild(text);
-    answer.appendChild(clip);
-
-    row.appendChild(heading);
-    row.appendChild(answer);
-
-    /* A plain button, so Enter and Space already work. Nothing to intercept. */
-    button.addEventListener('click', function () {
-      toggle(row);
+      var row = button.closest('.faq__item');
+      if (row) { toggle(row); }
     });
 
-    return row;
+    /* A real <button>, so Enter and Space already fire a click. Nothing to
+       intercept and no keyboard handling to write. */
   }
 
 
   /* ======================================================================
-     PART 2 — THE "CHAT ON WHATSAPP" BUTTON
-     Built from the same one number as the Buy now buttons, so there is
-     still only one place the number is written down.
+     PART 2 — THE CHAT ON WHATSAPP BUTTON
+     Built from the same one number as the Buy now buttons, so there is still
+     only one place the number is written down.
      ====================================================================== */
-  function buildClosing() {
-    setText('[data-faq-closing-heading]', cfg.closing.heading);
-    setText('[data-faq-cta-label]', cfg.closing.ctaLabel);
-
-    var glyph = document.querySelector('[data-faq-cta-glyph]');
-    if (glyph) { glyph.innerHTML = iconSVG('whatsapp', 'faq'); }
-
+  function pointWhatsAppButton() {
     var cta = document.querySelector('[data-faq-cta]');
-    if (!cta) { return; }
+    if (!cta || typeof SITE_CONFIG === 'undefined') { return; }
 
     var wa = SITE_CONFIG.whatsapp || {};
     var ready = !!(wa.number && wa.number !== 'TODO');
-    var message = wa.askMessage || '';
 
-    cta.href = 'https://wa.me/' + (wa.number || '') + '?text=' + encodeURIComponent(message);
-    cta.target = '_blank';
-    cta.rel = 'noopener noreferrer';
-    cta.setAttribute('aria-label', cfg.closing.ctaLabel + ' about your invitations');
-
-    /* No number yet: block the click and mark it, exactly like the Buy now
-       buttons, rather than opening a broken chat. */
-    if (!ready) {
-      cta.classList.add('link--pending');
-      cta.setAttribute('aria-disabled', 'true');
-      cta.addEventListener('click', function (event) {
-        event.preventDefault();
-      });
+    if (ready) {
+      cta.href = 'https://wa.me/' + wa.number +
+                 '?text=' + encodeURIComponent(wa.askMessage || '');
+      return;
     }
-  }
 
-
-  /* ======================================================================
-     PART 3 — THE SUMMARY GOOGLE READS
-     A small block of machine-readable text describing every question and
-     answer, added to the page invisibly. It is what allows these questions
-     to show up directly in search results.
-     ====================================================================== */
-
-  /* Removes any HTML from an answer, so only the words go into the summary */
-  function plainText(value) {
-    return String(value).replace(/<[^>]*>/g, '').trim();
-  }
-
-  function addSearchSummary() {
-    var data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: cfg.items.map(function (item) {
-        return {
-          '@type': 'Question',
-          name: plainText(item.q),
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: plainText(item.a)
-          }
-        };
-      })
-    };
-
-    var script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-  }
-
-
-  /* ======================================================================
-     BUILD IT
-     ====================================================================== */
-  /* Three separate safety nets: a broken question cannot stop the WhatsApp
-     button appearing, and neither can stop Google's summary being written. */
-  runSection('the FAQ questions', function () {
-    setText('[data-faq-eyebrow]', cfg.eyebrow);
-    setText('[data-faq-heading]', cfg.heading);
-
-    list.innerHTML = '';
-    cfg.items.forEach(function (item, index) {
-      list.appendChild(buildRow(item, index));
+    /* No real number yet: block the click and mark it, exactly like the Buy
+       now buttons, rather than opening a chat with nobody. */
+    cta.classList.add('link--pending');
+    cta.setAttribute('aria-disabled', 'true');
+    cta.addEventListener('click', function (event) {
+      event.preventDefault();
     });
-  });
+  }
 
-  runSection('the FAQ WhatsApp button', buildClosing);
-  runSection('the FAQ search summary', addSearchSummary);
+  runSection('the FAQ WhatsApp button', pointWhatsAppButton);
 
 }());

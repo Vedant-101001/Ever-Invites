@@ -123,6 +123,19 @@
    ========================================================================== */
 .faq__answer {
   display: grid;
+}
+
+/* THE COLLAPSE ONLY APPLIES WHILE JAVASCRIPT IS RUNNING.
+
+   Everything that closes an answer is behind .js, because only JavaScript can
+   open one again. Without that guard a visitor whose scripts failed got twelve
+   questions and no way to read a single answer — the words were in the page,
+   sitting at zero height, with nothing left to expand them.
+
+   .js is put on <html> by the inline script in index.html and taken off again
+   if js/animations.js never reports in, so this collapses when the accordion
+   works and simply does not when it cannot. */
+.js .faq__answer {
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--dur-base) var(--ease-out);
 }
@@ -141,6 +154,13 @@
    empty space. Opening is immediate. */
 .faq__answer > .faq__answer-clip {
   overflow: hidden;
+}
+
+/* Same guard, and this is the half that matters most: visibility: hidden is
+   what takes the answer away from a screen reader and the keyboard, not just
+   from the eye. Left ungated it would hide all twelve answers from assistive
+   technology on a page where nothing could ever reveal them. */
+.js .faq__answer > .faq__answer-clip {
   visibility: hidden;
   transition: visibility 0s linear var(--dur-base);
 }
@@ -228,8 +248,12 @@
     transform: none;
   }
 
-  .faq__answer,
-  .faq__answer > .faq__answer-clip,
+  /* These carry .js to match the specificity of the rules that set the
+     transitions in the first place — .js .faq__answer is (0,2,0), and a bare
+     .faq__answer here would be (0,1,0) and lose, quietly leaving the animation
+     running for someone who asked for less motion. */
+  .js .faq__answer,
+  .js .faq__answer > .faq__answer-clip,
   .faq__icon-bar {
     transition: none;
   }
