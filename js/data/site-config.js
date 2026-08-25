@@ -51,7 +51,14 @@ const SITE_CONFIG = {
     // navbar and the footer. Written down once here, so changing the logo
     // is a one-line edit. If this file is ever missing or misspelled, the
     // hand-drawn placeholder mark shows instead — never a broken image.
-    markSrc: 'assets/logo/logo mark.png',
+    //
+    // NO SPACE IN THE FILENAME, deliberately. This used to read
+    // 'logo mark.png', and a space in a web address is not a space — the
+    // browser has to send it as %20. It works, but it is one more thing that
+    // can be got wrong by hand, and it was: the file got renamed and this
+    // line did not follow, so the mark 404'd in the navbar and the footer
+    // and the placeholder quietly took over. Hyphens, always.
+    markSrc: 'assets/logo/logo-mark.png',
     // The picture's real size in pixels, used to reserve exactly the right
     // space so nothing on the page jumps as it loads.
     markWidth: 128,

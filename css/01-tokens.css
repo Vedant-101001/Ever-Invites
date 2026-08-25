@@ -22,6 +22,17 @@
   --orange:           #F26A21;   /* primary brand orange */
   --orange-bright:    #F7941D;   /* ribbon highlight / gradient start */
   --orange-deep:      #D9531E;   /* ribbon shadow / gradient end, hover state */
+
+  /* ORANGE FOR TEXT, AND ONLY FOR TEXT.
+     --orange (#F26A21) reaches only 2.96:1 against the cream page and
+     --orange-deep (#D9531E) only 3.67:1 against the offer pill. Small text
+     needs 4.5:1 to be comfortably readable. This one clears it everywhere it
+     is used: 4.97:1 on the offer pill, 5.27:1 on cream, 5.0:1 on the
+     features band.
+
+     Backgrounds, gradients, icon fills and the buttons keep the brighter
+     oranges — they are not text, so the rule does not apply to them. */
+  --orange-text:      #B8430F;
   --amber:            #F59E0B;   /* Amber Minimal accent — glows, subtle fills */
   --amber-wash:       #FEF3E2;   /* fill behind the offer pill on a template card */
   --amber-wash-deep:  rgba(245, 158, 11, 0.18);  /* ...its deeper partner — reserved, unused */

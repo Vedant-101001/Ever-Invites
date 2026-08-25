@@ -137,7 +137,7 @@ blocks, paste it below the last one, and change the details:
   occasion:     'Wedding',
   thumbnail:    'assets/templates/marigold.jpg',
   thumbnailAlt: 'Marigold digital invitation template',
-  previewUrl:   'https://demo.everinvites.com/marigold',
+  previewUrl:   'https://demo.everinvites.in/marigold',
   isAvailable:  true
 }
 ```

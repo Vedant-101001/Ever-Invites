@@ -304,7 +304,9 @@
   font-size: var(--fs-offer);
   letter-spacing: var(--ls-offer);
   text-transform: uppercase;
-  color: var(--orange-deep);
+  /* --orange-text, not --orange-deep: this is small uppercase type on a pale
+     pill and --orange-deep only managed 3.67:1 against it. See the token. */
+  color: var(--orange-text);
 }
 
 .card__offer svg {

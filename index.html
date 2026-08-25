@@ -12,14 +12,35 @@
        SOCIAL SHARING (Open Graph)
        These control what appears when someone pastes a link to this site
        into WhatsApp, Instagram, Facebook or LinkedIn.
-       TODO: replace the two URLs below once the site has a real domain and
-       a 1200x630 preview image sitting in assets/.
+
+       THE DOMAIN IS everinvites.in AND NOT .com. It used to say .com here,
+       which meant WhatsApp went looking for a preview picture on a domain
+       that is not mine and came back with nothing — hence the blank grey
+       box. If the domain ever changes, every absolute address in this
+       block has to change with it.
+
+       THE WIDTH AND HEIGHT BELOW ARE MEASURED FROM THE FILE, not assumed.
+       assets/og-image.jpg is 1600x900 (16:9), comfortably over Facebook's
+       1200x630 recommendation and well over the 600x315 floor below which
+       WhatsApp drops to a small thumbnail instead of a large card. These
+       two tags must keep matching the real file — a scraper that is told
+       one shape and handed another can letterbox or crop the preview. If
+       you replace the image, re-measure it and change these with it.
        ==================================================================== -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="EverInvites — Digital Invitations for India's Celebrations">
+  <meta property="og:site_name" content="EverInvites">
+  <meta property="og:title" content="EverInvites &mdash; Digital Invitations for India's Celebrations">
   <meta property="og:description" content="Choose a template, share your details, and we personalise your invitation for you. Weddings, birthdays, festivals and every occasion.">
-  <meta property="og:url" content="https://everinvites.com/">
-  <meta property="og:image" content="https://everinvites.com/assets/og-image.jpg">
+  <meta property="og:url" content="https://everinvites.in/">
+  <meta property="og:image" content="https://everinvites.in/assets/og-image.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="EverInvites &mdash; digital invitations shown on two phones">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tells Google this is the one true address for this page, so it never
+       treats www and non-www as two competing copies. -->
+  <link rel="canonical" href="https://everinvites.in/">
 
   <!-- ====================================================================
        FAVICON
