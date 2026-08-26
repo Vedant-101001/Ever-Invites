@@ -493,10 +493,10 @@ Two things to leave alone, because Google remembers them:
 
 - **Do not move or rename the files.** Google remembers the address it found
   the icon at. A new path means it starts over.
-- **Do not add a `robots.txt` that blocks `assets/`.** There is no
-  `robots.txt` in this project at the moment, which is exactly right —
-  everything is crawlable. If one is ever added, the favicon folder has to
-  stay reachable or the icon is invisible to Google again.
+- **Do not let `robots.txt` block `assets/`.** There is one now, at the top of
+  the project, and it currently blocks nothing — `Allow: /` and no `Disallow`
+  lines at all. Keep it that way, or at least keep `assets/favicon/` reachable:
+  a favicon Googlebot cannot fetch is a favicon that never appears in a result.
 
 If the artwork ever changes, replace the source image in `assets/favicon/`
 and re-run:
