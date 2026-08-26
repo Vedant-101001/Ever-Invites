@@ -37,15 +37,15 @@ Hostinger caches these files hard. A visitor who already has the old ones keeps
 using them for days — the new HTML arrives, the stylesheet and scripts it needs
 do not, and the page renders wrong in a way that is very hard to work out.
 
-In `index.html` every stylesheet and script address ends with `?v=2`:
+In `index.html` every stylesheet and script address ends with `?v=3`:
 
 ```
-<link rel="stylesheet" href="css/05-hero.css?v=2">
-<script defer src="js/nav.js?v=2"></script>
+<link rel="stylesheet" href="css/05-hero.css?v=3">
+<script defer src="js/nav.js?v=3"></script>
 ```
 
 **Whenever you change anything in `css/` or `js/`, change every one of those to
-`?v=3`** — then `?v=4` the time after that. The number means nothing; it only
+`?v=4`** — then `?v=5` the time after that. The number means nothing; it only
 has to be different from last time. Editing just the one file you changed is not
 enough to remember reliably, so change them all.
 

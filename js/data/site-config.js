@@ -18,8 +18,8 @@
    HOW TO EDIT SAFELY
    - Only change the text INSIDE the quote marks: 'like this'.
      The words go between the quotes. Never in front of the name.
-         RIGHT:  instagram: 'https://instagram.com/everinvites7/',
-         WRONG:  https://instagram.com/everinvites7/ instagram: 'TODO',
+         RIGHT:  instagram: 'https://instagram.com/everinvites.in',
+         WRONG:  https://instagram.com/everinvites.in instagram: 'TODO',
    - Keep every comma and every quote mark exactly where it is.
    - Save the file and refresh the page in the browser. That is the whole
      process — there is nothing to build, compile or upload first.
@@ -444,7 +444,7 @@ const SITE_CONFIG = {
      real address and the outline disappears on its own.
      ------------------------------------------------------------------ */
   social: {
-    instagram: "https://www.instagram.com/everinvites7/",
+    instagram: "https://www.instagram.com/everinvites.in",
     facebook:  "https://www.facebook.com/share/14i34D8Hgz1/",
     youtube:   "https://www.youtube.com/channel/UCsuwVNAlBIJDiHATxEypwHQ",
     pinterest: "https://pin.it/3aOawUiYu",

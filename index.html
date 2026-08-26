@@ -216,28 +216,28 @@
        STYLES — always linked in this numeric order.
        01 tokens must come first: every other file reads its values.
        ==================================================================== -->
-  <!-- ?v=2 — CACHE BUSTING. Hostinger caches these files hard, and a visitor
+  <!-- ?v=3 — CACHE BUSTING. Hostinger caches these files hard, and a visitor
        who already has the old ones will keep using them for days after a
        deploy: the new HTML arrives, the stylesheet and scripts it needs do
        not, and the page renders wrong in a way that is very hard to diagnose.
        The number is not read by anything — it only has to CHANGE. Bump every
-       one of these to ?v=3 next time you edit a CSS or JS file, and so on.
+       one of these to ?v=4 next time you edit a CSS or JS file, and so on.
 
        The favicons above are deliberately left alone. Google remembers the
        address it found an icon at, and a new one starts that clock over. -->
-  <link rel="stylesheet" href="css/01-tokens.css?v=2">
-  <link rel="stylesheet" href="css/02-reset.css?v=2">
-  <link rel="stylesheet" href="css/03-layout.css?v=2">
-  <link rel="stylesheet" href="css/04-nav.css?v=2">
-  <link rel="stylesheet" href="css/05-hero.css?v=2">
-  <link rel="stylesheet" href="css/06-buttons.css?v=2">
-  <link rel="stylesheet" href="css/07-marquee.css?v=2">
-  <link rel="stylesheet" href="css/08-templates.css?v=2">
-  <link rel="stylesheet" href="css/09-process.css?v=2">
-  <link rel="stylesheet" href="css/10-features.css?v=2">
-  <link rel="stylesheet" href="css/11-faq.css?v=2">
-  <link rel="stylesheet" href="css/12-footer.css?v=2">
-  <link rel="stylesheet" href="css/99-responsive.css?v=2">
+  <link rel="stylesheet" href="css/01-tokens.css?v=3">
+  <link rel="stylesheet" href="css/02-reset.css?v=3">
+  <link rel="stylesheet" href="css/03-layout.css?v=3">
+  <link rel="stylesheet" href="css/04-nav.css?v=3">
+  <link rel="stylesheet" href="css/05-hero.css?v=3">
+  <link rel="stylesheet" href="css/06-buttons.css?v=3">
+  <link rel="stylesheet" href="css/07-marquee.css?v=3">
+  <link rel="stylesheet" href="css/08-templates.css?v=3">
+  <link rel="stylesheet" href="css/09-process.css?v=3">
+  <link rel="stylesheet" href="css/10-features.css?v=3">
+  <link rel="stylesheet" href="css/11-faq.css?v=3">
+  <link rel="stylesheet" href="css/12-footer.css?v=3">
+  <link rel="stylesheet" href="css/99-responsive.css?v=3">
 
   <!-- ====================================================================
        "JAVASCRIPT IS AVAILABLE" — and, just as importantly, a way to take
@@ -416,7 +416,7 @@
         <hr class="menu__rule">
         <div class="menu__social" data-social>
           <a class="social-link social-link--whatsapp" href="https://wa.me/918369415211?text=Hi%20EverInvites!%20I%20have%20a%20question%20about%20your%20invitations." aria-label="Message us on WhatsApp" target="_blank" rel="noopener noreferrer" style="--icon-color: var(--social-whatsapp);"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
-          <a class="social-link social-link--instagram" href="https://www.instagram.com/everinvites7/" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-menu" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-menu)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+          <a class="social-link social-link--instagram" href="https://www.instagram.com/everinvites.in" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-menu" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-menu)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
           <a class="social-link social-link--email" href="mailto:hello.everinvites@gmail.com" aria-label="Email EverInvites" style="--icon-color: var(--social-email);"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.9-.5L12 10.75 19.1 5H4.9ZM20 7.13l-7.38 5.98a1 1 0 0 1-1.24 0L4 7.13V18.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V7.13Z"/></svg></a>
         </div>
         <p class="menu__tagline" data-tagline>Invite · Impress · Inspire</p>
@@ -1377,7 +1377,7 @@
             <h2 class="footer__label" data-follow-heading>Follow us</h2>
             <div class="footer__socials" data-follow-row>
               <a class="social-tile social-tile--facebook" href="https://www.facebook.com/share/1DAU6kQCik/" aria-label="EverInvites on Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.2 22V13.2h2.95l.44-3.42H14.2V7.6c0-.99.28-1.66 1.7-1.66h1.8V2.87c-.31-.04-1.39-.14-2.64-.14-2.6 0-4.39 1.59-4.39 4.51v2.54H7.7v3.42h2.97V22z"/></svg></a>
-              <a class="social-tile social-tile--instagram" href="https://www.instagram.com/everinvites7/" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-footer-instagram" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-footer-instagram)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+              <a class="social-tile social-tile--instagram" href="https://www.instagram.com/everinvites.in" aria-label="EverInvites on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-footer-instagram" x1="0%" y1="100%" x2="100%" y2="0%"><stop class="ig-stop-1" offset="0%"/><stop class="ig-stop-2" offset="45%"/><stop class="ig-stop-3" offset="70%"/><stop class="ig-stop-4" offset="100%"/></linearGradient></defs><path fill="url(#ig-footer-instagram)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
               <a class="social-tile social-tile--youtube" href="https://www.youtube.com/channel/UCsuwVNAlBIJDiHATxEypwHQ" aria-label="EverInvites on YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
               <a class="social-tile social-tile--pinterest" href="https://pin.it/3aOawUiYu" aria-label="EverInvites on Pinterest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.32 2.4C6.98 2.4 4.3 6.02 4.3 9.05c0 1.83.72 3.46 2.26 4.07.25.1.48 0 .55-.28.05-.19.17-.66.22-.86.07-.27.04-.36-.16-.6-.44-.52-.72-1.19-.72-2.14 0-2.76 2.13-5.23 5.54-5.23 3.02 0 4.68 1.79 4.68 4.18 0 3.14-1.44 5.8-3.58 5.8-1.18 0-2.06-.94-1.78-2.1.34-1.38.99-2.87.99-3.86 0-.89-.49-1.63-1.5-1.63-1.19 0-2.15 1.19-2.15 2.79 0 1.02.36 1.71.36 1.71l-1.44 5.9c-.43 1.75-.06 3.9-.03 4.11.02.13.19.16.27.06.11-.14 1.5-1.83 1.97-3.53.13-.48.77-2.94.77-2.94.38.71 1.5 1.34 2.69 1.34 3.54 0 5.94-3.14 5.94-7.35 0-3.18-2.77-6.19-6.96-6.19z"/></svg></a>
             </div>
@@ -1443,15 +1443,15 @@
        ====================================================================== -->
   <!-- Loads first, so its safety net is in place even if the settings
        file below has a typo in it. -->
-  <script defer src="js/safety.js?v=2"></script>
-  <script defer src="js/data/site-config.js?v=2"></script>
-  <script defer src="js/icons.js?v=2"></script>
-  <script defer src="js/nav.js?v=2"></script>
-  <script defer src="js/templates.js?v=2"></script>
-  <script defer src="js/process.js?v=2"></script>
-  <script defer src="js/faq.js?v=2"></script>
-  <script defer src="js/footer.js?v=2"></script>
-  <script defer src="js/animations.js?v=2"></script>
+  <script defer src="js/safety.js?v=3"></script>
+  <script defer src="js/data/site-config.js?v=3"></script>
+  <script defer src="js/icons.js?v=3"></script>
+  <script defer src="js/nav.js?v=3"></script>
+  <script defer src="js/templates.js?v=3"></script>
+  <script defer src="js/process.js?v=3"></script>
+  <script defer src="js/faq.js?v=3"></script>
+  <script defer src="js/footer.js?v=3"></script>
+  <script defer src="js/animations.js?v=3"></script>
 
 </body>
 </html>
